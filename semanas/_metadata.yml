@@ -1,0 +1,4 @@
+# Metadatos compartidos para todas las semanas.
+# Cada notas.qmd y laboratorio.qmd declara `format: live-html` para activar Pyodide.
+# Las portadas (index.qmd) y diapositivas.qmd usan `html`, y presentacion.qmd usa `revealjs`.
+title-block-banner: false

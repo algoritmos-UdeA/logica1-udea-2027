@@ -1,0 +1,52 @@
+# _variables.yml
+# Archivo centralizado de datos que pueden cambiar entre semestres.
+# Modifique únicamente este archivo al iniciar un nuevo periodo académico.
+
+curso:
+  nombre: "Lógica y Representación I"
+  codigo: "2508208"
+  creditos: "3"
+  tipo: "Profesional (Área de Profundización)"
+  modalidad: "Presencial"
+  horas_interaccion: "96"
+  horas_independientes: "48"
+  horas_totales: "144"
+  prerrequisitos: "Ninguno"
+  correquisito: "2508207 — Matemáticas Discretas I"
+  programa: "Ingeniería de Sistemas"
+  facultad: "Facultad de Ingeniería"
+  institucion: "Universidad de Antioquia"
+
+oferta:
+  periodo: "Periodo académico vigente (consulte la plataforma del curso)"
+  docente_nombre: "Henry Arcila"
+  docente_correo: "henry.arcila@udea.edu.co"
+  monitores: "Por confirmar en la plataforma del curso"
+  horario_teoria: "Bloque semanal de 4 horas (consulte el horario oficial)"
+  horario_laboratorio: "Sesión semanal de 2 horas (consulte el horario oficial)"
+  salon_teoria: "Por confirmar"
+  salon_laboratorio: "Por confirmar"
+  atencion_estudiantes: "Acordar cita previa por correo electrónico o mediante el foro de la plataforma del curso"
+
+plataformas:
+  aula_virtual_nombre: "Google Classroom"
+  aula_virtual_url: "https://classroom.google.com/"
+  nota_fechas: "Las fechas exactas de entrega, evaluaciones parciales y sustentaciones se publican exclusivamente en la plataforma virtual del curso."
+
+repo:
+  url: "https://github.com/algoritmos-UdeA/logica1-udea-2027"
+  site_url: "https://algoritmos-udea.github.io/logica1-udea-2027"
+
+evaluacion:
+  parcial1_peso: "10 %"
+  parcial1_semana: "Semana 4"
+  parcial2_peso: "20 %"
+  parcial2_semana: "Semana 9"
+  parcial3_peso: "15 %"
+  parcial3_semana: "Semana 14"
+  parcial4_peso: "20 %"
+  parcial4_semana: "Semana 16"
+  laboratorios_peso: "20 %"
+  proyecto_peso: "15 %"
+  nota_evaluacion: "Esta distribución es tentativa y puede ajustarse al inicio del periodo académico; cualquier modificación será comunicada oportunamente por el docente."
+  nota_cancelacion: "Los supletorios se rigen por la normativa vigente de la Universidad de Antioquia. Consulte en el calendario institucional la fecha límite de cancelación de asignaturas."

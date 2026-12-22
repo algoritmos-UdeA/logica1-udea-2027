@@ -1,0 +1,55 @@
+---
+title: "Política de uso de inteligencia artificial"
+subtitle: "Lineamientos de integridad académica y transparencia para {{< var curso.nombre >}}"
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+Las herramientas de inteligencia artificial generativa forman parte del ejercicio profesional contemporáneo de la ingeniería de software. En un curso introductorio de programación, sin embargo, el objetivo central es que **usted desarrolle su propio pensamiento algorítmico** y sea capaz de diseñar, leer, depurar y sustentar cualquier programa sin depender de un asistente externo.
+
+Esta política se inspira en los principios de integridad académica de cursos universitarios de referencia (como Harvard CS50) y en los lineamientos de uso responsable de IA en educación superior.
+
+## 1. Usos razonables (permitidos con aprendizaje activo)
+
+Usted **puede** utilizar asistentes de inteligencia artificial como tutor de estudio para:
+
+- Pedir explicaciones alternativas de un concepto visto en clase (por ejemplo, cómo funciona el ámbito de variables o la diferencia entre composición y agregación).
+- Consultar el significado de un mensaje de error que usted haya obtenido al ejecutar su propio código (`SyntaxError`, `IndexError`, `AssertionError`).
+- Solicitar ejemplos adicionales de práctica que **no** correspondan a enunciados evaluables del curso.
+- Proponer casos de prueba adicionales para contrastarlos con su propia prueba de escritorio.
+- Verificar su comprensión pidiéndole a la herramienta que explique un algoritmo y **contrastando críticamente** esa respuesta con las notas de clase y una prueba de escritorio manual.
+
+## 2. Usos no razonables (no permitidos)
+
+Se considera una falta a la integridad académica y un uso **no permitido**:
+
+- Ingresar el enunciado de un laboratorio, taller evaluable, parcial o proyecto para solicitar la solución completa o parcial.
+- Copiar, pegar o adaptar código generado por una IA para presentarlo como trabajo propio en laboratorios, entregas o evaluaciones.
+- Entregar código que usted no comprenda en su totalidad ni pueda explicar línea por línea durante una sustentación individual.
+- Utilizar herramientas de IA durante evaluaciones parciales individuales, salvo indicación explícita y por escrito del docente.
+
+::: {.callout-warning title="Sustentación individual y criterio de autoría"}
+En todos los laboratorios y en el proyecto de aula, la calificación está sujeta a la **sustentación individual**. Si usted no puede explicar cómo funciona el algoritmo entregado, por qué eligió determinada estructura o qué ocurre al modificar un caso de prueba, la entrega no se considerará de autoría demostrada.
+:::
+
+## 3. Declaración de uso en entregas
+
+Cuando utilice alguna herramienta de IA dentro de los **usos razonables** durante la preparación de un laboratorio o del proyecto de aula, deberá incluir una nota breve en su entrega indicando:
+
+1. **Qué herramienta** utilizó.
+2. **Con qué propósito específico** la consultó (por ejemplo: *«aclarar un `IndexError` en el recorrido de filas»* o *«sugerir casos límite adicionales para `test_cai.py`»*).
+3. **Cómo verificó** la respuesta mediante pruebas de escritorio o pruebas `assert`.
+
+## 4. Transparencia en el material del curso
+
+El docente también aplica el principio de transparencia en la preparación de este sitio:
+
+- Las páginas elaboradas o adaptadas con apoyo de IA generativa llevan la insignia ![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg) en su encabezado y una nota de transparencia al pie.
+- Todo el material que todavía no ha sido revisado integralmente por el docente lleva un aviso visible de **«En revisión»**.
+- Si usted identifica un error conceptual, un caso de prueba inconsistente o un problema en el código del sitio, le agradecemos informarlo al docente o abrir un reporte (*issue*) en el repositorio del curso.
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Documento redactado con apoyo de inteligencia artificial generativa bajo la dirección del docente. Si encuentra alguna ambigüedad o sugerencia de mejora, por favor compártala con el docente.*
+:::

@@ -1,0 +1,28 @@
+---
+title: "Diapositivas · Semana 2"
+subtitle: "Algoritmos, método de Pólya y diagramas de flujo"
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+En esta página puede revisar directamente las diapositivas base de la Semana 2 y descargar la plantilla oficial del método de Pólya.
+
+## Algoritmos y diagramas de flujo (método de Pólya)
+
+```{=html}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe class="slide-frame" src="diapositivas/clase-02.pdf" title="Diapositivas: Algoritmos y diagramas de flujo"></iframe>
+</div>
+```
+
+[Abrir PDF en pantalla completa](diapositivas/clase-02.pdf){.btn .btn-primary .btn-sm target="_blank"}
+[Descargar PDF](diapositivas/clase-02.pdf){.btn .btn-outline-secondary .btn-sm download=""}
+
+## Plantilla de trabajo
+
+- [Descargar plantilla del método de Pólya (PDF)](recursos/plantilla_metodo_polya_UdeA.pdf){target="_blank"}
+- [Descargar plantilla del método de Pólya (Word .docx)](recursos/plantilla_metodo_polya_UdeA.docx){download=""}
+
+::: {.callout-tip title="Visualización en dispositivos móviles"}
+Si su navegador móvil no muestra el visor embebido de PDF, utilice el botón **Abrir PDF en pantalla completa** o **Descargar PDF**.
+:::

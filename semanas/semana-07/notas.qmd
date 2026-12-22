@@ -1,0 +1,11 @@
+---
+title: "Notas de clase: Ciclo Para (for), series, divisores, primos y extremos"
+subtitle: "Semana 7 · Bloque 2 · Control de flujo"
+format: live-html
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+::: {.callout-warning title="En preparación"}
+Este capítulo del texto guía correspondiente a la **Semana 7** se encuentra en proceso de migración. Próximamente incluirá explicaciones paso a paso, diagramas, ejemplos ejecutables en Python y ejercicios de comprobación.
+:::

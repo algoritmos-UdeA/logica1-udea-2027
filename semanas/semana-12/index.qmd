@@ -1,0 +1,14 @@
+---
+title: "Semana 12 · Ordenamiento, búsqueda y arreglos parcialmente llenos"
+subtitle: "Bloque 3 · Modularidad y arreglos 1D"
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+::: {.callout-note title="Contenido en migración"}
+El material interactivo de la **Semana 12** se encuentra en proceso de migración y estructuración a formato de texto guía con bloques ejecutables en Pyodide.
+:::
+
+## Materiales de la semana
+
+- [Notas de clase](notas.qmd) *(en preparación)*

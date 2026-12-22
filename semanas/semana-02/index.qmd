@@ -1,0 +1,64 @@
+---
+title: "Semana 2 · Método de Pólya, diagramas de flujo y pseudocódigo"
+subtitle: "Bloque 1 · Fundamentos y algoritmos secuenciales"
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+::: {.callout-warning title="En revisión"}
+El contenido de esta semana ha sido consolidado con apoyo de inteligencia artificial a partir del material base del curso y se encuentra pendiente de revisión final por parte del docente.
+:::
+
+## Propósito de la semana
+
+Antes de escribir programas complejos en Python, es indispensable dominar cómo **analizar un problema**, **representar su solución de forma independiente del lenguaje** y **verificar a mano** que los pasos producen el resultado correcto. Esta semana introduce el **método de Pólya**, el modelado de datos (variables, constantes y tipos), los **diagramas de flujo**, el **pseudocódigo** y la **prueba de escritorio**.
+
+## Objetivos de aprendizaje
+
+Al finalizar esta semana, usted estará en capacidad de:
+
+- Aplicar los cuatro pasos del **método de Pólya** para plantear soluciones algorítmicas estructuradas.
+- Distinguir entre variables de **entrada**, **salida**, **auxiliares** y **constantes**, eligiendo tipos de datos adecuados (`int`, `float`, `str`, `bool`).
+- Construir algoritmos secuenciales usando **diagramas de flujo** y **pseudocódigo** con las convenciones del curso.
+- Verificar un algoritmo mediante **pruebas de escritorio** antes de implementarlo en Python.
+- Traducir un algoritmo secuencial verificado a un programa claro y ordenado en Python.
+
+## Materiales de la semana
+
+::: {.week-card-grid}
+
+::: {.week-card}
+### 📖 Notas de clase
+Capítulo completo del texto guía con los diagramas del curso, tres ejemplos resueltos paso a paso y ejercicios interactivos en Python.
+
+[Ir a las notas de clase](notas.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 📊 Diapositivas
+Visualización embebida de las diapositivas completas del tema (*Algoritmos y diagramas de flujo*).
+
+[Ver diapositivas](diapositivas.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 📝 Plantilla de Pólya
+Formato en blanco recomendado para desarrollar a mano sus análisis, diagramas y pruebas de escritorio.
+
+[PDF](recursos/plantilla_metodo_polya_UdeA.pdf){.btn .btn-outline-secondary .btn-sm target="_blank"}
+[Word (.docx)](recursos/plantilla_metodo_polya_UdeA.docx){.btn .btn-outline-secondary .btn-sm download=""}
+:::
+
+:::
+
+## Ruta de estudio sugerida (aula invertida)
+
+1. **Antes de clase:** lea las secciones 1 a 3 de las [Notas de clase](notas.qmd) para familiarizarse con los cuatro pasos de Pólya y la simbología de diagramas de flujo.
+2. **Durante la sesión:** analice junto con el docente los ejemplos guiados (área del triángulo, meses entre dos años y cálculo de nómina) apoyándose en las [Diapositivas](diapositivas.qmd).
+3. **Después de clase:** resuelva los ejercicios interactivos de comprobación al final de las notas y practique en papel con la plantilla de Pólya los ejercicios propuestos.
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para organizar esta guía semanal bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::

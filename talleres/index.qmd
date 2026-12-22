@@ -1,0 +1,29 @@
+---
+title: "Talleres de repaso"
+subtitle: "Ejercicios de preparación para las evaluaciones parciales"
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+::: {.callout-warning title="Sección en migración progresiva"}
+Los talleres de repaso se irán publicando en formato interactivo a medida que avance la migración de cada bloque semanal.
+:::
+
+Los talleres de repaso reúnen preguntas conceptuales, ejercicios de prueba de escritorio, detección de errores frecuentes y problemas de programación con casos de prueba verificados (sin soluciones publicadas, para fomentar el estudio autónomo).
+
+| Taller | Temática | Semanas asociadas | Estado |
+|---|---|---|---|
+| **Taller 1** | Expresiones y algoritmos secuenciales | Semanas 1–3 | En preparación |
+| **Taller 2** | Estructuras condicionales y ciclos | Semanas 4–8 | En preparación |
+| **Taller 3** | Funciones, contratos y módulos | Semanas 9–10 | En preparación |
+| **Taller 4** | Arreglos unidimensionales, búsqueda y ordenamiento | Semanas 11–12 | En preparación |
+| **Taller 5** | Programación orientada a objetos (UML y clases) | Semana 13 | En preparación |
+| **Taller 6** | Arreglos bidimensionales (matrices) y objetos | Semana 14 | En preparación |
+: {.striped .hover}
+
+## Cómo trabajar cada taller
+
+1. **Prediga a mano primero:** en los ejercicios de prueba de escritorio, trace el estado de las variables en papel antes de ejecutar cualquier código en Python.
+2. **Diseñe antes de codificar:** aplique el método de Pólya (Semanas 1–8) o especifique *Supone / Garantiza* y pruebas `assert` (Semanas 9–15).
+3. **Verifique casos límite:** no se conforme con un único caso típico; compruebe fronteras, valores nulos o entradas vacías.
+4. **Consulte oportunamente:** lleve sus intentos y dudas concretas a las sesiones de asesoría o monitoría.

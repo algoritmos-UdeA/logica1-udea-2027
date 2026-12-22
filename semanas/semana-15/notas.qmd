@@ -1,0 +1,11 @@
+---
+title: "Notas de clase: Persistencia de datos con archivos de texto y CSV"
+subtitle: "Semana 15 · Bloque 4 · Objetos, matrices y persistencia"
+format: live-html
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+::: {.callout-warning title="En preparación"}
+Este capítulo del texto guía correspondiente a la **Semana 15** se encuentra en proceso de migración. Próximamente incluirá explicaciones paso a paso, diagramas, ejemplos ejecutables en Python y ejercicios de comprobación.
+:::

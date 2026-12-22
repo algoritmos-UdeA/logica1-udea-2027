@@ -1,0 +1,15 @@
+---
+title: "Laboratorio 4 · Funciones (CAI)"
+subtitle: "Semana 10 · Práctica guiada"
+format: live-html
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+::: {.callout-warning title="En preparación"}
+Esta guía de laboratorio interactiva se encuentra en proceso de migración. Próximamente incluirá enunciados detallados, metodología del curso y ejercicios verificables con ssert directamente en el navegador.
+:::
+
+::: {.callout-important title="Entregas y fechas"}
+{{< var plataformas.nota_fechas >}}
+:::

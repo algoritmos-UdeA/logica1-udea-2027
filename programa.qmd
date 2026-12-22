@@ -1,0 +1,99 @@
+---
+title: "Programa del curso"
+subtitle: "{{< var curso.nombre >}} · Código {{< var curso.codigo >}}"
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+## Información general
+
+| Campo | Detalle |
+|---|---|
+| **Asignatura** | {{< var curso.nombre >}} |
+| **Código del curso** | {{< var curso.codigo >}} |
+| **Créditos académicos** | {{< var curso.creditos >}} |
+| **Tipo de curso** | {{< var curso.tipo >}} |
+| **Modalidad** | {{< var curso.modalidad >}} |
+| **Programa académico** | {{< var curso.programa >}} |
+| **Facultad / Institución** | {{< var curso.facultad >}} · {{< var curso.institucion >}} |
+| **Horas de interacción estudiante-profesor** | {{< var curso.horas_interaccion >}} |
+| **Horas de trabajo independiente** | {{< var curso.horas_independientes >}} |
+| **Horas totales del curso** | {{< var curso.horas_totales >}} |
+| **Prerrequisitos** | {{< var curso.prerrequisitos >}} |
+| **Correquisito** | {{< var curso.correquisito >}} |
+
+- **Documento oficial:** [Descargar microcurrículo oficial (PDF)](assets/documentos/2508208_Logica_y_Representacion_I.pdf){target="_blank"}
+
+## Propósito del curso
+
+La lógica de programación es una herramienta fundamental para el desarrollo de habilidades cognitivas y analíticas propias de la ingeniería. A través de esta asignatura se busca que usted aprenda a **identificar, analizar, abstraer, modelar y solucionar problemas** de manera estructurada, apoyándose en el pensamiento algorítmico.
+
+El curso recorre el proceso completo de construcción de una solución computacional: desde el análisis del problema y el diseño del algoritmo, hasta su implementación, prueba y verificación en el lenguaje de programación **Python**.
+
+## Resultados de aprendizaje
+
+Al finalizar el curso, usted estará en capacidad de:
+
+- Analizar un problema identificando correctamente sus entradas, el proceso y la salida asociados a su solución.
+- Emplear estructuras de control de flujo (selectivas y repetitivas) en el diseño de algoritmos y programas.
+- Descomponer problemas en funciones especificadas mediante contratos (*Supone / Garantiza*) y verificarlas con pruebas automáticas (`assert`).
+- Utilizar arreglos unidimensionales y bidimensionales para almacenar, recorrer, buscar y ordenar datos.
+- Aplicar los principios básicos de la programación orientada a objetos (abstracción, encapsulamiento y relaciones entre clases).
+- Leer y escribir información en archivos para dar persistencia a los datos de un programa.
+- Escribir programas en Python claros, modulares y verificados que resuelvan problemas computacionales reales.
+
+## Organización temática
+
+::: {.callout-note title="Nota sobre la progresión pedagógica"}
+El orden temático del curso prioriza una progresión gradual: inicia con algoritmos secuenciales y estructuras de control, introduce **funciones y pruebas con `assert`** como puente modular, aborda **arreglos unidimensionales** y posteriormente presenta la **Programación Orientada a Objetos**, **matrices** y **archivos**. De este modo, cada bloque se apoya directamente en el anterior.
+:::
+
+| Bloque | Semanas | Unidades cubiertas |
+|---|---|---|
+| **Bloque 1** | Semanas 1–3 | Presentación, conceptos básicos, método de Pólya, diagramas de flujo, pseudocódigo y fundamentos de Python |
+| **Bloque 2** | Semanas 4–8 | Estructuras condicionales (`if` / `elif` / `else`) y estructuras repetitivas (`while`, `for`, ciclos anidados) |
+| **Bloque 3** | Semanas 9–12 | Funciones, especificación, módulos, librerías, arreglos unidimensionales, ordenamiento y búsqueda |
+| **Bloque 4** | Semanas 13–16 | Programación Orientada a Objetos, matrices, persistencia con archivos y proyecto de aula |
+
+## Metodología
+
+El curso combina **aula invertida (*flipped classroom*)** y **aprendizaje basado en proyectos**:
+
+1. **Antes de cada sesión:** revise las notas de clase de la semana y ejecute los ejercicios interactivos iniciales.
+2. **Durante el encuentro sincrónico:** el tiempo se dedica a resolver dudas, profundizar en los conceptos clave y desarrollar ejercicios aplicados.
+3. **En las sesiones de laboratorio:** diseñe primero a mano (Pólya o diseño modular), implemente en Python y verifique su solución con casos de prueba.
+4. **De manera transversal:** construya un **proyecto de aula** que integra progresivamente los conceptos del semestre.
+
+## Evaluación y normativa académica
+
+| Momento de evaluación | Contenido evaluado | Semana referencial | Porcentaje |
+|---|---|---|---|
+| Evaluación parcial 1 | Algoritmos secuenciales | {{< var evaluacion.parcial1_semana >}} | {{< var evaluacion.parcial1_peso >}} |
+| Evaluación parcial 2 | Estructuras de control selectivas y repetitivas | {{< var evaluacion.parcial2_semana >}} | {{< var evaluacion.parcial2_peso >}} |
+| Evaluación parcial 3 | Programación orientada a objetos | {{< var evaluacion.parcial3_semana >}} | {{< var evaluacion.parcial3_peso >}} |
+| Evaluación parcial 4 | Arreglos 1D, 2D y archivos | {{< var evaluacion.parcial4_semana >}} | {{< var evaluacion.parcial4_peso >}} |
+| Laboratorios | Prácticas guiadas y sustentaciones | Semanas 3–14 | {{< var evaluacion.laboratorios_peso >}} |
+| Proyecto de aula | Proyecto integrador y sustentación | Transversal / Semana 16 | {{< var evaluacion.proyecto_peso >}} |
+| **Total** | | | **100 %** |
+
+- {{< var evaluacion.nota_evaluacion >}}
+- {{< var evaluacion.nota_cancelacion >}}
+
+## Equipo docente y canales de comunicación
+
+- **Docente:** {{< var oferta.docente_nombre >}} ([{{< var oferta.docente_correo >}}](mailto:{{< var oferta.docente_correo >}}))
+- **Monitores:** {{< var oferta.monitores >}}
+- **Plataforma institucional:** [{{< var plataformas.aula_virtual_nombre >}}]({{< var plataformas.aula_virtual_url >}})
+- **Atención a estudiantes:** {{< var oferta.atencion_estudiantes >}}
+
+## Recomendaciones para el éxito en la asignatura
+
+- Prepare las evaluaciones **comprendiendo los conceptos**; las diapositivas son una síntesis de clase, mientras que las notas de clase y los talleres constituyen el material de estudio principal.
+- Resuelva de forma autónoma, como mínimo, todos los ejercicios propuestos en cada semana y laboratorio.
+- Aproveche oportunamente los espacios de monitoría, asesoría docente y Bienestar Universitario ante cualquier dificultad académica o personal.
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Contenido organizado con apoyo de inteligencia artificial generativa bajo la dirección del docente. Si encuentra alguna inconsistencia, por favor infórmela al docente.*
+:::

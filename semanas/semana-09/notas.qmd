@@ -1,0 +1,11 @@
+---
+title: "Notas de clase: Funciones: definición, invocación y pruebas con assert"
+subtitle: "Semana 9 · Bloque 3 · Modularidad y arreglos 1D"
+format: live-html
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+::: {.callout-warning title="En preparación"}
+Este capítulo del texto guía correspondiente a la **Semana 9** se encuentra en proceso de migración. Próximamente incluirá explicaciones paso a paso, diagramas, ejemplos ejecutables en Python y ejercicios de comprobación.
+:::

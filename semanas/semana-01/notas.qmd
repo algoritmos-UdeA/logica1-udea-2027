@@ -1,0 +1,240 @@
+---
+title: "Notas de clase: El computador, algoritmos y lenguajes de programación"
+subtitle: "Semana 1 · Bloque 1: Fundamentos y algoritmos secuenciales"
+format: live-html
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+::: {.callout-warning title="En revisión"}
+Este capítulo del texto guía ha sido redactado con apoyo de inteligencia artificial a partir del material base del curso y se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-note title="Cómo estudiar estas notas"}
+Estas notas de clase funcionan como **texto guía** del curso. Léalas de manera continua y, cada vez que encuentre un bloque ejecutable de Python, prediga primero el resultado antes de pulsar **Run Code**. No necesita instalar nada para ejecutar los ejemplos de esta página: Python corre directamente en su navegador mediante Pyodide.
+:::
+
+## Objetivos de aprendizaje
+
+Al finalizar el estudio de este capítulo, usted estará en capacidad de:
+
+- Identificar los componentes esenciales de un computador (*hardware* y *software*) y el ciclo básico de ejecución de un programa.
+- Definir qué es un algoritmo y reconocer por qué el lenguaje natural resulta ambiguo para especificar soluciones computacionales.
+- Formular la estructura **Entrada → Proceso → Salida** para un problema cotidiano o matemático sencillo.
+- Diferenciar los lenguajes de alto y bajo nivel, así como el papel de un **compilador** frente a un **intérprete**.
+- Ejecutar sus primeras instrucciones en Python y configurar las herramientas locales requeridas para el curso.
+
+---
+
+## 1. El computador: *hardware* y *software*
+
+Un computador es una máquina electrónica capaz de recibir datos, procesarlos según un conjunto preciso de instrucciones y producir resultados. Para comprender cómo se ejecuta un programa, conviene distinguir dos dimensiones complementarias:
+
+- ***Hardware* (componente físico):** dispositivos de entrada (teclado, ratón, sensores), dispositivos de salida (pantalla, impresora), unidad central de procesamiento (**CPU**, encargada de ejecutar instrucciones aritméticas, lógicas y de control), memoria principal (**RAM**, volátil y de acceso rápido) y almacenamiento secundario (disco o unidad de estado sólido, persistente).
+- ***Software* (componente lógico):** programas y datos que indican al *hardware* qué hacer. Suele clasificarse en software de **sistema** (sistemas operativos), software de **desarrollo** (intérpretes, compiladores, editores de código) y software de **aplicación** (navegadores, hojas de cálculo, aplicaciones móviles).
+
+### ¿Cómo se ejecuta un programa?
+
+Cuando se solicita ejecutar un programa almacenado en el disco, el sistema operativo copia sus instrucciones a la **memoria principal (RAM)**. A partir de allí, la **CPU** lee y ejecuta las instrucciones una tras otra de manera secuencial (salvo que una estructura de control indique lo contrario), leyendo entradas y escribiendo resultados.
+
+```{mermaid}
+flowchart LR
+    E[Dispositivos de entrada] --> RAM[Memoria principal RAM]
+    D[Almacenamiento / Disco] -. Carga del programa .-> RAM
+    RAM <--> CPU[Unidad Central de Procesamiento CPU]
+    RAM --> S[Dispositivos de salida]
+```
+
+![Arquitectura general de un computador: interacción entre CPU, memoria principal, interconexión y periféricos (imagen de las diapositivas del curso).](img/arquitectura_computador.png){.diagrama width="62%" fig-align="center"}
+
+---
+
+## 2. Del problema al algoritmo
+
+Resolver un problema en ingeniería no comienza escribiendo código, sino entendiendo con precisión qué se busca. Un **algoritmo** es una secuencia **finita**, **ordenada** y **no ambigua** de pasos computables que transforma unas entradas en una salida esperada.
+
+### ¿Por qué el lenguaje natural no basta?
+
+En el ejemplo clásico de *preparar un sándwich de mantequilla de maní*, una instrucción humana como *«unte mantequilla en el pan»* parece obvia, pero deja decenas de detalles sin especificar: ¿el frasco está cerrado?, ¿con qué utensilio se toma la mantequilla?, ¿en cuál cara de la tajada se aplica?, ¿cuánta cantidad?
+
+Un computador no posee sentido común ni puede adivinar intenciones: ejecuta literalmente lo que se le ordena. Por ello, todo algoritmo debe cumplir tres propiedades fundamentales:
+
+1. **Precisión (no ambigüedad):** cada paso debe tener una única interpretación posible.
+2. **Finitud:** debe terminar después de un número finito de pasos.
+3. **Definición y efectividad:** ante las mismas entradas válidas, debe producir siempre la misma salida esperada mediante operaciones realizables.
+
+### El modelo Entrada → Proceso → Salida
+
+Todo algoritmo del curso se analiza inicialmente identificando tres elementos:
+
+```{mermaid}
+flowchart LR
+    I[Entradas<br/>Datos que recibe el problema] --> P[Proceso<br/>Secuencia de pasos y cálculos]
+    P --> O[Salidas<br/>Resultados que entrega el algoritmo]
+```
+
+Por ejemplo, para calcular el área de un triángulo:
+
+- **Entradas:** la longitud de la base y la altura (números positivos).
+- **Proceso:** multiplicar la base por la altura y dividir el resultado entre 2.
+- **Salida:** el área calculada.
+
+En la [Semana 2](../semana-02/notas.qmd) formalizará este análisis paso a paso mediante el **método de Pólya**, diagramas de flujo y pseudocódigo.
+
+---
+
+## 3. Lenguajes de programación y traductores
+
+Programar consiste en traducir un algoritmo diseñado por un ser humano a un **lenguaje de programación** con sintaxis y semántica estrictas, comprensible indirectamente por el computador.
+
+### Niveles de lenguaje
+
+- **Lenguaje de máquina y bajo nivel (ensamblador):** muy cercanos a las instrucciones binarias del procesador; difíciles de leer y escribir para los seres humanos, y dependientes de la arquitectura del *hardware*.
+- **Lenguajes de alto nivel (Python, Java, C, Fortran):** diseñados para expresar algoritmos con palabras y estructuras más cercanas al razonamiento humano y matemático, independientes del procesador específico.
+
+![Evolución histórica de los lenguajes de programación desde los fundamentos hasta las generaciones modernas (imagen de las diapositivas del curso).](img/evolucion_lenguajes.png){.diagrama width="78%" fig-align="center"}
+
+### Compiladores frente a intérpretes
+
+Para que un programa escrito en un lenguaje de alto nivel pueda ejecutarse en la CPU, se requiere un **traductor**:
+
+| Tipo de traductor | Cómo funciona | Ejemplos habituales |
+|---|---|---|
+| **Compilador** | Traduce todo el código fuente a lenguaje de máquina **antes** de ejecutarlo, generando un archivo ejecutable. | C, C++ |
+| **Intérprete** | Lee, traduce y ejecuta el código instrucción por instrucción (o a través de una representación intermedia). | Python |
+| **Ensamblador** | Traduce instrucciones de lenguaje ensamblador (bajo nivel) a código de máquina. | NASM, GAS |
+
+### Un mismo «Hola mundo» en tres lenguajes
+
+Observe cómo el mismo programa elemental —mostrar un mensaje en pantalla— varía en complejidad sintáctica entre distintos lenguajes de alto nivel:
+
+::: {.panel-tabset}
+
+#### Python
+```python
+print("Hola mundo")
+```
+
+#### Java
+```java
+public class HolaMundo {
+    public static void main(String[] args) {
+        System.out.println("Hola mundo");
+    }
+}
+```
+
+#### C
+```c
+#include <stdio.h>
+
+int main(void) {
+    printf("Hola mundo\n");
+    return 0;
+}
+```
+
+:::
+
+Python permite concentrarse desde el inicio en la **lógica del problema y el diseño algorítmico**, reduciendo el ruido sintáctico en los primeros pasos.
+
+---
+
+## 4. Primer contacto interactivo con Python
+
+Aunque el estudio formal de las variables y expresiones en Python comenzará en la [Semana 3](../semana-03/notas.qmd), puede probar desde ahora cómo responde el intérprete de Python directamente en esta página.
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Observe las tres líneas siguientes. ¿Qué aparecerá exactamente en pantalla al pulsar **Run Code**? Modifique el texto dentro de las comillas o los números y vuelva a ejecutarlo.
+:::
+
+```{pyodide}
+print("Bienvenido a Lógica y Representación I")
+print("Universidad de Antioquia")
+print("Resultado de 6 * 7 =", 6 * 7)
+```
+
+::: {.callout-warning title="⚠️ Error frecuente: olvidar cerrar comillas o paréntesis"}
+En Python, las cadenas de texto deben abrir y cerrar con el mismo tipo de comilla (`"..."` o `'...'`), y cada paréntesis `(` debe tener su cierre `)`. Si falta alguno, el intérprete detiene la ejecución e informa un `SyntaxError`.
+:::
+
+### Ejercicio rápido de comprobación
+
+Complete la siguiente instrucción para calcular el área de un triángulo de `base = 8` y `altura = 5` (fórmula: base multiplicada por altura, dividida entre 2) y guarde el resultado en la variable `area`.
+
+```{pyodide}
+#| exercise: sem01_area_triangulo
+base = 8
+altura = 5
+area = ______
+area
+```
+
+::: {.hint exercise="sem01_area_triangulo"}
+Use `*` para multiplicar y `/` para dividir: `(base * altura) / 2`.
+:::
+
+::: {.solution exercise="sem01_area_triangulo"}
+::: {.callout-tip title="Solución de referencia" collapse="true"}
+```python
+base = 8
+altura = 5
+area = (base * altura) / 2
+area
+```
+:::
+:::
+
+```{pyodide}
+#| exercise: sem01_area_triangulo
+#| check: true
+try:
+    assert abs(result - 20.0) < 1e-6, (
+        f"Se esperaba 20.0, pero se obtuvo {result}. Verifique la fórmula del área del triángulo."
+    )
+    feedback = {
+        "correct": True,
+        "message": "Correcto. El área calculada es 20.0 y ya ejecutó su primera verificación automática en Python."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+## 5. Entorno de trabajo y actividades de calentamiento {#entorno-de-trabajo-y-actividades-de-calentamiento}
+
+Además de este sitio interactivo, durante el semestre trabajará con herramientas instaladas en su computador (consulte los enlaces de descarga en [Recursos y bibliografía](../../recursos/index.qmd)):
+
+- **Obligatorias antes del primer laboratorio:** **Anaconda** (incluye Python, Spyder y Jupyter Notebook), **Visual Studio Code** (con la extensión oficial de Python) y **draw.io** (para diagramas de flujo y esquemas).
+- **Opcional:** **PyCharm**.
+- **En línea (sin instalación):** **Python Tutor** (para visualizar paso a paso el estado de las variables) y **CodeSkulptor**.
+
+### Actividades introductorias de pensamiento algorítmico (Code.org)
+
+Antes de entrar en la codificación formal, realice estas tres actividades visuales para desarrollar intuición sobre secuencias, decisiones y repeticiones (no requieren cuenta ni instalación):
+
+1. [**Classic Maze**](https://studio.code.org/hoc/1) — secuencia de instrucciones y repeticiones básicas.
+2. [**Flappy Code**](https://studio.code.org/s/flappy) — eventos y toma de decisiones.
+3. [**Minecraft: Hero's Journey**](https://studio.code.org/courses/hero/units/1) — integración de secuencias, ciclos y condicionales.
+
+### Lista de verificación de la Semana 1
+
+Utilice esta lista para comprobar que completó la preparación inicial antes del primer laboratorio:
+
+- [ ] Anaconda instalado y verificado en su equipo.
+- [ ] Visual Studio Code instalado con la extensión oficial de Python.
+- [ ] draw.io instalado (o probado en su versión web).
+- [ ] Python Tutor y CodeSkulptor explorados con un ejemplo sencillo.
+- [ ] Actividades de Code.org completadas (*Classic Maze*, *Flappy Code*, *Minecraft: Hero's Journey*).
+- [ ] Lectura del [Programa del curso](../../programa.qmd) y la [Política de uso de IA](../../politicas-ia.qmd).
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para redactar y organizar estas notas de clase a partir del material base del curso bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::

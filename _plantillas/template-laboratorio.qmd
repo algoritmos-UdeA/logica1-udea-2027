@@ -1,0 +1,112 @@
+---
+title: "Laboratorio N: [Título de la práctica]"
+subtitle: "Semana X · Práctica guiada"
+format: live-html
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+::: {.callout-warning title="En revisión"}
+Esta guía de laboratorio se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-important title="Entregas y fechas"}
+{{< var plataformas.nota_fechas >}}
+Consulte en [{{< var plataformas.aula_virtual_nombre >}}]({{< var plataformas.aula_virtual_url >}}) la fecha de entrega, la modalidad de sustentación y las instrucciones de envío.
+:::
+
+## Antes de empezar
+
+Antes de iniciar la práctica, asegúrese de haber estudiado las [Notas de clase](notas.qmd) correspondientes y tenga presente la [Política de uso de IA](../../politicas-ia.qmd).
+
+## Objetivos
+
+Al finalizar este laboratorio, usted estará en capacidad de:
+
+- [Objetivo 1].
+- [Objetivo 2].
+- [Objetivo 3].
+
+## Metodología de trabajo
+
+Siga de forma ordenada el ciclo de construcción del curso:
+
+1. **Entender y diseñar:** identifique entradas, proceso, salidas y casos límite antes de escribir código.
+2. **Especificar:** lea con atención las cláusulas *Supone* y *Garantiza* de cada función.
+3. **Implementar:** escriba su solución reemplazando `pass` dentro del editor interactivo.
+4. **Verificar:** ejecute las pruebas automáticas `assert` y compruebe que todos los casos pasen sin errores.
+
+---
+
+## Nivel 1 — [Nombre del problema]
+
+Redacte aquí el enunciado claro del problema, indicando exactamente qué recibe y qué debe retornar la función.
+
+### Casos de prueba de referencia
+
+| Entrada(s) | Retorno esperado | Tipo de caso |
+|---|---|---|
+| `7, 4, 1` | `11` | Típico |
+| `5, 5, 2` | `0` | Límite |
+| `8, 0, 3` | `0` | Especial |
+
+### Implementación y verificación automática
+
+```{pyodide}
+#| exercise: lab_nivel1
+def calcular_resultado(a, b, operacion):
+    """
+    Calcula el resultado de aplicar una operación aritmética entre a y b.
+
+    Supone:
+        a y b son enteros >= 0; si operacion == 2, entonces a >= b.
+        operacion pertenece a {1, 2, 3} (1: suma, 2: resta, 3: producto).
+    Garantiza:
+        Retorna el resultado entero de aplicar la operación indicada.
+    """
+    # COMPLETE su implementación aquí
+    pass
+```
+
+::: {.hint exercise="lab_nivel1"}
+Evalúe `operacion` con una estructura `if / elif / else` y retorne el resultado mediante `return` (evite `print` dentro de la función).
+:::
+
+```{pyodide}
+#| exercise: lab_nivel1
+#| check: true
+try:
+    assert "calcular_resultado" in globals(), (
+        "No se encontró la función `calcular_resultado`. Conserve exactamente su nombre."
+    )
+    assert calcular_resultado(7, 4, 1) == 11, "Fallo en suma: calcular_resultado(7, 4, 1) debe retornar 11."
+    assert calcular_resultado(9, 3, 2) == 6, "Fallo en resta: calcular_resultado(9, 3, 2) debe retornar 6."
+    assert calcular_resultado(6, 7, 3) == 42, "Fallo en producto: calcular_resultado(6, 7, 3) debe retornar 42."
+    assert calcular_resultado(5, 5, 2) == 0, "Fallo en límite: calcular_resultado(5, 5, 2) debe retornar 0."
+    assert calcular_resultado(8, 0, 3) == 0, "Fallo en especial: calcular_resultado(8, 0, 3) debe retornar 0."
+
+    feedback = {
+        "correct": True,
+        "message": "Todas las pruebas `assert` pasaron satisfactoriamente (5/5 casos verificados)."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": f"Prueba fallida: {e}"}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en tiempo de ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+## Entregables y verificación en entorno local
+
+::: {.callout-tip title="Traslado a archivos locales"}
+Una vez que sus funciones superen las pruebas en el navegador, integre el código en sus archivos `.py` locales (por ejemplo, módulo de funciones, archivo `test_*.py` y `main.py` con guarda `if __name__ == "__main__":`) y verifique su ejecución desde la terminal antes de realizar la entrega.
+:::
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para adaptar y estructurar esta guía de laboratorio bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::

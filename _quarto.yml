@@ -1,0 +1,147 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "semanas/**/*.qmd"
+    - "talleres/**/*.qmd"
+    - "recursos/**/*.qmd"
+    - "!_fuente/**"
+    - "!_plantillas/**"
+
+lang: es
+
+website:
+  title: "{{< var curso.nombre >}}"
+  description: "Sitio web interactivo y texto guía del curso Lógica y Representación I — Universidad de Antioquia."
+  site-url: "https://algoritmos-udea.github.io/logica1-udea-2027"
+  repo-url: "https://github.com/algoritmos-UdeA/logica1-udea-2027"
+  repo-actions: [issue]
+  page-navigation: true
+  bread-crumbs: true
+  search:
+    location: navbar
+    type: overlay
+
+  navbar:
+    pinned: true
+    left:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Programa"
+        href: programa.qmd
+      - text: "Semanas"
+        href: semanas/semana-01/index.qmd
+      - text: "Talleres"
+        href: talleres/index.qmd
+      - text: "Recursos"
+        href: recursos/index.qmd
+      - text: "Uso de IA"
+        href: politicas-ia.qmd
+    right:
+      - icon: github
+        href: "https://github.com/algoritmos-UdeA/logica1-udea-2027"
+        aria-label: "Repositorio en GitHub"
+
+  sidebar:
+    - id: semanas
+      title: "Ruta por semanas"
+      style: docked
+      collapse-level: 1
+      contents:
+        - section: "Bloque 1 · Fundamentos y secuenciales"
+          contents:
+            - section: "Semana 1 · Introducción y algoritmos"
+              href: semanas/semana-01/index.qmd
+              contents:
+                - semanas/semana-01/notas.qmd
+                - semanas/semana-01/diapositivas.qmd
+            - section: "Semana 2 · Polya y diagramas de flujo"
+              href: semanas/semana-02/index.qmd
+              contents:
+                - semanas/semana-02/notas.qmd
+                - semanas/semana-02/diapositivas.qmd
+            - section: "Semana 3 · Fundamentos de Python"
+              href: semanas/semana-03/index.qmd
+              contents:
+                - semanas/semana-03/notas.qmd
+                - semanas/semana-03/laboratorio.qmd
+        - section: "Bloque 2 · Control de flujo"
+          contents:
+            - section: "Semana 4 · Condicionales"
+              href: semanas/semana-04/index.qmd
+              contents:
+                - semanas/semana-04/notas.qmd
+            - section: "Semana 5 · Ciclo Mientras (while)"
+              href: semanas/semana-05/index.qmd
+              contents:
+                - semanas/semana-05/notas.qmd
+                - semanas/semana-05/laboratorio.qmd
+            - section: "Semana 6 · Bandera, centinela y break"
+              href: semanas/semana-06/index.qmd
+              contents:
+                - semanas/semana-06/notas.qmd
+            - section: "Semana 7 · Ciclo Para (for) y series"
+              href: semanas/semana-07/index.qmd
+              contents:
+                - semanas/semana-07/notas.qmd
+            - section: "Semana 8 · Ciclos anidados"
+              href: semanas/semana-08/index.qmd
+              contents:
+                - semanas/semana-08/notas.qmd
+                - semanas/semana-08/laboratorio.qmd
+        - section: "Bloque 3 · Modularidad y arreglos 1D"
+          contents:
+            - section: "Semana 9 · Funciones y assert"
+              href: semanas/semana-09/index.qmd
+              contents:
+                - semanas/semana-09/notas.qmd
+            - section: "Semana 10 · Diseño, módulos y librerías"
+              href: semanas/semana-10/index.qmd
+              contents:
+                - semanas/semana-10/notas.qmd
+                - semanas/semana-10/laboratorio.qmd
+            - section: "Semana 11 · Arreglos unidimensionales"
+              href: semanas/semana-11/index.qmd
+              contents:
+                - semanas/semana-11/notas.qmd
+            - section: "Semana 12 · Ordenamiento y búsqueda"
+              href: semanas/semana-12/index.qmd
+              contents:
+                - semanas/semana-12/notas.qmd
+        - section: "Bloque 4 · Objetos, matrices y persistencia"
+          contents:
+            - section: "Semana 13 · Programación Orientada a Objetos"
+              href: semanas/semana-13/index.qmd
+              contents:
+                - semanas/semana-13/notas.qmd
+            - section: "Semana 14 · Matrices y objetos"
+              href: semanas/semana-14/index.qmd
+              contents:
+                - semanas/semana-14/notas.qmd
+                - semanas/semana-14/laboratorio.qmd
+            - section: "Semana 15 · Archivos y persistencia"
+              href: semanas/semana-15/index.qmd
+              contents:
+                - semanas/semana-15/notas.qmd
+            - section: "Semana 16 · Proyecto final y cierre"
+              href: semanas/semana-16/index.qmd
+
+  page-footer:
+    left: "{{< var curso.institucion >}} · {{< var curso.programa >}}"
+    right: "Código {{< var curso.codigo >}} · Sitio interactivo con Quarto + Pyodide"
+
+theme:
+  light: cosmo
+  dark: darkly
+css: styles.css
+toc: true
+toc-depth: 3
+code-copy: true
+code-overflow: wrap
+lightbox: true
+mermaid:
+  theme: neutral
+
+format:
+  html: default

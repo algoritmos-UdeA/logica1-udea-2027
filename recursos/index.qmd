@@ -1,0 +1,76 @@
+---
+title: "Recursos y bibliografía"
+subtitle: "Herramientas, textos de referencia y plataformas de práctica"
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+En esta página encontrará las herramientas necesarias para trabajar localmente, las plataformas en línea recomendadas y la bibliografía de referencia de **{{< var curso.nombre >}}**.
+
+## 1. Herramientas locales de trabajo
+
+| Herramienta | Propósito | Prioridad | Descarga |
+|---|---|---|---|
+| **Anaconda** | Distribución de Python con intérprete, Spyder y Jupyter Notebook | Obligatoria | [anaconda.com/download](https://www.anaconda.com/download) |
+| **Visual Studio Code** | Editor de código con la extensión oficial de Python | Obligatoria | [code.visualstudio.com](https://code.visualstudio.com/download) |
+| **draw.io (diagrams.net)** | Construcción de diagramas de flujo, árboles *top-down* y UML | Obligatoria | [get.diagrams.net](https://get.diagrams.net) / [app.diagrams.net](https://app.diagrams.net) |
+| **PyCharm** | Entorno de desarrollo (IDE) alternativo especializado en Python | Opcional | [jetbrains.com/pycharm](https://www.jetbrains.com/pycharm/download) |
+
+## 2. Herramientas en línea (sin instalación)
+
+| Herramienta | Utilidad en el curso | Enlace |
+|---|---|---|
+| **Python Tutor** | Visualiza paso a paso la ejecución de código, memoria, ciclos, funciones y objetos | [pythontutor.com](https://pythontutor.com) |
+| **CodeSkulptor** | Entorno ligero de Python en el navegador para principiantes | [py3.codeskulptor.org](https://py3.codeskulptor.org) |
+
+## 3. Repasos interactivos de Python *(en preparación)*
+
+Próximamente se integrarán aquí cuatro guías autocontenidas enfocadas exclusivamente en sintaxis y comportamiento de Python:
+
+1. Repaso básico de Python (variables, tipos, operadores y entrada/salida).
+2. Control de flujo (`if`/`elif`/`else`, `while`, `for`, `break`, `continue`).
+3. Funciones en Python.
+4. Tipos de datos estructurados.
+
+## 4. Bibliografía de referencia
+
+| Referencia | Enfoque |
+|---|---|
+| Skiena, S. S. *The Algorithm Design Manual*, 3.ª ed., Springer, 2020 | Algoritmos y estructuras de datos |
+| Mailund, T. *Introduction to Computational Thinking*, Apress, 2021 | Pensamiento computacional y Python |
+| Klein, S. T. *Basic Concepts in Algorithms*, World Scientific, 2021 | Diseño de algoritmos |
+| Joyanes Aguilar, L. *Fundamentos de programación*, 5.ª ed., McGraw-Hill, 2020 | Algoritmos, estructuras de datos y objetos (en español) |
+| Herrera, A., Ebratt, R. & Capacho, J. *Diseño y construcción de algoritmos*, Universidad del Norte, 2016 | Algoritmos y programación (en español) |
+| Matthes, E. *Python Crash Course*, No Starch Press, 2023 | Programación práctica en Python |
+| Liang, Y. D. *Introduction to Programming Using Python*, Pearson | Programación estructurada, POO y matrices |
+| Gaddis, T. *Starting Out with Python*, Pearson | Fundamentos de programación en Python |
+
+## 5. Cursos universitarios y libros abiertos recomendados
+
+| Recurso | Institución / Plataforma | Enlace |
+|---|---|---|
+| **CS50P:** Introduction to Programming with Python | Harvard | [cs50.harvard.edu/python](https://cs50.harvard.edu/python/) |
+| **CS50x:** Introduction to Computer Science | Harvard | [cs50.harvard.edu/x](https://cs50.harvard.edu/x/) |
+| **6.100L:** Introduction to CS and Programming Using Python | MIT OpenCourseWare | [ocw.mit.edu (6.100L)](https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/) |
+| **CS106A:** Programming Methodology | Stanford | [cs106a.stanford.edu](https://cs106a.stanford.edu/) |
+| **Composing Programs** | UC Berkeley | [composingprograms.com](https://www.composingprograms.com/) |
+| **Think Python 3e** | Allen Downey | [allendowney.github.io/ThinkPython](https://allendowney.github.io/ThinkPython/) |
+| **Foundations of Python Programming (FOPP)** | Runestone Academy | [runestone.academy (FOPP)](https://runestone.academy/ns/books/published/fopp/index.html) |
+| **PythonEd** (en español) | Runestone Academy | [runestone.academy (PythonEd)](https://runestone.academy/ns/books/published/pythoned/index.html) |
+
+## 6. Plataformas de práctica y jueces automáticos
+
+| Plataforma | Nivel y enfoque | Enlace |
+|---|---|---|
+| **Code.org** | Calentamiento visual: secuencias, condicionales y ciclos | [code.org](https://code.org) |
+| **CS Circles (Waterloo)** | Curso interactivo inicial en el navegador con juez automático | [cscircles.cemc.uwaterloo.ca](https://cscircles.cemc.uwaterloo.ca/) |
+| **Rosalind (Python Village)** | Retos progresivos en Python y bioinformática | [rosalind.info](https://rosalind.info/problems/locations/) |
+| **Project Euler** | Problemas matemático-algorítmicos | [projecteuler.net](https://projecteuler.net/) |
+| **Advent of Code** | Retos diarios progresivos (primeros días aptos para principiantes) | [adventofcode.com](https://adventofcode.com/) |
+| **Exercism** | Práctica guiada con retroalimentación y buenas prácticas | [exercism.org](https://exercism.org) |
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Recursos compilados y organizados con apoyo de inteligencia artificial generativa bajo la dirección del docente. Si detecta algún enlace roto, por favor repórtelo en el repositorio.*
+:::

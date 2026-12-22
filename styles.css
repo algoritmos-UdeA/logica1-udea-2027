@@ -1,0 +1,55 @@
+/* Estilos personalizados ligeros para Lógica y Representación I */
+
+.badge-ai {
+  margin-bottom: 0.75rem;
+}
+
+.schedule-table td,
+.schedule-table th {
+  vertical-align: middle;
+}
+
+.schedule-table td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.slide-frame {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.week-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.week-card {
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+}
+
+.week-card h3 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+/* Asegurar legibilidad de diagramas con fondo claro/transparente en modo oscuro */
+.diagrama,
+.quarto-dark .content figure img,
+.quarto-dark .content img.diagrama {
+  background-color: #ffffff;
+  border-radius: 6px;
+  padding: 6px;
+}
+
+.content figure img {
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 6px;
+}

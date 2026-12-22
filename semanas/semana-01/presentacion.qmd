@@ -1,0 +1,90 @@
+---
+title: "{{< var curso.nombre >}}"
+subtitle: "Presentación general del curso · Código {{< var curso.codigo >}}"
+author: "{{< var oferta.docente_nombre >}} · {{< var curso.institucion >}}"
+format:
+  revealjs:
+    theme: simple
+    css: ../../slides.css
+    toc: false
+    width: 1280
+    height: 720
+    margin: 0.08
+    slide-number: true
+    transition: fade
+    chalkboard: false
+    footer: "{{< var curso.nombre >}} · {{< var curso.programa >}} — {{< var curso.institucion >}}"
+---
+
+## Bienvenida
+
+**{{< var curso.nombre >}}** (código {{< var curso.codigo >}})
+
+- **Programa:** {{< var curso.programa >}} — {{< var curso.facultad >}}
+- **Créditos:** {{< var curso.creditos >}} ({{< var curso.horas_interaccion >}} h interacción · {{< var curso.horas_independientes >}} h independientes)
+- **Correquisito:** {{< var curso.correquisito >}}
+- **Periodo:** {{< var oferta.periodo >}}
+
+::: {.notes}
+Presentación atemporal generada a partir de `_variables.yml`.
+:::
+
+## Equipo docente y horarios
+
+- **Docente:** {{< var oferta.docente_nombre >}} ([{{< var oferta.docente_correo >}}](mailto:{{< var oferta.docente_correo >}}))
+- **Monitores:** {{< var oferta.monitores >}}
+- **Teoría:** {{< var oferta.horario_teoria >}} · Salón: {{< var oferta.salon_teoria >}}
+- **Laboratorio:** {{< var oferta.horario_laboratorio >}} · Salón: {{< var oferta.salon_laboratorio >}}
+- **Plataforma:** [{{< var plataformas.aula_virtual_nombre >}}]({{< var plataformas.aula_virtual_url >}})
+
+## Objetivos del curso
+
+Al finalizar el curso, usted estará en capacidad de:
+
+1. **Reconocer** los componentes del computador y el proceso general de desarrollo de software.
+2. **Formular** soluciones algorítmicas con estructuras secuenciales, selectivas y repetitivas.
+3. **Modularizar** programas mediante funciones especificadas y pruebas automáticas con `assert`.
+4. **Representar** problemas reales con arreglos, matrices, Programación Orientada a Objetos y archivos en **Python**.
+
+## Ruta de 16 semanas
+
+| Bloque | Semanas | Eje temático |
+|---|---|---|
+| **Bloque 1** | 1 – 3 | Conceptos básicos, método de Pólya y fundamentos de Python |
+| **Bloque 2** | 4 – 8 | Estructuras condicionales y estructuras repetitivas (`while`, `for`, ciclos anidados) |
+| **Bloque 3** | 9 – 12 | Funciones, pruebas `assert`, módulos, arreglos 1D, ordenamiento y búsqueda |
+| **Bloque 4** | 13 – 16 | Programación Orientada a Objetos, matrices, archivos y proyecto de aula |
+: {tbl-colwidths="[16, 14, 70]"}
+
+## Metodología: aula invertida
+
+1. **Antes de clase:** lea las *Notas de clase* en este sitio y ejecute los bloques interactivos de Python.
+2. **Durante la sesión:** resolvemos dudas, analizamos casos límite y diseñamos algoritmos en conjunto.
+3. **En el laboratorio:** diseñe primero a mano, implemente en Python y verifique con casos de prueba.
+4. **Proyecto de aula:** construya de forma progresiva una aplicación integradora.
+
+## Evaluación
+
+| Componente | Semana referencial | Porcentaje |
+|---|---|---|
+| Evaluación parcial 1 (Secuenciales) | {{< var evaluacion.parcial1_semana >}} | {{< var evaluacion.parcial1_peso >}} |
+| Evaluación parcial 2 (Control de flujo) | {{< var evaluacion.parcial2_semana >}} | {{< var evaluacion.parcial2_peso >}} |
+| Evaluación parcial 3 (POO) | {{< var evaluacion.parcial3_semana >}} | {{< var evaluacion.parcial3_peso >}} |
+| Evaluación parcial 4 (Arreglos y archivos) | {{< var evaluacion.parcial4_semana >}} | {{< var evaluacion.parcial4_peso >}} |
+| Laboratorios | Semanas 3 – 14 | {{< var evaluacion.laboratorios_peso >}} |
+| Proyecto de aula | Transversal / Semana 16 | {{< var evaluacion.proyecto_peso >}} |
+: {tbl-colwidths="[54, 28, 18]"}
+
+*{{< var evaluacion.nota_evaluacion >}}*
+
+## Uso responsable de inteligencia artificial
+
+- **Usos razonables:** pedir explicaciones alternativas, entender mensajes de error propios o proponer casos de prueba adicionales.
+- **Usos no razonables:** generar soluciones de laboratorios, talleres o parciales, o entregar código que usted no comprenda.
+- **Regla clave:** toda entrega requiere **sustentación individual** y declaración de uso de herramientas de IA.
+
+## Herramientas y recomendaciones
+
+- **Instale antes del primer laboratorio:** Anaconda, Visual Studio Code (extensión de Python) y draw.io.
+- **Estudie para comprender, no para memorizar:** las diapositivas son una guía; las notas de clase y la práctica constante son la clave.
+- **Busque apoyo a tiempo:** aproveche las monitorías, las asesorías docentes y Bienestar Universitario.

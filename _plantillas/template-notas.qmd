@@ -1,0 +1,112 @@
+---
+title: "Notas de clase: [Título del tema]"
+subtitle: "Semana X · Bloque Y"
+format: live-html
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+::: {.callout-warning title="En revisión"}
+Este capítulo ha sido redactado con apoyo de inteligencia artificial a partir del material base del curso y se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-note title="Antes de empezar"}
+Antes de estudiar estas notas, revise los conceptos previos de la [Semana anterior](../semana-XX/notas.qmd).
+:::
+
+## Objetivos de aprendizaje
+
+Al finalizar la lectura y los ejercicios de este capítulo, usted estará en capacidad de:
+
+- [Objetivo 1 en verbo medible].
+- [Objetivo 2 en verbo medible].
+- [Objetivo 3 en verbo medible].
+
+## 1. Motivación y concepto central
+
+Desarrolle aquí el concepto en prosa continua (estilo texto guía, sin copiar viñetas sueltas). Utilice lenguaje impersonal para la explicación técnica (*se evalúa, se recorre, se almacena*) y trate al estudiante de **usted** en las indicaciones.
+
+```{mermaid}
+flowchart TD
+    A([Inicio]) --> B[/Leer datos/]
+    B --> C[Procesar]
+    C --> D[/Mostrar resultado/]
+    D --> E([Fin])
+```
+
+::: {.callout-important title="📏 Convención del curso"}
+Recuerde aplicar `snake_case` para variables y funciones, `MAYUSCULAS` para constantes y formato decimal con *f-strings* (`f"{valor:.2f}"`).
+:::
+
+## 2. Ejemplo guiado
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Antes de pulsar **Run Code**, determine en papel qué resultado producirá el siguiente fragmento y contraste luego con la salida real.
+:::
+
+```{pyodide}
+# Modifique los valores de entrada para experimentar con distintos casos
+base = 6
+altura = 4
+
+area = (base * altura) / 2
+print(f"Área del triángulo: {area:.2f}")
+```
+
+::: {.callout-warning title="⚠️ Error frecuente"}
+Explique aquí un error típico real observado en estudiantes, su síntoma exacto y cómo corregirlo.
+:::
+
+## 3. Ejercicio de comprobación
+
+Complete el siguiente bloque para verificar su comprensión del concepto.
+
+```{pyodide}
+#| exercise: ex_plantilla_teoria
+lado = 5
+# Calcule el perímetro de un cuadrado de lado `lado`
+perimetro = ______
+perimetro
+```
+
+::: {.hint exercise="ex_plantilla_teoria"}
+El perímetro de un cuadrado equivale a cuatro veces la longitud de su lado.
+:::
+
+::: {.solution exercise="ex_plantilla_teoria"}
+::: {.callout-tip title="Solución de referencia" collapse="true"}
+```python
+lado = 5
+perimetro = 4 * lado
+perimetro
+```
+:::
+:::
+
+```{pyodide}
+#| exercise: ex_plantilla_teoria
+#| check: true
+try:
+    assert result == 20, f"Se esperaba 20, pero se obtuvo {result}."
+    feedback = {
+        "correct": True,
+        "message": "Correcto. El perímetro calculado coincide con el valor esperado."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+## Recursos complementarios
+
+- Visualice la ejecución paso a paso en [Python Tutor](https://pythontutor.com/python-compiler.html#mode=edit).
+- Consulte las diapositivas de apoyo de esta semana en [Diapositivas](diapositivas.qmd).
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para redactar y organizar estas notas de clase a partir del material del curso bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::

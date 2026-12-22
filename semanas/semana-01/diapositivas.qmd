@@ -1,0 +1,37 @@
+---
+title: "Diapositivas · Semana 1"
+subtitle: "Presentación del curso y Conceptos básicos"
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+En esta página puede visualizar directamente las dos presentaciones de la Semana 1 o abrirlas en pantalla completa.
+
+## 1. Presentación general del curso (interactiva)
+
+Esta presentación está construida en formato web (`RevealJS`) y sincronizada automáticamente con los datos vigentes del curso. Use las teclas de flecha (`←` / `→`) o haga clic en los controles para avanzar.
+
+```{=html}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe class="slide-frame" src="presentacion.html" title="Presentación general del curso" allowfullscreen></iframe>
+</div>
+```
+
+[Abrir en pantalla completa](presentacion.html){.btn .btn-primary .btn-sm target="_blank"}
+
+---
+
+## 2. Conceptos básicos (computador, algoritmos y lenguajes)
+
+```{=html}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe class="slide-frame" src="diapositivas/clase-01.pdf" title="Diapositivas: Conceptos básicos"></iframe>
+</div>
+```
+
+[Abrir PDF en pantalla completa](diapositivas/clase-01.pdf){.btn .btn-primary .btn-sm target="_blank"}
+[Descargar PDF](diapositivas/clase-01.pdf){.btn .btn-outline-secondary .btn-sm download=""}
+
+::: {.callout-tip title="¿Está viendo esta página desde un teléfono móvil?"}
+Algunos navegadores móviles no incrustan documentos PDF dentro de la página. Si no visualiza el recuadro anterior, utilice los botones **Abrir PDF en pantalla completa** o **Descargar PDF**.
+:::

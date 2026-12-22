@@ -1,0 +1,440 @@
+---
+title: "Notas de clase: Método de Pólya, diagramas de flujo y pseudocódigo"
+subtitle: "Semana 2 · Bloque 1: Fundamentos y algoritmos secuenciales"
+format: live-html
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+::: {.callout-warning title="En revisión"}
+Este capítulo del texto guía consolida las diapositivas, ejemplos guiados y plantillas de la Semana 2 con apoyo de inteligencia artificial; se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-note title="Antes de empezar"}
+Para aprovechar estas notas, asegúrese de haber revisado la definición de algoritmo y el modelo Entrada → Proceso → Salida de la [Semana 1](../semana-01/notas.qmd). Puede descargar la [plantilla en blanco del método de Pólya (PDF)](recursos/plantilla_metodo_polya_UdeA.pdf){target="_blank"} para practicar los ejercicios en papel.
+:::
+
+## Objetivos de aprendizaje
+
+Al finalizar el estudio de este capítulo, usted estará en capacidad de:
+
+- Estructurar la solución de un problema computacional mediante los cuatro pasos del **método de Pólya**.
+- Clasificar los datos de un problema en **entradas**, **salidas**, **variables auxiliares** y **constantes**, asignándoles tipos de datos coherentes.
+- Representar algoritmos secuenciales mediante **diagramas de flujo** y **pseudocódigo** siguiendo la notación del curso.
+- Ejecutar **pruebas de escritorio** completas para comprobar un algoritmo antes de codificarlo en Python.
+
+---
+
+## 1. El método de Pólya para plantear algoritmos
+
+Un error habitual al comenzar a programar es abrir el editor e intentar escribir código de inmediato sin haber comprendido exactamente qué pide el problema. Para evitar soluciones desordenadas o incompletas, en este curso se adopta el método de resolución de problemas propuesto por el matemático **George Pólya**, adaptado al diseño de algoritmos en cuatro etapas:
+
+1. **Entender el problema:** leer con atención el enunciado, identificar qué se pide obtener, cuáles son los datos de entrada, qué variables auxiliares o constantes intervienen y qué relaciones matemáticas o reglas aplican.
+2. **Diseñar un plan:** definir la secuencia lógica que transforma las entradas en salidas (modelo Entrada → Proceso → Salida), eligiendo nombres claros y tipos adecuados para cada dato.
+3. **Implementar el plan:** expresar el algoritmo con precisión mediante un **diagrama de flujo** y/o **pseudocódigo**, y luego traducirlo a **Python**.
+4. **Revisar el plan:** verificar a mano el algoritmo con casos concretos mediante una **prueba de escritorio**, comprobando si el resultado coincide con lo esperado.
+
+![Los cuatro pasos del método de Pólya aplicados al diseño de algoritmos.](img/metodo_polya.png){.diagrama width="78%" fig-align="center"}
+
+::: {.callout-important title="📏 Convención del curso"}
+La secuencia de trabajo en las primeras semanas es siempre **Entender → Diseñar → Predecir (prueba de escritorio) → Implementar → Verificar**. La prueba de escritorio es una herramienta obligatoria en laboratorios y evaluaciones parciales, pues demuestra que se comprende el comportamiento del algoritmo independientemente del computador.
+:::
+
+---
+
+## 2. Datos en algoritmos: variables, constantes y tipos
+
+Un algoritmo procesa información almacenada en memoria mediante **variables** y **constantes**.
+
+### Roles de los datos
+
+- **Variables de entrada:** almacenan los datos suministrados desde el exterior (por ejemplo, la base de un triángulo o las horas trabajadas).
+- **Variables de salida:** almacenan el resultado final que el algoritmo entrega al usuario (por ejemplo, el área o el salario neto).
+- **Variables auxiliares (o intermedias):** almacenan resultados parciales que facilitan el cálculo y hacen el algoritmo más legible (por ejemplo, `salario_base` antes de aplicar descuentos).
+- **Constantes:** valores fijos conocidos de antemano que no cambian durante la ejecución (por ejemplo, `TASA_SALUD = 0.10` o `PI = 3.1416`).
+
+### Tipos de datos fundamentales
+
+Al diseñar un algoritmo, se elige el tipo de dato según la naturaleza del valor que representará:
+
+| Tipo conceptual | Tipo en Python | Ejemplos | Criterio de elección |
+|---|---|---|---|
+| **Entero** | `int` | `0`, `12`, `-5`, `2000` | Cantidades exactas sin parte decimal (conteos, años). |
+| **Real** | `float` | `3.1416`, `9.5`, `0.10` | Medidas, porcentajes o valores que admiten fracciones (por ejemplo, `num_horas` puede ser `9.5`). |
+| **Texto (cadena)** | `str` | `"Ana"`, `"10012345"` | Nombres, etiquetas o identificadores que no se usan en operaciones aritméticas. |
+| **Lógico (booleano)** | `bool` | `True`, `False` | Valores de verdad usados en decisiones y condiciones. |
+
+::: {.callout-important title="📏 Convención de nombres (PEP 8 y estilo del curso)"}
+- Un identificador debe comenzar con una letra o guion bajo (`_`), no puede contener espacios ni caracteres especiales, y no puede coincidir con una palabra reservada de Python.
+- Las **variables** usan `snake_case` (minúsculas separadas por guion bajo): `salario_base`, `num_horas`, `valor_hora`.
+- Las **constantes** usan `MAYUSCULAS_CON_GUION_BAJO`: `TASA_SALUD`, `TASA_PENSION`, `PI`.
+- Evite usar como nombre de variable palabras que ya corresponden a funciones integradas de Python, como `id`, `sum` o `str` (por ejemplo, prefiera `documento` en lugar de `id`).
+:::
+
+---
+
+## 3. Diagramas de flujo, pseudocódigo y prueba de escritorio
+
+### Símbolos básicos de los diagramas de flujo
+
+Un **diagrama de flujo** representa gráficamente el orden de ejecución de un algoritmo mediante bloques conectados por flechas:
+
+| Bloque | Símbolo del curso | Propósito |
+|---|---|---|
+| **Inicio / Fin** | Óvalo o círculo (`Inicio`, `Fin`) | Marca el punto de entrada y de terminación del algoritmo. |
+| **Entrada (`Leer`)** | ![Bloque de entrada](img/bloque_entrada.png){width="120px"} | Lee uno o más datos externos y los guarda en variables. |
+| **Proceso / Asignación** | ![Bloque de proceso](img/bloque_proceso.png){width="115px"} | Ejecuta cálculos y asigna el resultado a una variable (`←` o `=`). |
+| **Salida (`Escribir`)** | ![Bloque de salida](img/bloque_salida.png){width="120px"} | Muestra mensajes o valores de variables al usuario. |
+
+*(El bloque de decisión en forma de rombo se introducirá formalmente en la [Semana 4](../semana-04/notas.qmd)).*
+
+### Pseudocódigo del curso
+
+El **pseudocódigo** describe exactamente los mismos pasos en formato textual estructurado, utilizando palabras clave en español (`Inicio`, `Leer`, `Escribir`, `Fin`). Permite redactar la lógica con claridad antes de preocuparse por la sintaxis exacta de un lenguaje de programación.
+
+### ¿Cómo se construye una prueba de escritorio?
+
+Una **prueba de escritorio** (*trace table*) consiste en simular la ejecución del algoritmo paso a paso sobre una tabla donde cada columna corresponde a una variable relevante:
+
+1. Inicialmente, antes de asignar o leer valores, las variables tienen valor indefinido (`?`).
+2. Al leer una entrada, se registra el valor ingresado (suele indicarse con `↘`).
+3. En cada paso de cálculo, se actualiza la columna de la variable modificada usando los valores vigentes en ese instante.
+4. Al ejecutar `Escribir`, se indica el valor enviado a la salida (suele marcarse con `↗`) y se compara contra el cálculo manual esperado.
+
+---
+
+## 4. Ejemplo guiado 1: Área de un triángulo
+
+> **Enunciado:** diseñe un algoritmo que solicite la base y la altura de un triángulo y calcule su área.
+
+### Análisis (Pólya)
+
+- **Entradas:** `base` (real), `altura` (real).
+- **Salida:** `area` (real).
+- **Relación matemática:**
+
+$$
+\text{area} = \frac{\text{base} \times \text{altura}}{2}
+$$
+
+### Diagrama de flujo y prueba de escritorio
+
+En la siguiente figura se observa el diagrama de flujo junto con la prueba de escritorio para el caso de prueba `base = 5` y `altura = 5`, cuyo resultado verificado es `12.5`:
+
+![Diagrama de flujo y prueba de escritorio para el cálculo del área de un triángulo.](img/triangulo_algoritmo.png){.diagrama width="72%" fig-align="center"}
+
+### Pseudocódigo y traducción a Python
+
+```text
+Inicio
+    Leer(base)
+    Leer(altura)
+    area = (base * altura) / 2
+    Escribir(area)
+Fin
+```
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+En el bloque siguiente se utilizan variables editables para simular las entradas directamente en el navegador. Antes de ejecutar, calcule manualmente el resultado para `base = 5.0` y `altura = 5.0`; luego pruebe con `base = 12.5` y `altura = 4.0`.
+:::
+
+```{pyodide}
+# Entradas (cambie estos valores para probar distintos casos)
+base = 5.0
+altura = 5.0
+
+# Proceso
+area = (base * altura) / 2
+
+# Salida
+print(f"El área del triángulo es: {area:.2f}")
+```
+
+---
+
+## 5. Ejemplo guiado 2: Meses entre dos años (dos diseños equivalentes)
+
+> **Enunciado:** diseñe un algoritmo que calcule el número de meses que hay entre un año inicial `anio_inicial` ($A$) y un año final `anio_final` ($B$), suponiendo $B \ge A$.
+
+Un mismo problema puede resolverse mediante **más de un algoritmo correcto**. Compare estos dos diseños:
+
+- **Diseño 1 (con variable auxiliar):** calcula primero la diferencia en años (`anios = B - A`) y luego convierte a meses (`meses = 12 * anios`). La variable auxiliar hace explícito el paso intermedio.
+- **Diseño 2 (cálculo directo):** expresa todo en una sola fórmula (`meses = 12 * (B - A)`), evitando declarar una variable adicional.
+
+::: {.panel-tabset}
+
+#### Diseño 1 (con variable auxiliar)
+
+![Diagrama de flujo y prueba de escritorio usando la variable auxiliar anios (A = 1000, B = 2000 → 12000 meses).](img/meses_con_auxiliar.png){.diagrama width="92%" fig-align="center"}
+
+```text
+Inicio
+    Leer(anio_inicial)
+    Leer(anio_final)
+    anios = anio_final - anio_inicial
+    meses = 12 * anios
+    Escribir(meses)
+Fin
+```
+
+#### Diseño 2 (cálculo directo)
+
+![Diagrama de flujo y prueba de escritorio con cálculo directo (A = 2000, B = 2024 → 288 meses).](img/meses_directo.png){.diagrama width="92%" fig-align="center"}
+
+```text
+Inicio
+    Leer(anio_inicial)
+    Leer(anio_final)
+    meses = 12 * (anio_final - anio_inicial)
+    Escribir(meses)
+Fin
+```
+
+:::
+
+### Verificación interactiva en Python
+
+```{pyodide}
+# Entradas (supone anio_final >= anio_inicial)
+anio_inicial = 2000
+anio_final = 2024
+
+# Diseño 1: con variable auxiliar
+anios = anio_final - anio_inicial
+meses_v1 = 12 * anios
+
+# Diseño 2: cálculo directo
+meses_v2 = 12 * (anio_final - anio_inicial)
+
+print(f"Diseño 1 -> {meses_v1} meses")
+print(f"Diseño 2 -> {meses_v2} meses")
+```
+
+---
+
+## 6. Ejemplo guiado 3 (integrador): Cálculo de nómina
+
+> **Enunciado:** elabore un algoritmo que solicite el nombre, el documento de identificación, el número de horas trabajadas y el valor por hora de un empleado, y calcule su **salario neto**, teniendo en cuenta una deducción del **10 %** por concepto de salud y del **5 %** por concepto de pensión.
+
+### Paso 1: Entender el problema
+
+| Rol | Variable / Constante | Tipo | Descripción |
+|---|---|---|---|
+| Constante | `TASA_SALUD = 0.10` | `float` | Porcentaje de deducción por salud (10 %) |
+| Constante | `TASA_PENSION = 0.05` | `float` | Porcentaje de deducción por pensión (5 %) |
+| Entrada | `nombre` | `str` | Nombre del empleado (también se muestra en el recibo) |
+| Entrada | `documento` | `str` | Número de identificación del empleado |
+| Entrada | `num_horas` | `float` | Cantidad de horas trabajadas (puede incluir fracciones como `9.5`) |
+| Entrada | `valor_hora` | `float` | Tarifa pagada por cada hora trabajada |
+| Auxiliar / Salida | `salario_base` | `float` | Remuneración antes de descuentos |
+| Auxiliar / Salida | `imp_salud` | `float` | Descuento correspondiente a salud |
+| Auxiliar / Salida | `imp_pension` | `float` | Descuento correspondiente a pensión |
+| Salida principal | `salario_neto` | `float` | Total neto a pagar al trabajador |
+
+### Paso 2 y Paso 3: Plan, diagrama de flujo y pseudocódigo
+
+```{mermaid}
+flowchart TD
+    A([Inicio]) --> B["TASA_SALUD = 0.10<br/>TASA_PENSION = 0.05"]
+    B --> C[/"Leer(nombre, documento, num_horas, valor_hora)"/]
+    C --> D["salario_base = num_horas * valor_hora<br/>imp_salud = salario_base * TASA_SALUD<br/>imp_pension = salario_base * TASA_PENSION<br/>salario_neto = salario_base - (imp_salud + imp_pension)"]
+    D --> E[/"Escribir(nombre, documento, salario_base, imp_salud, imp_pension, salario_neto)"/]
+    E --> F([Fin])
+```
+
+```text
+Inicio
+    TASA_SALUD = 0.10
+    TASA_PENSION = 0.05
+    Leer(nombre)
+    Leer(documento)
+    Leer(num_horas)
+    Leer(valor_hora)
+    salario_base = num_horas * valor_hora
+    imp_salud = salario_base * TASA_SALUD
+    imp_pension = salario_base * TASA_PENSION
+    salario_neto = salario_base - (imp_salud + imp_pension)
+    Escribir(nombre, documento)
+    Escribir(salario_base, imp_salud, imp_pension, salario_neto)
+Fin
+```
+
+### Paso 4: Revisar el plan (pruebas de escritorio)
+
+No es necesario incluir en la tabla de seguimiento las variables de texto que no intervienen en operaciones aritméticas (`nombre`, `documento`), pero sí todas las variables numéricas del cálculo:
+
+**Caso de prueba 1:** `num_horas = 100`, `valor_hora = 2000`.
+
+| Paso | `num_horas` | `valor_hora` | `salario_base` | `imp_salud` | `imp_pension` | `salario_neto` |
+|---|---|---|---|---|---|---|
+| Inicio | `?` | `?` | `?` | `?` | `?` | `?` |
+| Leer entradas | `↘ 100` | `↘ 2000` | `?` | `?` | `?` | `?` |
+| Cálculos y salida | `100` | `2000` | `200000 ↗` | `20000 ↗` | `10000 ↗` | `170000 ↗` |
+
+**Caso de prueba 2 (con fracción de horas):** `num_horas = 9.5`, `valor_hora = 1500`.
+
+| Paso | `num_horas` | `valor_hora` | `salario_base` | `imp_salud` | `imp_pension` | `salario_neto` |
+|---|---|---|---|---|---|---|
+| Inicio | `?` | `?` | `?` | `?` | `?` | `?` |
+| Leer entradas | `↘ 9.5` | `↘ 1500` | `?` | `?` | `?` | `?` |
+| Cálculos y salida | `9.5` | `1500` | `14250.0 ↗` | `1425.0 ↗` | `712.5 ↗` | `12112.5 ↗` |
+
+### Implementación interactiva en Python
+
+```{pyodide}
+# Constantes
+TASA_SALUD = 0.10
+TASA_PENSION = 0.05
+
+# Entradas (pruebe primero el Caso 1 y luego el Caso 2: 9.5 horas a 1500)
+nombre = "Bryan"
+documento = "1000666"
+num_horas = 100.0
+valor_hora = 2000.0
+
+# Proceso
+salario_base = num_horas * valor_hora
+imp_salud = salario_base * TASA_SALUD
+imp_pension = salario_base * TASA_PENSION
+salario_neto = salario_base - (imp_salud + imp_pension)
+
+# Salida
+print("=" * 50)
+print("RECIBO DE PAGO")
+print(f"Trabajador: {nombre} (Documento: {documento})")
+print("-" * 50)
+print(f"Salario base:        ${salario_base:,.2f}")
+print(f"Impuesto de salud:   ${imp_salud:,.2f}")
+print(f"Impuesto de pensión: ${imp_pension:,.2f}")
+print("-" * 50)
+print(f"Salario neto:        ${salario_neto:,.2f}")
+print("=" * 50)
+```
+
+::: {.callout-tip title="Ejecución local con entrada interactiva (`input()`)"}
+Para probar la versión que solicita los datos por teclado en Spyder o Visual Studio Code, descargue el archivo [nomina.py](codigo/nomina.py){download=""} y ejecútelo en su computador con `python nomina.py`.
+:::
+
+::: {.callout-warning title="⚠️ Errores frecuentes en el planteamiento"}
+1. **Escribir constantes como «números mágicos» repetidos** (`0.10`, `0.05`) en lugar de definir `TASA_SALUD` y `TASA_PENSION` al inicio: dificulta actualizar el programa si cambia una tasa.
+2. **Elegir `int` cuando el dato admite decimales:** si se lee `num_horas` como entero (`int`), una entrada válida como `9.5` horas provocará un error `ValueError` al ejecutar el programa local.
+3. **Confundir variables o etiquetas en la salida:** revise siempre que cada `print` muestre la variable que corresponde al rótulo (un error común es imprimir el valor de pensión bajo una etiqueta equivocada).
+:::
+
+---
+
+## 7. Ejercicios de comprobación
+
+### Ejercicio 1 — Área y perímetro de un círculo
+
+Dado el radio `radio = 4.0` y la constante `PI = 3.1416`, calcule `area` ($\pi r^2$) y `perimetro` ($2\pi r$).
+
+```{pyodide}
+#| exercise: sem02_circulo
+PI = 3.1416
+radio = 4.0
+
+area = ______
+perimetro = ______
+
+(area, perimetro)
+```
+
+::: {.hint exercise="sem02_circulo"}
+Recuerde que en Python la potencia se escribe con `**` (por ejemplo, `radio ** 2`).
+:::
+
+::: {.solution exercise="sem02_circulo"}
+::: {.callout-tip title="Solución de referencia" collapse="true"}
+```python
+PI = 3.1416
+radio = 4.0
+
+area = PI * (radio ** 2)
+perimetro = 2 * PI * radio
+
+(area, perimetro)
+```
+:::
+:::
+
+```{pyodide}
+#| exercise: sem02_circulo
+#| check: true
+try:
+    area_res, perim_res = result
+    assert abs(area_res - 50.2656) < 1e-4, f"El área esperada es 50.2656, pero se obtuvo {area_res}."
+    assert abs(perim_res - 25.1328) < 1e-4, f"El perímetro esperado es 25.1328, pero se obtuvo {perim_res}."
+    feedback = {
+        "correct": True,
+        "message": "Correcto. Tanto el área (50.2656) como el perímetro (25.1328) son exactos."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+### Ejercicio 2 — Hipotenusa de un triángulo rectángulo
+
+Dados los catetos `cateto_a = 3.0` y `cateto_b = 4.0`, calcule la hipotenusa $h = \sqrt{a^2 + b^2}$ **sin importar módulos externos** (en estas primeras semanas la raíz cuadrada se expresa con `** 0.5`).
+
+```{pyodide}
+#| exercise: sem02_hipotenusa
+cateto_a = 3.0
+cateto_b = 4.0
+
+hipotenusa = ______
+hipotenusa
+```
+
+::: {.hint exercise="sem02_hipotenusa"}
+Eleve la suma de los cuadrados a la potencia `0.5`: `(cateto_a ** 2 + cateto_b ** 2) ** 0.5`.
+:::
+
+::: {.solution exercise="sem02_hipotenusa"}
+::: {.callout-tip title="Solución de referencia" collapse="true"}
+```python
+cateto_a = 3.0
+cateto_b = 4.0
+
+hipotenusa = (cateto_a ** 2 + cateto_b ** 2) ** 0.5
+hipotenusa
+```
+:::
+:::
+
+```{pyodide}
+#| exercise: sem02_hipotenusa
+#| check: true
+try:
+    assert abs(result - 5.0) < 1e-6, f"Se esperaba 5.0 para los catetos 3 y 4, pero se obtuvo {result}."
+    feedback = {
+        "correct": True,
+        "message": "Correcto. La hipotenusa es 5.0 y aplicó correctamente la potencia 0.5 sin módulos externos."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+## 8. Ejercicios propuestos (para practicar en papel)
+
+Utilice la [plantilla del método de Pólya](recursos/plantilla_metodo_polya_UdeA.pdf){target="_blank"} para plantear el análisis, el diagrama de flujo, el pseudocódigo y al menos dos pruebas de escritorio de los siguientes problemas (en la [Semana 3](../semana-03/notas.qmd) los llevará a Python):
+
+1. **Edad aproximada en días:** dada la edad en años de una persona, calcule cuántos días ha vivido aproximadamente (suponiendo años de 365 días).
+2. **Calculadora de cuatro operaciones:** dados dos números reales $a$ y $b$ (con $b \neq 0$), calcule y muestre su suma, resta, multiplicación y división.
+3. **Longitud de crecimiento de uñas:** si las uñas crecen a una tasa constante de $0.1\text{ mm}$ por día y una persona deja pasar $d$ días sin cortarlas, calcule el crecimiento total en milímetros y en centímetros.
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para consolidar, corregir y redactar estas notas de clase a partir de las diapositivas y ejemplos base del curso bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::

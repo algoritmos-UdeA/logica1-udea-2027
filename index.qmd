@@ -1,0 +1,75 @@
+---
+title: "{{< var curso.nombre >}}"
+subtitle: "{{< var curso.facultad >}} · {{< var curso.programa >}} · {{< var curso.institucion >}}"
+toc: true
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+::: {.callout-note title="Bienvenido al sitio interactivo del curso"}
+Este espacio reúne el **texto guía interactivo (notas de clase)**, las **diapositivas**, los **laboratorios con ejecución de Python en el navegador** y los **talleres de repaso** de **{{< var curso.nombre >}}** (código {{< var curso.codigo >}}).
+
+El curso no requiere experiencia previa en programación: está diseñado para construir, desde cero y de forma progresiva, las bases del pensamiento algorítmico y de la programación en **Python**.
+:::
+
+::: {.callout-important title="Información del periodo académico"}
+- **Periodo:** {{< var oferta.periodo >}}
+- **Docente:** {{< var oferta.docente_nombre >}} ([{{< var oferta.docente_correo >}}](mailto:{{< var oferta.docente_correo >}}))
+- **Teoría:** {{< var oferta.horario_teoria >}} · Salón: {{< var oferta.salon_teoria >}}
+- **Laboratorio:** {{< var oferta.horario_laboratorio >}} · Salón: {{< var oferta.salon_laboratorio >}}
+- **Plataforma del curso:** [{{< var plataformas.aula_virtual_nombre >}}]({{< var plataformas.aula_virtual_url >}}) — {{< var plataformas.nota_fechas >}}
+:::
+
+## Ruta semanal del curso
+
+El contenido está organizado en **16 semanas** independientes del calendario. Utilice esta tabla como mapa principal: antes de cada sesión sincrónica, revise las **Notas de clase** correspondientes y realice los ejercicios de comprobación.
+
+| Semana | Tema principal | Notas de clase | Diapositivas | Laboratorio | Taller / Hito |
+|---|---|---|---|---|---|
+| [Semana 1](semanas/semana-01/index.qmd) | Presentación, conceptos básicos e introducción a algoritmos | [📖 Notas](semanas/semana-01/notas.qmd) | [📊 Ver](semanas/semana-01/diapositivas.qmd) | — | Entorno e instalación |
+| [Semana 2](semanas/semana-02/index.qmd) | Método de Pólya, diagramas de flujo y pseudocódigo | [📖 Notas](semanas/semana-02/notas.qmd) | [📊 Ver](semanas/semana-02/diapositivas.qmd) | — | Plantilla de Pólya |
+| [Semana 3](semanas/semana-03/index.qmd) | Fundamentos de Python, operadores y expresiones | [📖 Notas](semanas/semana-03/notas.qmd) | En preparación | [💻 Lab 1](semanas/semana-03/laboratorio.qmd) | [Taller 1](talleres/index.qmd) |
+| [Semana 4](semanas/semana-04/index.qmd) | Estructuras condicionales simples, dobles y múltiples | [📖 Notas](semanas/semana-04/notas.qmd) | En preparación | — | {{< var evaluacion.parcial1_semana >}}: Parcial 1 ({{< var evaluacion.parcial1_peso >}}) |
+| [Semana 5](semanas/semana-05/index.qmd) | Repaso de condicionales y ciclo `while` (`Mientras`) | [📖 Notas](semanas/semana-05/notas.qmd) | En preparación | [💻 Lab 2](semanas/semana-05/laboratorio.qmd) | — |
+| [Semana 6](semanas/semana-06/index.qmd) | Control de ciclos: contador, acumulador, bandera, centinela y `break` | [📖 Notas](semanas/semana-06/notas.qmd) | En preparación | — | Práctica interactiva |
+| [Semana 7](semanas/semana-07/index.qmd) | Ciclo `for` (`Para`), series, divisores, primos y extremos | [📖 Notas](semanas/semana-07/notas.qmd) | En preparación | — | Práctica de series |
+| [Semana 8](semanas/semana-08/index.qmd) | Ciclos anidados y cierre de estructuras repetitivas | [📖 Notas](semanas/semana-08/notas.qmd) | En preparación | [💻 Lab 3](semanas/semana-08/laboratorio.qmd) | [Taller 2](talleres/index.qmd) |
+| [Semana 9](semanas/semana-09/index.qmd) | Funciones: definición, invocación y pruebas con `assert` | [📖 Notas](semanas/semana-09/notas.qmd) | En preparación | — | {{< var evaluacion.parcial2_semana >}}: Parcial 2 ({{< var evaluacion.parcial2_peso >}}) |
+| [Semana 10](semanas/semana-10/index.qmd) | Especificación (*Supone / Garantiza*), ámbito, módulos y librerías | [📖 Notas](semanas/semana-10/notas.qmd) | En preparación | [💻 Lab 4](semanas/semana-10/laboratorio.qmd) | [Taller 3](talleres/index.qmd) |
+| [Semana 11](semanas/semana-11/index.qmd) | Arreglos unidimensionales (listas como arreglos) y funciones con listas | [📖 Notas](semanas/semana-11/notas.qmd) | En preparación | — | Práctica con arreglos |
+| [Semana 12](semanas/semana-12/index.qmd) | Ordenamiento, búsqueda y arreglos parcialmente llenos | [📖 Notas](semanas/semana-12/notas.qmd) | En preparación | — | [Taller 4](talleres/index.qmd) |
+| [Semana 13](semanas/semana-13/index.qmd) | Programación Orientada a Objetos: clases, UML, encapsulamiento y relaciones | [📖 Notas](semanas/semana-13/notas.qmd) | En preparación | — | [Taller 5](talleres/index.qmd) |
+| [Semana 14](semanas/semana-14/index.qmd) | Arreglos bidimensionales (matrices) y matrices de objetos | [📖 Notas](semanas/semana-14/notas.qmd) | En preparación | [💻 Lab 5](semanas/semana-14/laboratorio.qmd) | [Taller 6](talleres/index.qmd) · Parcial 3 ({{< var evaluacion.parcial3_peso >}}) |
+| [Semana 15](semanas/semana-15/index.qmd) | Persistencia de datos con archivos de texto y CSV | [📖 Notas](semanas/semana-15/notas.qmd) | En preparación | — | Integración con proyecto de aula |
+| [Semana 16](semanas/semana-16/index.qmd) | Proyecto de aula, evaluación final y cierre del curso | — | — | — | Parcial 4 ({{< var evaluacion.parcial4_peso >}}) · Sustentación |
+: {.striped .hover .schedule-table}
+
+## Cómo estudiar con este sitio
+
+Este curso aplica un modelo de **aula invertida** combinado con **aprendizaje basado en proyectos**:
+
+1. **Antes de clase:** lea el capítulo correspondiente de **Notas de clase** y ejecute directamente en el navegador los bloques interactivos de Python, prediciendo siempre el resultado antes de pulsar *Run Code*.
+2. **Durante la sesión sincrónica:** aproveche el encuentro presencial para formular dudas, analizar casos límite y trabajar problemas aplicados con apoyo del docente y de las **Diapositivas**.
+3. **En el laboratorio y el trabajo independiente:** aplique el método de Pólya o el diseño modular con pruebas `assert`, y utilice los **Talleres de repaso** para preparar cada evaluación parcial.
+
+## Evaluación resumida
+
+| Componente | Contenido evaluado | Semana referencial | Porcentaje |
+|---|---|---|---|
+| Evaluación parcial 1 | Algoritmos secuenciales | {{< var evaluacion.parcial1_semana >}} | {{< var evaluacion.parcial1_peso >}} |
+| Evaluación parcial 2 | Estructuras de control selectivas y repetitivas | {{< var evaluacion.parcial2_semana >}} | {{< var evaluacion.parcial2_peso >}} |
+| Evaluación parcial 3 | Programación orientada a objetos | {{< var evaluacion.parcial3_semana >}} | {{< var evaluacion.parcial3_peso >}} |
+| Evaluación parcial 4 | Arreglos 1D, 2D y archivos | {{< var evaluacion.parcial4_semana >}} | {{< var evaluacion.parcial4_peso >}} |
+| Laboratorios | Prácticas guiadas a lo largo del semestre | Semanas 3–14 | {{< var evaluacion.laboratorios_peso >}} |
+| Proyecto de aula | Proyecto integrador del curso | Transversal / Semana 16 | {{< var evaluacion.proyecto_peso >}} |
+| **Total** | | | **100 %** |
+
+*{{< var evaluacion.nota_evaluacion >}}*
+
+Consulte todos los detalles académicos en [Programa del curso](programa.qmd) y revise las normas sobre herramientas generativas en [Política de uso de IA](politicas-ia.qmd).
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Este sitio web y su estructura han sido organizados con apoyo de inteligencia artificial generativa bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error. Si encuentra alguna inconsistencia, por favor infórmela al docente o mediante un reporte en el repositorio.*
+:::

@@ -1,0 +1,14 @@
+---
+title: "Semana 16 · Proyecto de aula, evaluación final y cierre del curso"
+subtitle: "Bloque 4 · Objetos, matrices y persistencia"
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+::: {.callout-note title="Contenido en migración"}
+El material interactivo de la **Semana 16** se encuentra en proceso de migración y estructuración a formato de texto guía con bloques ejecutables en Pyodide.
+:::
+
+## Materiales de la semana
+
+- Consulte el [Programa del curso](../../programa.qmd) para revisar los criterios de evaluación y sustentación del proyecto de aula.

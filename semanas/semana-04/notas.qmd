@@ -1,0 +1,11 @@
+---
+title: "Notas de clase: Estructuras condicionales simples, dobles y múltiples"
+subtitle: "Semana 4 · Bloque 2 · Control de flujo"
+format: live-html
+---
+
+![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+
+::: {.callout-warning title="En preparación"}
+Este capítulo del texto guía correspondiente a la **Semana 4** se encuentra en proceso de migración. Próximamente incluirá explicaciones paso a paso, diagramas, ejemplos ejecutables en Python y ejercicios de comprobación.
+:::

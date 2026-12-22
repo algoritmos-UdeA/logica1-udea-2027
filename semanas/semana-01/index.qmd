@@ -1,0 +1,63 @@
+---
+title: "Semana 1 · Introducción, conceptos básicos y algoritmos"
+subtitle: "Bloque 1 · Fundamentos y algoritmos secuenciales"
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+::: {.callout-warning title="En revisión"}
+El contenido de esta semana ha sido adaptado con apoyo de inteligencia artificial a partir del material base del curso y se encuentra pendiente de revisión final por parte del docente.
+:::
+
+## Propósito de la semana
+
+Esta primera semana presenta la organización general de **{{< var curso.nombre >}}**, introduce el funcionamiento básico del computador, establece qué es un **algoritmo** y explica cómo los lenguajes de programación permiten traducir soluciones a instrucciones ejecutables. Además, dejará listo su entorno local de trabajo en Python.
+
+## Objetivos de aprendizaje
+
+Al finalizar esta semana, usted estará en capacidad de:
+
+- Comprender la metodología, los criterios de evaluación y la [política de uso de IA](../../politicas-ia.qmd) del curso.
+- Distinguir entre *hardware* y *software*, y describir de forma general cómo se ejecuta un programa en memoria.
+- Explicar qué es un algoritmo (finito, preciso y computable) y modelar problemas sencillos mediante entradas, proceso y salida.
+- Diferenciar lenguajes de alto y bajo nivel, así como compiladores e intérpretes.
+- Configurar su entorno local de trabajo (Anaconda, Visual Studio Code y draw.io) y ejecutar sus primeras instrucciones de Python en el navegador.
+
+## Materiales de la semana
+
+::: {.week-card-grid}
+
+::: {.week-card}
+### 📖 Notas de clase
+Texto guía completo de la semana con diagramas, comparaciones de lenguajes y su primer bloque interactivo en Python.
+
+[Ir a las notas de clase](notas.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 📊 Diapositivas
+Presentación institucional del curso (interactiva en navegador) y diapositivas de *Conceptos básicos* en PDF.
+
+[Ver diapositivas](diapositivas.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 🛠️ Entorno y calentamiento
+Instrucciones de instalación de herramientas y actividades visuales de introducción en Code.org.
+
+[Ir a la lista de verificación](notas.qmd#entorno-de-trabajo-y-actividades-de-calentamiento){.btn .btn-outline-secondary .btn-sm}
+:::
+
+:::
+
+## Ruta de estudio sugerida (aula invertida)
+
+1. **Antes de clase:** lea el [Programa del curso](../../programa.qmd) y la [Política de uso de IA](../../politicas-ia.qmd); comience a leer las [Notas de clase](notas.qmd).
+2. **Durante la sesión:** revise las [Diapositivas](diapositivas.qmd) junto con el docente y participe en el análisis de los primeros algoritmos.
+3. **Después de clase:** instale Anaconda, Visual Studio Code y draw.io, pruebe Python Tutor y complete las actividades de calentamiento de Code.org antes del primer laboratorio.
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para organizar esta guía semanal bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::

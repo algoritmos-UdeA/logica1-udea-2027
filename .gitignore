@@ -1,1 +1,10 @@
 _fuente/
+/_site/
+/.quarto/
+*_cache/
+__pycache__/
+*.pyc
+.$*.bkp
+~$*
+
+**/*.quarto_ipynb
