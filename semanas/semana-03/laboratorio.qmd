@@ -1,15 +1,588 @@
 ---
-title: "Laboratorio 1 · Algoritmos secuenciales"
-subtitle: "Semana 3 · Práctica guiada"
+title: "Laboratorio 1 · Introducción a la resolución de problemas y programación"
+subtitle: "Semana 3 · Bloque 1: Algoritmos secuenciales"
 format: live-html
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-warning title="En preparación"}
-Esta guía de laboratorio interactiva se encuentra en proceso de migración. Próximamente incluirá enunciados detallados, metodología del curso y ejercicios verificables con ssert directamente en el navegador.
+::: {.callout-warning title="En revisión"}
+Esta guía de laboratorio ha sido adaptada a formato interactivo con apoyo de inteligencia artificial a partir del material oficial del curso y se encuentra pendiente de revisión final por parte del docente.
 :::
 
 ::: {.callout-important title="Entregas y fechas"}
 {{< var plataformas.nota_fechas >}}
+Consulte en [{{< var plataformas.aula_virtual_nombre >}}]({{< var plataformas.aula_virtual_url >}}) la fecha de entrega, los documentos en papel requeridos y las indicaciones para la sustentación.
+:::
+
+## Objetivos
+
+Al finalizar este laboratorio, usted estará en capacidad de:
+
+- Identificar las **entradas, procesos y salidas** de un problema computacional sencillo.
+- Diseñar algoritmos secuenciales utilizando **diagramas de flujo o pseudocódigo**.
+- Aplicar una estrategia sistemática de resolución de problemas antes de comenzar a programar.
+- Verificar manualmente un algoritmo mediante **pruebas de escritorio y casos de prueba**, prediciendo el resultado antes de ejecutar el programa.
+- Implementar algoritmos secuenciales básicos en Python y depurarlos con apoyo de **Python Tutor**.
+
+## Herramientas necesarias
+
+Para el desarrollo de esta práctica requiere:
+
+- **En su computador (trabajo local y entrega):** **Anaconda** (Python / Spyder), **Visual Studio Code** (con extensión de Python) y **draw.io** (opcional para bocetar diagramas antes de pasarlos a papel).
+- **En el navegador (esta página):** bloques interactivos `{pyodide}` con verificación automática `assert` y el botón **🔎 Ver paso a paso en Python Tutor** disponible debajo de cada ejercicio.
+- **En papel:** hojas y lápiz/lapicero, o la plantilla del método de Pólya impresa ([PDF](../semana-02/recursos/plantilla_metodo_polya_UdeA.pdf){target="_blank"} · [Word .docx](../semana-02/recursos/plantilla_metodo_polya_UdeA.docx){download=""}).
+
+## Metodología de trabajo
+
+En este laboratorio se aplica la versión simplificada del método de **George Pólya**, desarrollada **a mano antes de escribir código**:
+
+1. **Entender el problema:** identifique entradas, salidas, variables auxiliares, constantes y casos especiales.
+2. **Diseñar un plan:** elabore el diagrama de flujo o pseudocódigo sin escribir todavía código Python. Puede usar directamente los operadores `//` (división entera) y `%` (módulo).
+3. **Revisar el plan (prueba de escritorio + predicción):** ejecute manualmente el algoritmo con los casos de prueba de cada problema y responda: *¿qué resultado espero obtener y por qué?*
+4. **Implementar y verificar:** codifique la solución en Python, compruebe que supere las pruebas automáticas con **todos los casos de la tabla** (cambiando las variables de entrada en el editor) y lleve luego su versión final con `input()` a sus archivos locales `.py`.
+
+> **Ciclo central del laboratorio:** **Entender → Diseñar → Predecir → Implementar → Verificar**.
+
+## Trabajo en parejas (*pair programming*)
+
+El laboratorio se desarrolla en parejas alternando dos roles entre problemas:
+
+| Rol | Responsabilidades principales |
+|---|---|
+| **Analista / Navegante** | Lidera el análisis inicial (pasos 1 a 3 de Pólya), revisa el código mientras su compañero escribe, detecta casos especiales y anticipa el siguiente paso. |
+| **Conductor / Programador** | Implementa el algoritmo en Python (paso 4), explica en voz alta lo que escribe, contrasta con el diseño y verifica todos los casos de prueba. |
+
+::: {.callout-important title="Responsabilidad compartida"}
+Ambos integrantes deben comprender tanto el algoritmo como el código y estar en capacidad de sustentar cualquier problema individualmente ante el docente. Alterne los roles entre ejercicios.
+:::
+
+---
+
+## Nivel 1 — Entrada, proceso y salida
+
+En estos primeros problemas concéntrese en identificar con claridad **entrada → proceso → salida**. En el editor interactivo de cada problema, las variables de entrada ya aparecen definidas con el **Caso 1**; una vez que pase la verificación, **cambie esos valores al Caso 2** y vuelva a pulsar **Run Code** para comprobar que su solución funciona de forma general.
+
+### 1. Nota definitiva del curso
+
+Escriba un programa que calcule la nota definitiva de un estudiante en un curso evaluado con cuatro notas ponderadas: **10 %** la primera, **20 %** la segunda, **30 %** la tercera y **40 %** la cuarta.
+
+En la versión local con `input()`, el programa solicitará el nombre del estudiante, su identificación y las cuatro notas (valores entre `0.0` y `5.0`), e imprimirá un informe detallado con cada nota y la nota definitiva.
+
+**Ejemplo de salida esperada:**
+
+```text
+Nombre del estudiante: María Gómez
+Identificación: 1017654321
+
+Informe de notas
+-----------------
+Nota 1 (10%): 4.0
+Nota 2 (20%): 3.5
+Nota 3 (30%): 4.5
+Nota 4 (40%): 3.0
+
+Nota definitiva: 3.65
+```
+
+**Casos de prueba:**
+
+| Caso | `nota_1` (10 %) | `nota_2` (20 %) | `nota_3` (30 %) | `nota_4` (40 %) | `nota_definitiva` |
+|---|---|---|---|---|---|
+| 1 | `4.0` | `3.5` | `4.5` | `3.0` | `3.65` |
+| 2 | `3.0` | `4.0` | `2.5` | `5.0` | `3.85` |
+
+```{pyodide}
+#| exercise: lab1_ej1_notas
+# Entradas (pruebe también con el Caso 2: 3.0, 4.0, 2.5, 5.0)
+nombre = "María Gómez"
+identificacion = "1017654321"
+nota_1 = 4.0
+nota_2 = 3.5
+nota_3 = 4.5
+nota_4 = 3.0
+
+# Proceso: calcule `nota_definitiva`
+nota_definitiva = ______
+
+# Salida
+print(f"Nombre del estudiante: {nombre}")
+print(f"Identificación: {identificacion}")
+print(f"Nota definitiva: {nota_definitiva:.2f}")
+```
+
+::: {.hint exercise="lab1_ej1_notas"}
+Multiplique cada nota por su peso en forma decimal (`0.10`, `0.20`, `0.30`, `0.40`) y sume los cuatro productos.
+:::
+
+```{pyodide}
+#| exercise: lab1_ej1_notas
+#| check: true
+try:
+    assert "nota_definitiva" in globals(), "Conserve el nombre de variable `nota_definitiva`."
+    esperado = nota_1 * 0.10 + nota_2 * 0.20 + nota_3 * 0.30 + nota_4 * 0.40
+    assert abs(nota_definitiva - esperado) < 1e-4, (
+        f"Para las notas ({nota_1}, {nota_2}, {nota_3}, {nota_4}) se esperaba {esperado:.2f}, "
+        f"pero se obtuvo {nota_definitiva}."
+    )
+    feedback = {
+        "correct": True,
+        "message": f"Correcto: nota_definitiva = {nota_definitiva:.2f}. Pruebe ahora cambiando las entradas al Caso 2."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+### 2. Porcentaje de hombres y mujeres
+
+Escriba un programa que calcule el **porcentaje de hombres** y el **porcentaje de mujeres** matriculados en una clase a partir de la cantidad de hombres y de mujeres.
+
+Antes de codificar, responda en papel: ¿cuál es el total de estudiantes?, ¿cómo se expresa un porcentaje entre `0` y `100`?, ¿qué valor deben sumar ambos porcentajes?
+
+**Casos de prueba:**
+
+| Caso | `hombres` | `mujeres` | Total | `porc_hombres` | `porc_mujeres` |
+|---|---|---|---|---|---|
+| 1 | `8` | `12` | `20` | `40.0 %` | `60.0 %` |
+| 2 | `15` | `10` | `25` | `60.0 %` | `40.0 %` |
+
+```{pyodide}
+#| exercise: lab1_ej2_porcentajes
+# Entradas (pruebe también con el Caso 2: 15 y 10)
+hombres = 8
+mujeres = 12
+
+# Proceso
+total = ______
+porc_hombres = ______
+porc_mujeres = ______
+
+# Salida
+print(f"Hombres: {porc_hombres:.2f}%")
+print(f"Mujeres: {porc_mujeres:.2f}%")
+```
+
+::: {.hint exercise="lab1_ej2_porcentajes"}
+Calcule `total = hombres + mujeres`. Luego divida cada cantidad entre `total` y multiplique por `100`.
+:::
+
+```{pyodide}
+#| exercise: lab1_ej2_porcentajes
+#| check: true
+try:
+    for var in ("total", "porc_hombres", "porc_mujeres"):
+        assert var in globals(), f"Conserve el nombre de variable `{var}`."
+    tot_esp = hombres + mujeres
+    ph_esp = (hombres / tot_esp) * 100
+    pm_esp = (mujeres / tot_esp) * 100
+    assert total == tot_esp, f"Se esperaba total = {tot_esp}, pero se obtuvo {total}."
+    assert abs(porc_hombres - ph_esp) < 1e-4, f"Se esperaba porc_hombres = {ph_esp:.2f}, pero se obtuvo {porc_hombres}."
+    assert abs(porc_mujeres - pm_esp) < 1e-4, f"Se esperaba porc_mujeres = {pm_esp:.2f}, pero se obtuvo {porc_mujeres}."
+    feedback = {
+        "correct": True,
+        "message": f"Correcto: {porc_hombres:.1f}% hombres y {porc_mujeres:.1f}% mujeres (suma = 100%)."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+### 3. Financiación de vehículos — Agencia XGW
+
+La agencia automotriz XGW ofrece el siguiente plan de financiación: dado el monto total de un vehículo (en pesos colombianos), el cliente paga un **35 % de cuota inicial** y el saldo restante se divide en **18 mensualidades iguales sin interés**. Calcule el valor de la cuota inicial y el valor de cada mensualidad.
+
+**Casos de prueba:**
+
+| Caso | `monto_vehiculo` | `cuota_inicial` (35 %) | `mensualidad` (18 cuotas) |
+|---|---|---|---|
+| 1 | `60000000` | `21000000.00` | `2166666.67` |
+| 2 | `85000000` | `29750000.00` | `3069444.44` |
+
+```{pyodide}
+#| exercise: lab1_ej3_vehiculo
+# Constantes
+PORC_INICIAL = 0.35
+NUM_CUOTAS = 18
+
+# Entrada (pruebe también con el Caso 2: 85000000)
+monto_vehiculo = 60000000.0
+
+# Proceso
+cuota_inicial = ______
+mensualidad = ______
+
+# Salida
+print(f"Cuota inicial: ${cuota_inicial:,.2f}")
+print(f"Mensualidad:   ${mensualidad:,.2f}")
+```
+
+::: {.hint exercise="lab1_ej3_vehiculo"}
+Calcule `cuota_inicial = monto_vehiculo * PORC_INICIAL`. El saldo a financiar es `monto_vehiculo - cuota_inicial`, que luego se divide entre `NUM_CUOTAS`.
+:::
+
+```{pyodide}
+#| exercise: lab1_ej3_vehiculo
+#| check: true
+try:
+    assert "cuota_inicial" in globals() and "mensualidad" in globals(), (
+        "Conserve los nombres `cuota_inicial` y `mensualidad`."
+    )
+    ci_esp = monto_vehiculo * 0.35
+    mens_esp = (monto_vehiculo - ci_esp) / 18
+    assert abs(cuota_inicial - ci_esp) < 0.01, f"Cuota inicial esperada: {ci_esp:,.2f}; obtenida: {cuota_inicial}."
+    assert abs(mensualidad - mens_esp) < 0.01, f"Mensualidad esperada: {mens_esp:,.2f}; obtenida: {mensualidad}."
+    feedback = {
+        "correct": True,
+        "message": f"Correcto: cuota inicial ${cuota_inicial:,.2f} y 18 cuotas de ${mensualidad:,.2f}."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+### 4. Cuenta de un restaurante
+
+Un grupo de amigos cena en un restaurante y desea dividir la cuenta en partes iguales. Dados el valor total del consumo (sin propina), el porcentaje de propina (por ejemplo, `10` para 10 %) y el número de personas, calcule:
+
+- El valor de la propina (`propina`).
+- El valor total a pagar (`total`).
+- El valor que le corresponde pagar a cada persona (`valor_persona`).
+
+**Casos de prueba:**
+
+| Caso | `consumo` | `porc_propina` (%) | `personas` | `propina` | `total` | `valor_persona` |
+|---|---|---|---|---|---|---|
+| 1 | `120000` | `10` | `4` | `12000.00` | `132000.00` | `33000.00` |
+| 2 | `85000` | `15` | `3` | `12750.00` | `97750.00` | `32583.33` |
+
+```{pyodide}
+#| exercise: lab1_ej4_restaurante
+# Entradas (pruebe también con el Caso 2: 85000, 15, 3)
+consumo = 120000.0
+porc_propina = 10.0
+personas = 4
+
+# Proceso
+propina = ______
+total = ______
+valor_persona = ______
+
+# Salida
+print(f"Propina:           ${propina:,.2f}")
+print(f"Total a pagar:     ${total:,.2f}")
+print(f"Valor por persona: ${valor_persona:,.2f}")
+```
+
+::: {.hint exercise="lab1_ej4_restaurante"}
+Convierta primero el porcentaje dividiendo entre `100`: `propina = consumo * (porc_propina / 100)`.
+:::
+
+```{pyodide}
+#| exercise: lab1_ej4_restaurante
+#| check: true
+try:
+    for var in ("propina", "total", "valor_persona"):
+        assert var in globals(), f"Conserve el nombre de variable `{var}`."
+    p_esp = consumo * (porc_propina / 100)
+    t_esp = consumo + p_esp
+    vp_esp = t_esp / personas
+    assert abs(propina - p_esp) < 0.01, f"Propina esperada: {p_esp:,.2f}; obtenida: {propina}."
+    assert abs(total - t_esp) < 0.01, f"Total esperado: {t_esp:,.2f}; obtenido: {total}."
+    assert abs(valor_persona - vp_esp) < 0.01, f"Valor por persona esperado: {vp_esp:,.2f}; obtenido: {valor_persona}."
+    feedback = {
+        "correct": True,
+        "message": f"Correcto: propina ${propina:,.2f}, total ${total:,.2f} y ${valor_persona:,.2f} por persona."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+## Nivel 2 — Fórmulas y transformaciones
+
+En estos problemas debe prestar especial atención a la traducción exacta de fórmulas matemáticas a Python (prioridad de operadores y paréntesis) y a la conversión de unidades o tipos.
+
+### 5. Interés compuesto
+
+El saldo acumulado $A$ en una cuenta con interés compuesto se calcula mediante:
+
+$$
+A = P\left(1 + \frac{r}{n}\right)^{nt}
+$$
+
+donde $P$ es el monto principal inicial, $r$ es la tasa de interés anual en forma decimal (por ejemplo, `0.05` para 5 %), $n$ es el número de capitalizaciones por año (`12` mensual, `4` trimestral) y $t$ es el número de años.
+
+**Casos de prueba:**
+
+| Caso | `principal` ($P$) | `tasa_anual` ($r$) | `veces_anio` ($n$) | `anios` ($t$) | `monto_final` ($A$) |
+|---|---|---|---|---|---|
+| 1 | `1000000` | `0.05` | `12` | `3` | `1161472.23` |
+| 2 | `2000000` | `0.08` | `4` | `5` | `2971894.79` |
+
+```{pyodide}
+#| exercise: lab1_ej5_interes
+# Entradas (pruebe también con el Caso 2: 2000000, 0.08, 4, 5)
+principal = 1000000.0
+tasa_anual = 0.05
+veces_anio = 12
+anios = 3
+
+# Proceso
+monto_final = ______
+
+# Salida
+print(f"Monto final acumulado: ${monto_final:,.2f}")
+```
+
+::: {.hint exercise="lab1_ej5_interes"}
+Agrupe con paréntesis tanto la base `(1 + tasa_anual / veces_anio)` como el exponente `(veces_anio * anios)` y use `**`.
+:::
+
+```{pyodide}
+#| exercise: lab1_ej5_interes
+#| check: true
+try:
+    assert "monto_final" in globals(), "Conserve el nombre de variable `monto_final`."
+    esp = principal * (1 + tasa_anual / veces_anio) ** (veces_anio * anios)
+    assert abs(monto_final - esp) < 0.01, (
+        f"Se esperaba {esp:,.2f}, pero se obtuvo {monto_final}. Revise los paréntesis en el exponente `n * t`."
+    )
+    feedback = {
+        "correct": True,
+        "message": f"Correcto: el monto final acumulado es ${monto_final:,.2f}."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+### 6. Plantación de vides
+
+Una viticultora desea saber cuántas vides completas caben en una fila usando la fórmula (originalmente definida en pies):
+
+$$
+V = \frac{R - 2E}{S}
+$$
+
+donde $R$ es la longitud de la fila, $E$ es el espacio de un ensamble de poste extremo y $S$ es el espacio entre vides. La viticultora entrega las medidas en **metros** (`1 metro ≈ 3.28084 pies`). Como no tiene sentido plantar una fracción de vid, el resultado debe truncarse a un **número entero**.
+
+**Casos de prueba:**
+
+| Caso | `longitud_m` ($R$) | `poste_m` ($E$) | `espacio_m` ($S$) | `vides` ($V$) |
+|---|---|---|---|---|
+| 1 | `30` | `1` | `2` | `14` |
+| 2 | `45` | `1.5` | `2.5` | `16` |
+
+```{pyodide}
+#| exercise: lab1_ej6_vides
+PIES_POR_METRO = 3.28084
+
+# Entradas en metros (pruebe también con el Caso 2: 45, 1.5, 2.5)
+longitud_m = 30.0
+poste_m = 1.0
+espacio_m = 2.0
+
+# Proceso: convierta a pies y obtenga la cantidad entera de vides
+vides = ______
+
+# Salida
+print(f"Número de vides que caben en la fila: {vides}")
+```
+
+::: {.hint exercise="lab1_ej6_vides"}
+Multiplique cada medida en metros por `PIES_POR_METRO` para pasar a pies y use `int(...)` (o división entera `//` con conversión a `int`) para descartar los decimales.
+:::
+
+```{pyodide}
+#| exercise: lab1_ej6_vides
+#| check: true
+try:
+    assert "vides" in globals(), "Conserve el nombre de variable `vides`."
+    assert isinstance(vides, int), f"`vides` debe ser un entero (`int`), pero se obtuvo tipo `{type(vides).__name__}`."
+    r_ft = longitud_m * 3.28084
+    e_ft = poste_m * 3.28084
+    s_ft = espacio_m * 3.28084
+    esp = int((r_ft - 2 * e_ft) / s_ft)
+    assert vides == esp, f"Se esperaba {esp} vides, pero se obtuvo {vides}."
+    feedback = {
+        "correct": True,
+        "message": f"Correcto: caben exactamente {vides} vides completas en la fila."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+::: {.callout-note title="Pregunta para pensar (respóndala después de resolver el ejercicio)"}
+Si $R$, $E$ y $S$ están expresadas inicialmente en la misma unidad (metros), ¿es realmente necesario convertirlas a pies antes de aplicar la fórmula? Justifique su respuesta algebraicamente factorizando el factor de conversión en el numerador y el denominador.
+:::
+
+---
+
+## Nivel 3 — Pensamiento algorítmico
+
+Los dos problemas siguientes requieren descubrir una estrategia matemática antes de codificar. **No comience escribiendo código:** realice primero el análisis y la prueba de escritorio en papel.
+
+### 7. Número invertido
+
+Dado un número entero positivo de exactamente dos dígitos (`10` a `99`), obtenga el **número invertido** usando únicamente operaciones aritméticas (sin convertir el número a cadena de texto).
+
+**Casos de prueba:**
+
+| Caso | `numero` | `invertido` |
+|---|---|---|
+| 1 | `23` | `32` |
+| 2 | `48` | `84` |
+
+```{pyodide}
+#| exercise: lab1_ej7_invertido
+# Entrada (pruebe también con el Caso 2: 48)
+numero = 23
+
+# Proceso (use operaciones aritméticas, no cadenas)
+decenas = ______
+unidades = ______
+invertido = ______
+
+# Salida
+print(f"{numero} invertido es {invertido}")
+```
+
+::: {.hint exercise="lab1_ej7_invertido"}
+Piense primero cómo separar las dos cifras: para `23`, `23 // 10` devuelve las decenas (`2`) y `23 % 10` devuelve las unidades (`3`). Luego reconstruya el número como `unidades * 10 + decenas`.
+:::
+
+```{pyodide}
+#| exercise: lab1_ej7_invertido
+#| check: true
+try:
+    assert "str(" not in user_code and "[::-1]" not in user_code, (
+        "Resuelva el problema con operaciones aritméticas (`//` y `%`), sin convertir el número a texto."
+    )
+    assert "invertido" in globals(), "Conserve el nombre de variable `invertido`."
+    esp = (numero % 10) * 10 + (numero // 10)
+    assert invertido == esp, f"Para {numero} se esperaba {esp}, pero se obtuvo {invertido}."
+    feedback = {
+        "correct": True,
+        "message": f"Correcto: {numero} invertido aritméticamente es {invertido}."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+### 8. Un minuto después (sin condicionales)
+
+Dada una hora en formato militar de 24 horas representada por dos enteros —`hora` (`0` a `23`) y `minutos` (`0` a `59`)—, calcule cuál será la hora **exactamente un minuto después** (`nueva_hora` y `nuevos_minutos`).
+
+**Restricción:** resuelva el problema **sin utilizar estructuras condicionales (`if`)**.
+
+Analice antes de codificar: ¿qué ocurre cuando los minutos pasan de `59` a `60`?, ¿qué ocurre después de las `23:59`?, ¿qué operadores permiten modelar acarreos y ciclos?
+
+**Casos de prueba:**
+
+| Caso | `hora` | `minutos` | `nueva_hora` | `nuevos_minutos` | Salida esperada |
+|---|---|---|---|---|---|
+| 1 | `10` | `23` | `10` | `24` | `10:24` |
+| 2 | `14` | `59` | `15` | `0` | `15:00` |
+| 3 | `23` | `59` | `0` | `0` | `0:00` |
+
+```{pyodide}
+#| exercise: lab1_ej8_minuto
+# Entradas (pruebe los 3 casos: 10:23, 14:59 y 23:59)
+hora = 23
+minutos = 59
+
+# Proceso (sin usar if)
+nuevos_minutos = ______
+nueva_hora = ______
+
+# Salida
+print(f"{nueva_hora}:{nuevos_minutos:02d}")
+```
+
+::: {.hint exercise="lab1_ej8_minuto"}
+Calcule `minutos + 1`. Su residuo módulo `60` (`(minutos + 1) % 60`) da los nuevos minutos, y su división entera entre `60` (`(minutos + 1) // 60`) vale `1` solo cuando hubo acarreo de hora (y `0` en caso contrario). Sume ese acarreo a `hora` y aplique `% 24` para que `24` vuelva a `0`.
+:::
+
+```{pyodide}
+#| exercise: lab1_ej8_minuto
+#| check: true
+try:
+    assert "if " not in user_code and "if(" not in user_code, (
+        "Este ejercicio debe resolverse sin condicionales (`if`), usando únicamente `//` y `%`."
+    )
+    assert "nueva_hora" in globals() and "nuevos_minutos" in globals(), (
+        "Conserve los nombres `nueva_hora` y `nuevos_minutos`."
+    )
+    nm_esp = (minutos + 1) % 60
+    nh_esp = (hora + (minutos + 1) // 60) % 24
+    assert nuevos_minutos == nm_esp, f"Para {hora}:{minutos:02d} se esperaba nuevos_minutos = {nm_esp}, pero se obtuvo {nuevos_minutos}."
+    assert nueva_hora == nh_esp, f"Para {hora}:{minutos:02d} se esperaba nueva_hora = {nh_esp}, pero se obtuvo {nueva_hora}."
+    feedback = {
+        "correct": True,
+        "message": f"Correcto: un minuto después de {hora}:{minutos:02d} es {nueva_hora}:{nuevos_minutos:02d} (sin condicionales)."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+## Visualización de la ejecución y reflexión final
+
+1. **Inspección en Python Tutor:** pulse el botón **🔎 Ver paso a paso en Python Tutor** debajo de su solución en **Número invertido** o **Un minuto después** y compare su prueba de escritorio en papel contra la ejecución real paso a paso.
+2. **Diagnóstico de errores:** si un resultado no coincide con su predicción, no modifique el código a ciegas; determine primero si el fallo está en su algoritmo, en su predicción o en la implementación.
+3. **Reflexión final:** al cerrar la práctica, responda brevemente con su pareja:
+   - *¿En cuál problema fue más importante pensar el algoritmo antes de empezar a escribir código y por qué?*
+   - *¿En qué caso su predicción difirió del resultado del programa y qué aprendió al descubrir la causa?*
+
+## Recursos de apoyo
+
+- [Programación en pareja (*pair programming*) — Wikipedia](https://es.wikipedia.org/wiki/Programaci%C3%B3n_en_pareja)
+- [¿Qué es Pair Programming? — video de referencia](https://www.youtube.com/watch?v=q7d_JtyCq1A)
+- Plantilla del método de Pólya: [PDF](../semana-02/recursos/plantilla_metodo_polya_UdeA.pdf){target="_blank"} · [Word (.docx)](../semana-02/recursos/plantilla_metodo_polya_UdeA.docx){download=""}
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para adaptar y estructurar esta guía de laboratorio a formato interactivo bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
 :::

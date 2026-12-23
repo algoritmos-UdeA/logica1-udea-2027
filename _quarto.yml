@@ -65,6 +65,7 @@ website:
               href: semanas/semana-03/index.qmd
               contents:
                 - semanas/semana-03/notas.qmd
+                - semanas/semana-03/diapositivas.qmd
                 - semanas/semana-03/laboratorio.qmd
         - section: "Bloque 2 · Control de flujo"
           contents:

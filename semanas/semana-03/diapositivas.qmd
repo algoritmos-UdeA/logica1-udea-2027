@@ -1,0 +1,46 @@
+---
+title: "Diapositivas · Semana 3"
+subtitle: "Conceptos básicos de Python y Operadores y expresiones"
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+En esta página puede visualizar las dos presentaciones que cubren la teoría de la Semana 3 y descargar los scripts de ejemplo para ejecutar en su equipo.
+
+## 1. Conceptos básicos de Python
+
+Variables, tipos nativos, cadenas de texto, `print()`, `input()`, comentarios y primeros ejemplos codificados.
+
+```{=html}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe class="slide-frame" src="diapositivas/clase-03.pdf" title="Diapositivas: Conceptos básicos de Python"></iframe>
+</div>
+```
+
+[Abrir PDF en pantalla completa](diapositivas/clase-03.pdf){.btn .btn-primary .btn-sm target="_blank"}
+[Descargar PDF](diapositivas/clase-03.pdf){.btn .btn-outline-secondary .btn-sm download=""}
+
+---
+
+## 2. Operadores y expresiones en Python
+
+Operadores aritméticos, relacionales y lógicos, tablas de verdad, reglas de prioridad y asociatividad.
+
+```{=html}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe class="slide-frame" src="diapositivas/clase-04.pdf" title="Diapositivas: Operadores y expresiones en Python"></iframe>
+</div>
+```
+
+[Abrir PDF en pantalla completa](diapositivas/clase-04.pdf){.btn .btn-primary .btn-sm target="_blank"}
+[Descargar PDF](diapositivas/clase-04.pdf){.btn .btn-outline-secondary .btn-sm download=""}
+
+## Código de ejemplo descargable (con `input()`)
+
+- [ejemplo1_area_triangulo.py](codigo/ejemplo1_area_triangulo.py){download=""} — Cálculo del área de un triángulo.
+- [ejemplo2_meses.py](codigo/ejemplo2_meses.py){download=""} — Cálculo del número de meses entre dos años.
+- [ejemplo3_area_circulo.py](codigo/ejemplo3_area_circulo.py){download=""} — Cálculo del área de un círculo.
+
+::: {.callout-tip title="Visualización en dispositivos móviles"}
+Si su navegador móvil no incrusta documentos PDF en la página, utilice los botones **Abrir PDF en pantalla completa** o **Descargar PDF**.
+:::

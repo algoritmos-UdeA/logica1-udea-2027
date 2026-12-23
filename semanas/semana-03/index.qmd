@@ -3,13 +3,61 @@ title: "Semana 3 · Fundamentos de Python, operadores y expresiones"
 subtitle: "Bloque 1 · Fundamentos y algoritmos secuenciales"
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-note title="Contenido en migración"}
-El material interactivo de la **Semana 3** se encuentra en proceso de migración y estructuración a formato de texto guía con bloques ejecutables en Pyodide.
+::: {.callout-warning title="En revisión"}
+El contenido de esta semana ha sido consolidado con apoyo de inteligencia artificial a partir del material base del curso y se encuentra pendiente de revisión final por parte del docente.
 :::
+
+## Propósito de la semana
+
+Esta semana marca el paso sistemático del pseudocódigo y los diagramas de flujo a la **codificación formal en Python**, además de consolidar el uso de **operadores y expresiones** (aritméticas, relacionales y lógicas). También desarrollará el **Laboratorio 1**, su primera práctica formal con el ciclo completo *Entender → Diseñar → Predecir → Implementar → Verificar*.
+
+## Objetivos de aprendizaje
+
+Al finalizar esta semana, usted estará en capacidad de:
+
+- Traducir algoritmos secuenciales verificados a programas claros en Python utilizando variables, constantes, comentarios, `print()` y conversión de tipos con `int()` / `float()`.
+- Manipular cadenas de texto (`str`) mediante concatenación, repetición, caracteres de escape, indexado y *slicing*, así como formatear salidas con *f-strings*.
+- Construir y evaluar **expresiones aritméticas, relacionales y lógicas** aplicando correctamente las reglas de **prioridad y asociatividad**.
+- Utilizar la división entera (`//`) y el operador módulo (`%`) para resolver problemas de descomposición numérica y comportamientos cíclicos.
+- Aplicar el método de Pólya en trabajo por parejas para resolver y verificar los problemas del **Laboratorio 1**.
 
 ## Materiales de la semana
 
-- [Notas de clase](notas.qmd) *(en preparación)*
-- [Laboratorio 1 · Algoritmos secuenciales](laboratorio.qmd) *(en preparación)*
+::: {.week-card-grid}
+
+::: {.week-card}
+### 📖 Notas de clase
+Texto guía completo sobre variables, cadenas, `print`/`input`, operadores aritméticos, relacionales, lógicos y precedencia, con bloques interactivos y *Verifique su comprensión*.
+
+[Ir a las notas de clase](notas.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 📊 Diapositivas
+Visores embebidos de las dos presentaciones de la semana: *Conceptos básicos de Python* y *Operadores y expresiones*.
+
+[Ver diapositivas](diapositivas.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 💻 Laboratorio 1
+Práctica guiada de 8 problemas secuenciales en 3 niveles con verificación interactiva `assert` en el navegador.
+
+[Ir al Laboratorio 1](laboratorio.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+:::
+
+## Ruta de estudio sugerida (aula invertida)
+
+1. **Antes de clase:** lea las [Notas de clase](notas.qmd) y ejecute en el navegador los ejemplos de cadenas, formateo con *f-strings* y precedencia de operadores, prediciendo siempre el resultado antes de ejecutar.
+2. **Durante la sesión:** resuelva dudas con el docente sobre las reglas de prioridad, asociatividad y traducción de fórmulas matemáticas apoyándose en las [Diapositivas](diapositivas.qmd).
+3. **En el laboratorio y trabajo independiente:** desarrolle el [Laboratorio 1](laboratorio.qmd) aplicando Pólya a mano primero, pruebe sus soluciones en Python y utilice el botón de **Python Tutor** para inspeccionar el comportamiento paso a paso.
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para organizar esta guía semanal bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::

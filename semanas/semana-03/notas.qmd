@@ -1,11 +1,393 @@
 ---
 title: "Notas de clase: Fundamentos de Python, operadores y expresiones"
-subtitle: "Semana 3 · Bloque 1 · Fundamentos y algoritmos secuenciales"
+subtitle: "Semana 3 · Bloque 1: Fundamentos y algoritmos secuenciales"
 format: live-html
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-warning title="En preparación"}
-Este capítulo del texto guía correspondiente a la **Semana 3** se encuentra en proceso de migración. Próximamente incluirá explicaciones paso a paso, diagramas, ejemplos ejecutables en Python y ejercicios de comprobación.
+::: {.callout-warning title="En revisión"}
+Este capítulo del texto guía consolida las diapositivas y ejemplos de las Clases 3 y 4 con apoyo de inteligencia artificial; se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-note title="Antes de empezar"}
+Antes de estudiar este capítulo, asegúrese de haber practicado el método de Pólya, los tipos de datos y las pruebas de escritorio en la [Semana 2](../semana-02/notas.qmd). Recuerde que debajo de cada bloque ejecutable dispone del botón **🔎 Ver paso a paso en Python Tutor** si desea observar cómo cambian las variables en memoria.
+:::
+
+## Objetivos de aprendizaje
+
+Al finalizar el estudio de este capítulo, usted estará en capacidad de:
+
+- Aplicar el **ciclo de desarrollo de un programa** diferenciando errores de sintaxis y errores de lógica.
+- Utilizar variables, tipos de datos nativos (`int`, `float`, `bool`, `str`), comentarios y pruebas de escritorio directamente en Python.
+- Manipular cadenas de texto mediante concatenación, repetición, escapes, indexado y *slicing*, y formatear salidas claras con `print()` y *f-strings*.
+- Convertir entradas de texto leídas con `input()` mediante `int()` y `float()`.
+- Evaluar y escribir **expresiones aritméticas, relacionales y lógicas** respetando el orden de prioridad y la asociatividad de operadores.
+
+---
+
+## 1. El ciclo de desarrollo de un programa
+
+Traducir un algoritmo diseñado en papel a un programa funcional en Python sigue un proceso iterativo de cinco etapas:
+
+![Ciclo de desarrollo de un programa en Python: diseño, codificación, corrección de sintaxis, pruebas y corrección de errores de lógica.](img/ciclo_desarrollo.png){.diagrama width="78%" fig-align="center"}
+
+Conviene distinguir desde el inicio dos tipos de fallos que encontrará con frecuencia:
+
+- **Error de sintaxis (`SyntaxError`):** ocurre cuando el código viola las reglas gramaticales de Python (por ejemplo, olvidar cerrar una comilla o un paréntesis). El intérprete detiene la ejecución de inmediato y señala la línea donde detectó el problema.
+- **Error de lógica:** el programa **sí se ejecuta sin mensajes de error**, pero produce un resultado incorrecto porque la fórmula, el orden de las instrucciones o una condición están mal planteados. Los errores de lógica se detectan mediante **pruebas de escritorio** y **casos de prueba**.
+
+### Comentarios y documentación
+
+Los comentarios explican la intención del código a otros lectores (y a usted mismo en el futuro); el intérprete de Python los ignora al ejecutar:
+
+- **Comentario de una línea:** comienza con `#`.
+- **Bloque de documentación (*docstring*) al inicio del archivo:** se encierra entre comillas triples `""" ... """` para indicar el propósito del programa.
+
+---
+
+## 2. Variables, tipos nativos y seguimiento paso a paso
+
+En Python no es necesario declarar previamente el tipo de una variable: el intérprete infiere el tipo a partir del valor asignado (**tipado dinámico**). La equivalencia directa con el pseudocódigo del curso es:
+
+| Pseudocódigo | Tipo en Python | Ejemplo | Observación |
+|---|---|---|---|
+| `Entero` | `int` | `edad = 20` | Números enteros sin límite fijo de dígitos. |
+| `Real` | `float` | `promedio = 4.25` | Números con punto decimal (use `.`, nunca `,`). |
+| `Lógico` | `bool` | `aprobado = True` | Únicamente `True` o `False` (con mayúscula inicial). |
+| `Texto` / `Carácter` | `str` | `nombre = "Ana"` | Python no tiene un tipo separado para un solo carácter: `"A"` también es `str`. |
+
+La función integrada `type(valor)` permite inspeccionar el tipo actual de cualquier variable o expresión.
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Siga mentalmente el valor de `x`, `y` y `z` en cada línea del bloque siguiente antes de pulsar **Run Code**. ¿Cuál será el valor final de `x` y `z`? Si desea comprobar cada asignación en memoria, utilice después el botón de **Python Tutor**.
+:::
+
+```{pyodide}
+x = 10
+y = 4
+z = x + y
+x = x + 5
+y = z - 2
+z = x * 2
+
+print("x =", x, "| tipo:", type(x))
+print("y =", y, "| tipo:", type(y))
+print("z =", z, "| tipo:", type(z))
+```
+
+Observe que en Python el símbolo `=` **no expresa igualdad matemática**, sino **asignación**: primero se evalúa completamente la expresión del lado derecho y luego el resultado se guarda en la variable del lado izquierdo (reemplazando cualquier valor anterior).
+
+---
+
+## 3. Cadenas de texto (`str`): operaciones, indexado y *slicing*
+
+Una cadena de texto (`str`) es una secuencia ordenada de caracteres delimitada por comillas simples (`'...'`), dobles (`"..."`) o triples (`"""..."""` para textos de varias líneas).
+
+### Concatenación, repetición y caracteres de escape
+
+- **Concatenación (`+`):** une dos cadenas en una nueva (`"Hola " + "UdeA"` → `"Hola UdeA"`).
+- **Repetición (`*`):** repite una cadena un número entero de veces (`"-" * 10` → `"----------"`).
+- **Caracteres de escape:** combinaciones precedidas por barra invertida `\` que representan caracteres especiales dentro de una cadena: `\n` (salto de línea), `\t` (tabulación), `\"` o `\'` (comillas literales) y `\\` (barra invertida literal).
+
+### Indexado y *slicing*
+
+Cada carácter de una cadena ocupa una **posición (índice)** que comienza en **`0`** desde la izquierda. Python también admite **índices negativos** contando desde el final (`-1` es el último carácter):
+
+![Indexado positivo (arriba) y negativo (abajo) carácter por carácter de la cadena "Universidad de Antioquia".](img/cadena_udea_index.png){.diagrama width="95%" fig-align="center"}
+
+Además de acceder a un solo carácter con `cadena[indice]`, el ***slicing*** (rebanado) extrae subcadenas con la sintaxis `cadena[inicio:fin:paso]`:
+
+- `inicio` está **incluido**; `fin` queda **excluido** (se detiene en `fin - 1`).
+- Si se omite `inicio`, parte desde `0`; si se omite `fin`, llega hasta el final; `paso` por defecto es `1`.
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Apoyándose en la figura anterior, prediga qué imprimirá cada línea antes de ejecutar el bloque. Preste especial atención a los espacios en blanco (índices `11` y `14`).
+:::
+
+```{pyodide}
+universidad = "Universidad de Antioquia"
+
+print("Longitud (len):", len(universidad))
+print("Primer carácter [0]:", universidad[0])
+print("Último carácter [-1]:", universidad[-1])
+print("Subcadena [0:11]:", universidad[0:11])
+print("Subcadena [15:]:", universidad[15:])
+print("De 2 en 2 [0:11:2]:", universidad[0:11:2])
+print("Invertida [::-1]:", universidad[::-1])
+```
+
+::: {.callout-important title="📏 Convención del curso sobre índices negativos"}
+Python permite índices negativos (como `cadena[-1]`), pero tenga precaución: si un cálculo produce un índice negativo por error, Python **no arroja error**, sino que lee desde el final silenciosamente. Verifique siempre que sus índices se mantengan en el rango esperado.
+:::
+
+::: {.callout-warning title="⚠️ Errores frecuentes con cadenas"}
+1. **Salirse del rango (`IndexError`):** para una cadena de longitud `24`, el último índice válido es `23` (`len(cadena) - 1`). Evaluar `universidad[24]` produce `IndexError: string index out of range`.
+2. **Intentar modificar un carácter (`TypeError`):** las cadenas en Python son **inmutables**; escribir `universidad[0] = "u"` falla con `TypeError`.
+:::
+
+---
+
+## 4. Salida con `print()`, *f-strings* y entrada con `input()`
+
+### Formateo de salida con `print()` y *f-strings*
+
+La función `print()` acepta varios argumentos separados por comas y admite los parámetros opcionales `sep` (separador entre elementos, por defecto un espacio `" "`) y `end` (carácter al final, por defecto salto de línea `"\n"`).
+
+Para construir mensajes claros combinando texto y variables, la convención del curso es utilizar ***f-strings*** (`f"..."`), donde cualquier expresión entre llaves `{...}` se evalúa e inserta en el texto. Los especificadores de formato después de `:` permiten controlar los decimales y separadores:
+
+- `{valor:.2f}`: muestra el número real con exactamente 2 cifras decimales.
+- `{valor:,.2f}`: añade separador de miles y 2 cifras decimales.
+
+```{pyodide}
+nombre = "Laura"
+nota_1 = 4.25
+nota_2 = 3.80
+promedio = (nota_1 + nota_2) / 2
+matricula = 1450000
+
+print("A", "B", "C", sep=" - ", end=" | ")
+print("Fin de línea")
+print(f"Estudiante: {nombre} | Promedio: {promedio:.2f}")
+print(f"Valor matrícula: ${matricula:,.2f}")
+```
+
+### Lectura de datos con `input()` y conversión de tipos
+
+Cuando un programa se ejecuta localmente (en Spyder, Visual Studio Code o la terminal), `input("mensaje")` solicita un dato por teclado y **siempre retorna una cadena de texto (`str`)**, incluso si el usuario digita dígitos como `25`.
+
+Por esa razón, si el dato se va a utilizar en cálculos numéricos, debe convertirse explícitamente con `int(...)` o `float(...)`:
+
+```python
+base = float(input("Ingrese la base del triángulo: "))
+anio = int(input("Ingrese el año inicial: "))
+```
+
+::: {.callout-warning title="⚠️ Error frecuente: olvidar convertir `input()`"}
+Si se omiten `int()` o `float()` y el usuario ingresa `"10"` y `"5"`, entonces `"10" + "5"` **no da `15`**, sino la concatenación `"105"`. Y si intenta multiplicar dos cadenas (`"10" * "5"`), Python detiene el programa con `TypeError`.
+:::
+
+::: {.callout-tip title="Scripts descargables con `input()` para entorno local"}
+Para practicar la lectura por teclado en Spyder o Visual Studio Code, descargue los tres ejemplos de la semana:
+[ejemplo1_area_triangulo.py](codigo/ejemplo1_area_triangulo.py){download=""} ·
+[ejemplo2_meses.py](codigo/ejemplo2_meses.py){download=""} ·
+[ejemplo3_area_circulo.py](codigo/ejemplo3_area_circulo.py){download=""}
+:::
+
+---
+
+## 5. Operadores aritméticos, prioridad y asociatividad
+
+Una **expresión** combina operandos (variables o literales) y **operadores** para producir un único valor.
+
+### Operadores aritméticos en Python
+
+| Operador | Operación | Ejemplo | Resultado | Observación clave |
+|---|---|---|---|---|
+| `+` | Suma | `7 + 2` | `9` | Con cadenas realiza concatenación. |
+| `-` | Resta | `7 - 2` | `5` | También actúa como cambio de signo (`-x`). |
+| `*` | Multiplicación | `7 * 2` | `14` | Obligatorio escribirlo (nunca `2x`, sino `2 * x`). |
+| `/` | División real | `7 / 2` | `3.5` | **Siempre** produce un `float` (incluso `4 / 2` → `2.0`). |
+| `//` | División entera | `7 // 2` | `3` | Cociente entero (trunca hacia $-\infty$). |
+| `%` | Módulo (residuo) | `7 % 2` | `1` | Resto de la división entera; clave para paridad y ciclos de reloj. |
+| `**` | Potenciación | `2 ** 3` | `8` | Para raíz cuadrada en Semanas 1–8 se usa `x ** 0.5`. |
+
+### Prioridad y asociatividad de operadores aritméticos
+
+Cuando una expresión tiene varios operadores sin paréntesis, Python los evalúa siguiendo un orden estricto de **prioridad** (de mayor a menor). Si dos operadores tienen la misma prioridad, se aplica su **asociatividad**:
+
+| Nivel | Operadores | Descripción | Asociatividad |
+|---|---|---|---|
+| 1 (mayor) | `( )` | Paréntesis (de adentro hacia afuera) | — |
+| 2 | `**` | Potenciación | **Derecha a izquierda** (`2 ** 3 ** 2` = `2 ** 9` = `512`) |
+| 3 | `+x`, `-x` | Signo unario (identidad / negación) | Derecha a izquierda |
+| 4 | `*`, `/`, `//`, `%` | Multiplicación, divisiones y módulo | Izquierda a derecha |
+| 5 (menor) | `+`, `-` | Suma y resta | Izquierda a derecha |
+
+### Traducción de fórmulas algebraicas a Python
+
+Una fórmula matemática bidimensional debe escribirse en **una sola línea**, haciendo explícitos todos los signos de multiplicación y agrupando numeradores, denominadores y exponentes con paréntesis:
+
+$$
+z = \frac{a + b}{c - d} \quad \longrightarrow \quad \texttt{z = (a + b) / (c - d)}
+$$
+
+$$
+h = \sqrt{a^2 + b^2} \quad \longrightarrow \quad \texttt{h = (a ** 2 + b ** 2) ** 0.5}
+$$
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Evalúe en papel cada una de las expresiones siguientes aplicando las tablas de prioridad y asociatividad antes de pulsar **Run Code**.
+:::
+
+```{pyodide}
+print("10 + 4 * 3        =", 10 + 4 * 3)
+print("(10 + 4) * 3      =", (10 + 4) * 3)
+print("2 ** 3 ** 2       =", 2 ** 3 ** 2)
+print("(2 ** 3) ** 2     =", (2 ** 3) ** 2)
+print("17 / 5            =", 17 / 5)
+print("17 // 5           =", 17 // 5)
+print("17 % 5            =", 17 % 5)
+print("20 - 12 / 4 * 2   =", 20 - 12 / 4 * 2)
+```
+
+---
+
+## 6. Operadores relacionales y lógicos
+
+Las decisiones que estudiará desde la [Semana 4](../semana-04/notas.qmd) dependen de **expresiones booleanas** construidas con operadores relacionales y lógicos, cuyo resultado es siempre `True` o `False`.
+
+### Operadores relacionales (de comparación)
+
+| Operador | Significado | Ejemplo | Resultado |
+|---|---|---|---|
+| `>` | Mayor que | `8 > 5` | `True` |
+| `>=` | Mayor o igual que | `5 >= 5` | `True` |
+| `<` | Menor que | `3 < 1` | `False` |
+| `<=` | Menor o igual que | `4 <= 4` | `True` |
+| `==` | Igual a | `6 == 6` | `True` |
+| `!=` | Diferente de | `6 != 4` | `True` |
+
+### Operadores lógicos y tablas de verdad
+
+| `p` | `q` | `not p` | `p and q` | `p or q` |
+|---|---|---|---|---|
+| `True` | `True` | `False` | `True` | `True` |
+| `True` | `False` | `False` | `False` | `True` |
+| `False` | `True` | `True` | `False` | `True` |
+| `False` | `False` | `True` | `False` | `False` |
+
+- `and` es `True` únicamente cuando **ambas** condiciones son verdaderas.
+- `or` es `True` cuando **al menos una** condición es verdadera.
+- `not` invierte el valor lógico.
+
+### Tabla unificada de precedencia (todos los operadores)
+
+Al combinar aritmética, comparaciones y lógica en una misma expresión, Python evalúa siempre en este orden (de mayor a menor prioridad):
+
+1. Paréntesis `( )`
+2. Aritméticos: `**` → `+x, -x` → `*, /, //, %` → `+, -`
+3. Relacionales: `<`, `<=`, `>`, `>=`, `==`, `!=`
+4. Lógico unario: `not`
+5. Conjunción lógica: `and`
+6. Disyunción lógica: `or`
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Para `a = 5`, `b = 10` y `c = 3`, prediga si cada expresión siguiente resulta `True` o `False` antes de ejecutar.
+:::
+
+```{pyodide}
+a = 5
+b = 10
+c = 3
+
+print("1:", a + c > b)
+print("2:", a * 2 == b and c < a)
+print("3:", a > b or not (c == 3))
+print("4:", b % a == 0 and a >= 5)
+print("5:", 1 <= c <= 5)  # Comparación encadenada propia de Python
+```
+
+::: {.callout-warning title="⚠️ Dos errores clásicos en expresiones booleanas"}
+1. **Confundir `=` (asignación) con `==` (comparación):** `a = 5` guarda el valor `5` en `a`; `a == 5` pregunta si `a` es igual a `5`.
+2. **Comparar decimales con `==`:** debido a la representación binaria en punto flotante, `0.1 + 0.2 == 0.3` evalúa a **`False`** (`0.1 + 0.2` es `0.30000000000000004`). Al comprobar resultados reales, compare siempre la diferencia absoluta contra una tolerancia pequeña (`abs(x - y) < 1e-6`).
+:::
+
+---
+
+## 7. Verifique su comprensión
+
+Realice estos tres ejercicios cortos para comprobar que asimiló los conceptos clave de esta semana.
+
+### 1. Prioridad, asociatividad y *slicing* (predicción)
+
+Sin ejecutar código en el computador, determine el resultado exacto de las tres expresiones siguientes:
+
+1. `3 + 2 * 4 ** 2`
+2. `25 // 4 + 25 % 4`
+3. `"Algoritmos"[0:4] + "Algoritmos"[-2:]`
+
+::: {.callout-tip title="Ver respuesta" collapse="true"}
+1. `4 ** 2` es `16`; luego `2 * 16` es `32`; finalmente `3 + 32` es **`35`**.
+2. `25 // 4` es `6` y `25 % 4` es `1`; luego `6 + 1` es **`7`**.
+3. `"Algoritmos"[0:4]` es `"Algo"` (índices `0, 1, 2, 3`, el `4` queda excluido) y `"Algoritmos"[-2:]` es `"os"`; concatenados producen **`"Algoos"`**.
+:::
+
+### 2. Lectura de datos y operadores (detecte el error)
+
+Observe el siguiente fragmento que intenta leer dos enteros, sumarlos e indicar si la suma es par. Identifique los **dos errores** antes de desplegar la explicación:
+
+```python
+a = input("Primer número: ")
+b = input("Segundo número: ")
+suma = a + b
+es_par = (suma % 2 = 0)
+print(es_par)
+```
+
+::: {.callout-tip title="Ver explicación" collapse="true"}
+1. **Falta conversión de tipo:** `input()` devuelve cadenas (`str`), por lo que `a + b` concatena textos en lugar de sumar números (y luego aplicar `% 2` sobre un `str` produciría `TypeError`). Debe escribirse `int(input(...))`.
+2. **Operador incorrecto en la comparación:** se usó `=` (asignación) en lugar de `==` (igualdad). La línea correcta es `es_par = (suma % 2 == 0)`.
+:::
+
+### 3. Descomposición de tiempo con `//` y `%` (micro-ejercicio)
+
+Dado un tiempo total en segundos (`total_segundos = 3725`), calcule cuántas **horas completas**, **minutos restantes** y **segundos restantes** equivale, usando únicamente `//` y `%`.
+
+```{pyodide}
+#| exercise: sem03_tiempo
+total_segundos = 3725
+
+horas = ______
+minutos = ______
+segundos = ______
+
+print(f"{horas} h, {minutos} min, {segundos} s")
+```
+
+::: {.hint exercise="sem03_tiempo"}
+Una hora tiene `3600` segundos (`horas = total_segundos // 3600`). El sobrante de segundos tras quitar las horas es `restante = total_segundos % 3600`; a partir de ahí obtenga `minutos = restante // 60` y `segundos = restante % 60`.
+:::
+
+::: {.solution exercise="sem03_tiempo"}
+::: {.callout-tip title="Solución de referencia" collapse="true"}
+```python
+total_segundos = 3725
+
+horas = total_segundos // 3600
+restante = total_segundos % 3600
+minutos = restante // 60
+segundos = restante % 60
+
+print(f"{horas} h, {minutos} min, {segundos} s")
+```
+:::
+:::
+
+```{pyodide}
+#| exercise: sem03_tiempo
+#| check: true
+try:
+    assert "horas" in globals() and "minutos" in globals() and "segundos" in globals(), (
+        "Asegúrese de conservar los nombres de variables `horas`, `minutos` y `segundos`."
+    )
+    assert horas == 1, f"Para 3725 segundos se esperaba horas = 1, pero se obtuvo {horas}."
+    assert minutos == 2, f"Para 3725 segundos se esperaba minutos = 2, pero se obtuvo {minutos}."
+    assert segundos == 5, f"Para 3725 segundos se esperaba segundos = 5, pero se obtuvo {segundos}."
+    feedback = {
+        "correct": True,
+        "message": "Correcto. 3725 segundos equivalen exactamente a 1 h, 2 min y 5 s."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para consolidar y redactar estas notas de clase a partir de las diapositivas y ejemplos base del curso bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
 :::
