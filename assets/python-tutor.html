@@ -1,0 +1,123 @@
+<script>
+(function () {
+  const MAX_URL_BYTES = 5500;
+  const PT_RENDER_BASE = "https://pythontutor.com/render.html#";
+  const PT_EDIT_URL = "https://pythontutor.com/python-compiler.html#mode=edit";
+
+  function buildTutorUrl(code) {
+    const params =
+      "code=" + encodeURIComponent(code) +
+      "&cumulative=false&curInstr=0&heapPrimitives=nevernest" +
+      "&mode=display&origin=opt-frontend.js&py=311" +
+      "&rawInputLstJSON=%5B%5D&textReferences=false";
+    return PT_RENDER_BASE + params;
+  }
+
+  function extractPyodideCode(cell) {
+    const cmLines = cell.querySelectorAll(".cm-content .cm-line");
+    if (cmLines.length > 0) {
+      return Array.from(cmLines).map((line) => line.textContent).join("\n");
+    }
+    const id = cell.getAttribute("id");
+    if (id) {
+      const script = document.querySelector(`script[type="${id}-contents"]`);
+      if (script) {
+        try {
+          const parsed = JSON.parse(script.textContent);
+          if (typeof parsed.contents === "string") {
+            return parsed.contents;
+          }
+        } catch (_) {}
+      }
+    }
+    return "";
+  }
+
+  function shouldSkip(cell, initialCode) {
+    if (cell.classList.contains("no-tutor") || cell.closest(".no-tutor")) {
+      return true;
+    }
+    if (/\bopen\s*\(/.test(initialCode)) {
+      return true;
+    }
+    return false;
+  }
+
+  function createTutorBar(getCode) {
+    const bar = document.createElement("div");
+    bar.className = "python-tutor-bar";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-python-tutor";
+    btn.innerHTML = '<span aria-hidden="true">🔎</span> Ver paso a paso en Python Tutor';
+    btn.title = "Abre el código actual en Python Tutor para inspeccionar su ejecución paso a paso";
+
+    const msg = document.createElement("span");
+    msg.className = "python-tutor-msg";
+
+    btn.addEventListener("click", async () => {
+      const code = getCode().trimEnd();
+      if (!code) return;
+
+      const url = buildTutorUrl(code);
+      if (new Blob([url]).size <= MAX_URL_BYTES) {
+        window.open(url, "_blank", "noopener,noreferrer");
+        msg.textContent = "";
+      } else {
+        try {
+          await navigator.clipboard.writeText(code);
+          msg.innerHTML =
+            'El código supera el límite de enlace de Python Tutor; ya se copió al portapapeles. ' +
+            '<a href="' + PT_EDIT_URL + '" target="_blank" rel="noopener noreferrer">Ábralo aquí y péguelo</a>.';
+        } catch (_) {
+          msg.innerHTML =
+            'El código es demasiado extenso para enlace directo; cópielo y péguelo en ' +
+            '<a href="' + PT_EDIT_URL + '" target="_blank" rel="noopener noreferrer">Python Tutor</a>.';
+        }
+      }
+    });
+
+    bar.appendChild(btn);
+    bar.appendChild(msg);
+    return bar;
+  }
+
+  function attachButtons() {
+    // 1. Bloques interactivos {pyodide}
+    document.querySelectorAll('.exercise-cell[id^="pyodide-"]').forEach((cell) => {
+      if (cell.dataset.tutorAttached === "1") return;
+      const initialCode = extractPyodideCode(cell);
+      if (shouldSkip(cell, initialCode)) {
+        cell.dataset.tutorAttached = "1";
+        return;
+      }
+      cell.dataset.tutorAttached = "1";
+      const bar = createTutorBar(() => extractPyodideCode(cell));
+      cell.insertAdjacentElement("afterend", bar);
+    });
+
+    // 2. Bloques estáticos marcados explícitamente con la clase .tutor
+    document.querySelectorAll("div.sourceCode.tutor, pre.tutor").forEach((block) => {
+      if (block.dataset.tutorAttached === "1") return;
+      const codeEl = block.querySelector("code");
+      if (!codeEl) return;
+      block.dataset.tutorAttached = "1";
+      const bar = createTutorBar(() => codeEl.innerText || codeEl.textContent || "");
+      block.insertAdjacentElement("afterend", bar);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attachButtons);
+  } else {
+    attachButtons();
+  }
+
+  const observer = new MutationObserver(() => attachButtons());
+  observer.observe(document.body || document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
+})();
+</script>

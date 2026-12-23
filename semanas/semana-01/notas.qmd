@@ -37,15 +37,7 @@ Un computador es una máquina electrónica capaz de recibir datos, procesarlos s
 
 Cuando se solicita ejecutar un programa almacenado en el disco, el sistema operativo copia sus instrucciones a la **memoria principal (RAM)**. A partir de allí, la **CPU** lee y ejecuta las instrucciones una tras otra de manera secuencial (salvo que una estructura de control indique lo contrario), leyendo entradas y escribiendo resultados.
 
-```{mermaid}
-flowchart LR
-    E[Dispositivos de entrada] --> RAM[Memoria principal RAM]
-    D[Almacenamiento / Disco] -. Carga del programa .-> RAM
-    RAM <--> CPU[Unidad Central de Procesamiento CPU]
-    RAM --> S[Dispositivos de salida]
-```
-
-![Arquitectura general de un computador: interacción entre CPU, memoria principal, interconexión y periféricos (imagen de las diapositivas del curso).](img/arquitectura_computador.png){.diagrama width="62%" fig-align="center"}
+![Arquitectura general de un computador: interacción entre CPU, memoria principal, interconexión y periféricos. Fuente: [OpenStax — *Introduction to Computer Science*, sec. 5.1](https://openstax.org/books/introduction-computer-science/pages/5-1-computer-systems-organization) (CC BY 4.0).](img/arquitectura_computador.png){.diagrama width="62%" fig-align="center"}
 
 ---
 
@@ -55,13 +47,21 @@ Resolver un problema en ingeniería no comienza escribiendo código, sino entend
 
 ### ¿Por qué el lenguaje natural no basta?
 
-En el ejemplo clásico de *preparar un sándwich de mantequilla de maní*, una instrucción humana como *«unte mantequilla en el pan»* parece obvia, pero deja decenas de detalles sin especificar: ¿el frasco está cerrado?, ¿con qué utensilio se toma la mantequilla?, ¿en cuál cara de la tajada se aplica?, ¿cuánta cantidad?
+En el ejemplo clásico de *preparar un sándwich* (inspirado en el enfoque de descomposición y pensamiento computacional de OpenStax), una instrucción humana como *«prepare un sándwich»* o *«unte el relleno en el pan»* parece obvia, pero omite decenas de detalles indispensables: ¿cuáles son las partes básicas del problema?, ¿el frasco está cerrado?, ¿con qué utensilio se toma el relleno?, ¿en cuál cara de la tajada se aplica?, ¿en qué orden se ensamblan las piezas?
+
+![Descomposición de un problema cotidiano (armar un sándwich a partir de sus componentes elementales) como puente hacia la formulación de pasos precisos. Fuente: [OpenStax — *Introduction to Computer Science*, sec. 2.1](https://openstax.org/books/introduction-computer-science/pages/2-1-computational-thinking) (CC BY 4.0).](img/descomposicion_sandwich.jpg){.diagrama width="64%" fig-align="center"}
 
 Un computador no posee sentido común ni puede adivinar intenciones: ejecuta literalmente lo que se le ordena. Por ello, todo algoritmo debe cumplir tres propiedades fundamentales:
 
 1. **Precisión (no ambigüedad):** cada paso debe tener una única interpretación posible.
 2. **Finitud:** debe terminar después de un número finito de pasos.
 3. **Definición y efectividad:** ante las mismas entradas válidas, debe producir siempre la misma salida esperada mediante operaciones realizables.
+
+::: {.callout-tip title="Video recomendado: ¿Qué es un algoritmo?"}
+Observe esta breve lección de **David J. Malan (TED-Ed)** que ilustra qué es un algoritmo y por qué elegir una buena estrategia marca la diferencia (puede activar los subtítulos en español desde la configuración del reproductor).
+:::
+
+{{< video https://www.youtube.com/watch?v=6hfOvs8pY1k title="What's an algorithm? — David J. Malan (TED-Ed)" >}}
 
 ### El modelo Entrada → Proceso → Salida
 
@@ -92,7 +92,7 @@ Programar consiste en traducir un algoritmo diseñado por un ser humano a un **l
 - **Lenguaje de máquina y bajo nivel (ensamblador):** muy cercanos a las instrucciones binarias del procesador; difíciles de leer y escribir para los seres humanos, y dependientes de la arquitectura del *hardware*.
 - **Lenguajes de alto nivel (Python, Java, C, Fortran):** diseñados para expresar algoritmos con palabras y estructuras más cercanas al razonamiento humano y matemático, independientes del procesador específico.
 
-![Evolución histórica de los lenguajes de programación desde los fundamentos hasta las generaciones modernas (imagen de las diapositivas del curso).](img/evolucion_lenguajes.png){.diagrama width="78%" fig-align="center"}
+![Evolución histórica de los lenguajes de programación desde los fundamentos hasta las generaciones modernas. Fuente: [OpenStax — *Introduction to Computer Science*, sec. 7.1](https://openstax.org/books/introduction-computer-science/pages/7-1-programming-language-foundations) (CC BY 4.0).](img/evolucion_lenguajes.png){.diagrama width="78%" fig-align="center"}
 
 ### Compiladores frente a intérpretes
 
@@ -206,7 +206,84 @@ feedback
 
 ---
 
-## 5. Entorno de trabajo y actividades de calentamiento {#entorno-de-trabajo-y-actividades-de-calentamiento}
+## 5. Verifique su comprensión
+
+Antes de pasar a la configuración de herramientas, responda estos tres ejercicios cortos para comprobar si asimiló los conceptos esenciales de la Semana 1.
+
+### 1. Memoria y traductores (concepto)
+
+Si usted escribe un programa en Python y lo guarda en el disco de su computador, responda con sus propias palabras: (a) ¿a qué componente se cargan las instrucciones antes de que la CPU las ejecute?, y (b) ¿en qué se diferencia un **intérprete** como Python de un **compilador** como C?
+
+::: {.callout-tip title="Ver respuesta" collapse="true"}
+- **(a)** El sistema operativo carga las instrucciones desde el almacenamiento secundario (disco) hacia la **memoria principal (RAM)** para que la CPU pueda leerlas y ejecutarlas.
+- **(b)** Un **compilador** traduce todo el código fuente a lenguaje de máquina *antes* de ejecutarlo (generando un ejecutable), mientras que un **intérprete** traduce y ejecuta el programa instrucción por instrucción (o mediante una representación intermedia) sin producir un binario independiente previo.
+:::
+
+### 2. Precisión algorítmica y sintaxis (detecte el error)
+
+Observe las dos situaciones siguientes e identifique qué falla en cada una:
+
+1. En un algoritmo escrito en español se indica: *«Divida el número entre otro valor y muestre el resultado»*.
+2. En un programa en Python se escribe:
+
+```python
+print("Bienvenido al curso)
+```
+
+::: {.callout-tip title="Ver explicación" collapse="true"}
+1. **Falta de precisión (ambigüedad):** el paso no especifica *cuál* es el otro valor ni garantiza que sea distinto de cero; un computador no puede adivinar datos faltantes.
+2. **Error de sintaxis (`SyntaxError`):** falta la comilla doble de cierre `"` antes del paréntesis. La línea correcta es `print("Bienvenido al curso")`.
+:::
+
+### 3. Entrada → Proceso → Salida en Python (micro-ejercicio)
+
+Calcule el promedio simple de dos calificaciones (`nota_1 = 4.2` y `nota_2 = 3.8`) y guarde el resultado en la variable `promedio`.
+
+```{pyodide}
+#| exercise: sem01_promedio
+nota_1 = 4.2
+nota_2 = 3.8
+promedio = ______
+promedio
+```
+
+::: {.hint exercise="sem01_promedio"}
+Sume ambas notas entre paréntesis y divida el resultado entre `2`: `(nota_1 + nota_2) / 2`.
+:::
+
+::: {.solution exercise="sem01_promedio"}
+::: {.callout-tip title="Solución de referencia" collapse="true"}
+```python
+nota_1 = 4.2
+nota_2 = 3.8
+promedio = (nota_1 + nota_2) / 2
+promedio
+```
+:::
+:::
+
+```{pyodide}
+#| exercise: sem01_promedio
+#| check: true
+try:
+    assert abs(result - 4.0) < 1e-6, (
+        f"Se esperaba 4.0, pero se obtuvo {result}. Verifique el uso de paréntesis en la suma."
+    )
+    feedback = {
+        "correct": True,
+        "message": "Correcto. El promedio calculado es 4.0."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+## 6. Entorno de trabajo y actividades de calentamiento {#entorno-de-trabajo-y-actividades-de-calentamiento}
 
 Además de este sitio interactivo, durante el semestre trabajará con herramientas instaladas en su computador (consulte los enlaces de descarga en [Recursos y bibliografía](../../recursos/index.qmd)):
 

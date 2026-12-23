@@ -4,7 +4,7 @@ subtitle: "Semana X · Bloque Y"
 format: live-html
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
 ::: {.callout-warning title="En revisión"}
 Este capítulo ha sido redactado con apoyo de inteligencia artificial a partir del material base del curso y se encuentra pendiente de revisión final por parte del docente.
@@ -57,9 +57,29 @@ print(f"Área del triángulo: {area:.2f}")
 Explique aquí un error típico real observado en estudiantes, su síntoma exacto y cómo corregirlo.
 :::
 
-## 3. Ejercicio de comprobación
+## 3. Verifique su comprensión
 
-Complete el siguiente bloque para verificar su comprensión del concepto.
+Realice estos tres ejercicios cortos para comprobar que asimiló los conceptos clave de esta semana.
+
+### 1. Pregunta conceptual / predicción
+
+Formule aquí una pregunta breve de comprensión o predicción sobre el concepto principal.
+
+::: {.callout-tip title="Ver respuesta" collapse="true"}
+Explique aquí la respuesta correcta de manera concisa y clara.
+:::
+
+### 2. Encuentre el error
+
+Presente aquí un fragmento breve (2–4 líneas) con un error frecuente del tema para que el estudiante lo identifique antes de desplegar la explicación.
+
+::: {.callout-tip title="Ver explicación" collapse="true"}
+Indique qué falla, por qué ocurre y cómo se corrige.
+:::
+
+### 3. Micro-ejercicio en Python
+
+Complete el siguiente bloque para verificar su comprensión en código.
 
 ```{pyodide}
 #| exercise: ex_plantilla_teoria

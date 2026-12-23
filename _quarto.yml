@@ -140,6 +140,8 @@ toc-depth: 3
 code-copy: true
 code-overflow: wrap
 lightbox: true
+include-after-body:
+  - assets/python-tutor.html
 mermaid:
   theme: neutral
 

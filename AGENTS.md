@@ -31,7 +31,8 @@ Este repositorio aloja el sitio web interactivo y texto guía del curso **Lógic
 ## 4. Convenciones pedagógicas y progresión del curso
 - **Rol de cada archivo por semana:**
   - `index.qmd`: portada semanal con objetivos de aprendizaje, ruta de aula invertida (antes / durante / después) y enlaces directos.
-  - `notas.qmd`: **texto guía** redactado en prosa continua (estilo libro de texto interactivo, no transcripción de viñetas), estructurado como *problema motivador → concepto → ejemplo guiado ejecutable → prueba de escritorio → error frecuente → ejercicio de comprobación*.
+  - `notas.qmd`: **texto guía** redactado en prosa continua (estilo libro de texto interactivo, no transcripción de viñetas), estructurado como *problema motivador → concepto → ejemplo guiado ejecutable → prueba de escritorio → error frecuente → cierre «Verifique su comprensión»*.
+  - **Cierre obligatorio «Verifique su comprensión» en cada `notas.qmd`:** incluir exactamente **3 ejercicios cortos de repaso** (2–5 minutos) para comprobar la asimilación del tema: (1) pregunta conceptual o de predicción con respuesta desplegable, (2) detección de un error típico con explicación desplegable, y (3) micro-ejercicio práctico ejecutable en `{pyodide}` con verificación `assert`.
   - `diapositivas.qmd`: visualización embebida del PDF de diapositivas (o presentación `revealjs` / `live-revealjs`), con botones de pantalla completa y descarga.
   - `laboratorio.qmd` *(cuando corresponda)*: enunciado formal, metodología y ejercicios verificables en `{pyodide}` con `assert` (sin revelar la solución).
 - **Metodología del curso:**
@@ -60,6 +61,7 @@ Este repositorio aloja el sitio web interactivo y texto guía del curso **Lógic
 - **Matemáticas LaTeX:** fórmulas en bloque `$$` siempre en líneas propias y **nunca** indentadas dentro de ítems de lista; use `\mathrm{sen}`.
 - **Activos gráficos y diapositivas:** copie las imágenes `.png` seleccionadas (desde `images/` o extraídas limpiamente de `ppt/media/` en los `.pptx`) a `semanas/semana-XX/img/` y las diapositivas `.pdf` a `semanas/semana-XX/diapositivas/`. Descarte imágenes con marcas de agua o derechos restrictivos; utilice `{lightbox}` (habilitado globalmente) y el estilo `.diagrama` para asegurar legibilidad en modo oscuro. Nunca enlace archivos ubicados dentro de `_fuente/`.
 - **Visor embebido en `diapositivas.qmd`:** envuelva siempre los `<iframe>` en bloques HTML crudos (```` ```{=html} ````) dentro de `<div class="ratio ratio-16x9 mb-3">` para evitar que Pandoc los envuelva en `<p>`.
+- **Simulación en Python Tutor:** el sitio inyecta automáticamente un botón discreto *«🔎 Ver paso a paso en Python Tutor»* debajo de cada bloque `{pyodide}` (tomando el código vivo editado por el estudiante). Se omite automáticamente cuando el código usa `open(` o cuando el bloque o un contenedor tiene la clase `.no-tutor`. Para activarlo también en un bloque estático ```` ```python ````, añada la clase `.tutor`.
 - **Insignia de IA sin pie de figura redundante:** utilice `![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}` para evitar que Quarto la centre como figura con leyenda.
 
 ## 6. Lista de verificación al migrar una semana

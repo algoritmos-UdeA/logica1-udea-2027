@@ -323,9 +323,53 @@ Para probar la versión que solicita los datos por teclado en Spyder o Visual St
 
 ---
 
-## 7. Ejercicios de comprobación
+## 7. Verifique su comprensión
 
-### Ejercicio 1 — Área y perímetro de un círculo
+Antes de realizar los ejercicios en papel con la plantilla de Pólya, resuelva estos tres ejercicios cortos para comprobar su dominio del planteamiento, los tipos de datos y la traducción a Python.
+
+### 1. Elección de nombres y tipos de datos (concepto)
+
+Para un programa académico se necesita almacenar: (a) el número de créditos de una asignatura, (b) la nota definitiva con decimales, (c) el número de documento de identidad del estudiante y (d) la nota mínima aprobatoria fija en `3.0`. ¿Qué **nombre** (siguiendo las convenciones del curso) y qué **tipo de dato** elegiría para cada uno?
+
+::: {.callout-tip title="Ver respuesta" collapse="true"}
+- **(a) Créditos:** `creditos` de tipo `int` (cantidad entera exacta).
+- **(b) Nota definitiva:** `nota_definitiva` de tipo `float` (admite decimales como `3.75`).
+- **(c) Documento de identidad:** `documento` de tipo `str` (es un identificador, no se realizan operaciones aritméticas con él; además se evita usar `id`).
+- **(d) Nota mínima aprobatoria:** `NOTA_MINIMA = 3.0` como constante en `MAYUSCULAS` de tipo `float`.
+:::
+
+### 2. Prueba de escritorio y orden secuencial (detecte el error)
+
+Observe el siguiente pseudocódigo para calcular el promedio de dos precios e identifique los **dos errores** que contiene antes de abrir la explicación:
+
+```text
+Inicio
+    Leer(precio_1)
+    promedio = precio_1 + precio_2 / 2
+    Leer(precio_2)
+    Escribir(promedio)
+Fin
+```
+
+::: {.callout-tip title="Ver explicación" collapse="true"}
+1. **Orden de las instrucciones:** se intenta usar `precio_2` en el cálculo *antes* de haberlo leído con `Leer(precio_2)`.
+2. **Falta de paréntesis:** sin paréntesis, la división se evalúa antes que la suma (`precio_1 + (precio_2 / 2)`), lo cual no calcula el promedio.
+
+La versión correcta es:
+
+```text
+Inicio
+    Leer(precio_1)
+    Leer(precio_2)
+    promedio = (precio_1 + precio_2) / 2
+    Escribir(promedio)
+Fin
+```
+:::
+
+### 3. Micro-ejercicios en Python
+
+#### 3a. Área y perímetro de un círculo
 
 Dado el radio `radio = 4.0` y la constante `PI = 3.1416`, calcule `area` ($\pi r^2$) y `perimetro` ($2\pi r$).
 
@@ -377,7 +421,7 @@ except Exception as e:
 feedback
 ```
 
-### Ejercicio 2 — Hipotenusa de un triángulo rectángulo
+#### 3b. Hipotenusa de un triángulo rectángulo
 
 Dados los catetos `cateto_a = 3.0` y `cateto_b = 4.0`, calcule la hipotenusa $h = \sqrt{a^2 + b^2}$ **sin importar módulos externos** (en estas primeras semanas la raíz cuadrada se expresa con `** 0.5`).
 
