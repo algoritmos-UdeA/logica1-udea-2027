@@ -1,0 +1,43 @@
+<mxfile host="Electron" version="29.6.1">
+  <diagram name="Página-1" id="QI6ik2BF_ERDLLie9r94">
+    <mxGraphModel dx="872" dy="537" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="VY9YO7lJOD1EOQr-qNg5-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" value="Inicio" vertex="1">
+          <mxGeometry height="60" width="60" x="330" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="VY9YO7lJOD1EOQr-qNg5-4" edge="1" parent="1" source="VY9YO7lJOD1EOQr-qNg5-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="VY9YO7lJOD1EOQr-qNg5-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VY9YO7lJOD1EOQr-qNg5-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="TASA_SALUD = 0.10&lt;div&gt;TASA_PENSION = 0.05&lt;/div&gt;" vertex="1">
+          <mxGeometry height="44" width="180" x="270" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="VY9YO7lJOD1EOQr-qNg5-6" edge="1" parent="1" source="VY9YO7lJOD1EOQr-qNg5-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="VY9YO7lJOD1EOQr-qNg5-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VY9YO7lJOD1EOQr-qNg5-2" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;" value="Leer(nombre)&lt;div&gt;Leer(documento)&lt;/div&gt;&lt;div&gt;Leer(num_horas)&lt;/div&gt;&lt;div&gt;Leer(valor_hora)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76" width="210" x="255" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="VY9YO7lJOD1EOQr-qNg5-27" edge="1" parent="1" source="VY9YO7lJOD1EOQr-qNg5-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="VY9YO7lJOD1EOQr-qNg5-25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VY9YO7lJOD1EOQr-qNg5-25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="salario_base = num_horas * valor_hora&lt;div&gt;imp_salud = salario_base * TASA_SALUD&lt;/div&gt;&lt;div&gt;imp_pension = salario_base * TASA_PENSION&lt;/div&gt;&lt;div&gt;salario_neto = salario_base - (imp_salud + imp_pension)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76" width="390" x="165" y="346" as="geometry" />
+        </mxCell>
+        <mxCell id="VY9YO7lJOD1EOQr-qNg5-28" edge="1" parent="1" source="VY9YO7lJOD1EOQr-qNg5-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="VY9YO7lJOD1EOQr-qNg5-26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VY9YO7lJOD1EOQr-qNg5-26" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;" value="Escribir(nombre, documento)&lt;div&gt;Escribir(salario_base, imp_salud, imp_pension, salario_neto)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="56" width="400" x="160" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="VY9YO7lJOD1EOQr-qNg5-30" edge="1" parent="1" source="VY9YO7lJOD1EOQr-qNg5-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="VY9YO7lJOD1EOQr-qNg5-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VY9YO7lJOD1EOQr-qNg5-29" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" value="Fin" vertex="1">
+          <mxGeometry height="60" width="60" x="330" y="556" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

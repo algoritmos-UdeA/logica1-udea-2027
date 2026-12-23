@@ -26,13 +26,8 @@ Al finalizar la lectura y los ejercicios de este capítulo, usted estará en cap
 
 Desarrolle aquí el concepto en prosa continua (estilo texto guía, sin copiar viñetas sueltas). Utilice lenguaje impersonal para la explicación técnica (*se evalúa, se recorre, se almacena*) y trate al estudiante de **usted** en las indicaciones.
 
-```{mermaid}
-flowchart TD
-    A([Inicio]) --> B[/Leer datos/]
-    B --> C[Procesar]
-    C --> D[/Mostrar resultado/]
-    D --> E([Fin])
-```
+<!-- Guarde el diagrama fuente en `diagramas/nombre_diagrama.drawio`, expórtelo a `img/nombre_diagrama.png` e insértelo así: -->
+<!-- ![Descripción del diagrama de flujo.](img/nombre_diagrama.png){.diagrama width="60%" fig-align="center"} -->
 
 ::: {.callout-important title="📏 Convención del curso"}
 Recuerde aplicar `snake_case` para variables y funciones, `MAYUSCULAS` para constantes y formato decimal con *f-strings* (`f"{valor:.2f}"`).

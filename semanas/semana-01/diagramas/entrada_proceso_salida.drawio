@@ -1,0 +1,25 @@
+<mxfile host="Electron" version="29.6.1">
+  <diagram name="Página-1" id="entrada_proceso_salida">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="eps-1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;align=center;verticalAlign=middle;" value="&lt;b&gt;Entradas&lt;/b&gt;&lt;div style=&quot;font-size: 12px; color: #444444; margin-top: 4px;&quot;&gt;Datos que recibe&lt;br&gt;el problema&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="180" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="eps-2" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#1e1e1e;strokeColor=#1e1e1e;fontColor=#ffffff;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;align=center;verticalAlign=middle;" value="&lt;b&gt;Proceso&lt;/b&gt;&lt;div style=&quot;font-size: 12px; color: #e0e0e0; margin-top: 4px;&quot;&gt;Secuencia de pasos&lt;br&gt;y cálculos&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="190" x="280" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="eps-3" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontFamily=Helvetica;fontSize=14;align=center;verticalAlign=middle;" value="&lt;b&gt;Salidas&lt;/b&gt;&lt;div style=&quot;font-size: 12px; color: #444444; margin-top: 4px;&quot;&gt;Resultados que entrega&lt;br&gt;el algoritmo&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="180" x="530" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="eps-arrow-1" edge="1" parent="1" source="eps-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="eps-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eps-arrow-2" edge="1" parent="1" source="eps-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="eps-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

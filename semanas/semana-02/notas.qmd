@@ -282,14 +282,7 @@ print(f"Diseño 2 -> {meses_v2} meses")
 
 ### Paso 2 y Paso 3: Plan, diagrama de flujo y pseudocódigo
 
-```{mermaid}
-flowchart TD
-    A([Inicio]) --> B["TASA_SALUD = 0.10<br/>TASA_PENSION = 0.05"]
-    B --> C[/"Leer(nombre, documento, num_horas, valor_hora)"/]
-    C --> D["salario_base = num_horas * valor_hora<br/>imp_salud = salario_base * TASA_SALUD<br/>imp_pension = salario_base * TASA_PENSION<br/>salario_neto = salario_base - (imp_salud + imp_pension)"]
-    D --> E[/"Escribir(nombre, documento, salario_base, imp_salud, imp_pension, salario_neto)"/]
-    E --> F([Fin])
-```
+![Diagrama de flujo del cálculo de nómina.](img/diagrama_nomina.png){.diagrama width="56%" fig-align="center"}
 
 ```text
 Inicio

@@ -67,11 +67,7 @@ Observe esta breve lección de **David J. Malan (TED-Ed)** que ilustra qué es u
 
 Todo algoritmo del curso se analiza inicialmente identificando tres elementos:
 
-```{mermaid}
-flowchart LR
-    I[Entradas<br/>Datos que recibe el problema] --> P[Proceso<br/>Secuencia de pasos y cálculos]
-    P --> O[Salidas<br/>Resultados que entrega el algoritmo]
-```
+![Modelo general Entrada → Proceso → Salida de un algoritmo.](img/entrada_proceso_salida.png){.diagrama width="78%" fig-align="center"}
 
 Por ejemplo, para calcular el área de un triángulo:
 
