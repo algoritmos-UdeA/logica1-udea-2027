@@ -154,14 +154,68 @@ print(f"Valor matrícula: ${matricula:,.2f}")
 
 ### Lectura de datos con `input()` y conversión de tipos
 
-Cuando un programa se ejecuta localmente (en Spyder, Visual Studio Code o la terminal), `input("mensaje")` solicita un dato por teclado y **siempre retorna una cadena de texto (`str`)**, incluso si el usuario digita dígitos como `25`.
+Al traducir un diagrama de flujo o un pseudocódigo a Python, cada instrucción `Leer(...)` corresponde directamente a `input("mensaje")`. Esta función solicita un dato por teclado y **siempre retorna una cadena de texto (`str`)**, incluso si el usuario digita dígitos como `25`.
 
 Por esa razón, si el dato se va a utilizar en cálculos numéricos, debe convertirse explícitamente con `int(...)` o `float(...)`:
 
-```python
-base = float(input("Ingrese la base del triángulo: "))
-anio = int(input("Ingrese el año inicial: "))
+| Pseudocódigo / Diagrama | Traducción directa a Python | Tipo resultante |
+|---|---|---|
+| `Leer(nombre)` *(texto)* | `nombre = input("Ingrese su nombre: ")` | `str` |
+| `Leer(anio)` *(entero)* | `anio = int(input("Ingrese el año inicial: "))` | `int` |
+| `Leer(radio)` *(real)* | `radio = float(input("Ingrese el radio: "))` | `float` |
+| `Escribir(area)` | `print(f"Área: {area:.2f}")` | Salida en pantalla |
+
+::: {.callout-note title="¿Por qué algunos recuadros del navegador no usan `input()`?"}
+El entorno `{pyodide}` de esta página se ejecuta dentro del navegador sin una consola interactiva tradicional, por lo que los bloques ejecutables reemplazan `input()` por variables editables marcadas con su comentario equivalente (`# Equivalente en Python local: ... = input(...)`). Siempre que desee ver `input()` funcionando paso a paso en vivo, utilice el botón **🔎 Ver paso a paso en Python Tutor** en la pestaña **Python completo (con `input()`)** o ejecute los archivos `.py` descargables en Spyder o Visual Studio Code.
+:::
+
+#### Ejemplo guiado: del pseudocódigo a Python con `input()` (área de un círculo)
+
+::: {.panel-tabset}
+
+##### Pseudocódigo ↔ Python completo (con `input()`)
+
+```text
+Inicio
+    PI = 3.1416
+    Leer(radio)
+    area = PI * (radio ** 2)
+    Escribir(area)
+Fin
 ```
+
+```{.python .tutor}
+# Constantes
+PI = 3.1416
+
+# Entrada de datos (equivalente a Leer en pseudocódigo)
+radio = float(input("Ingrese el radio del círculo: "))
+
+# Proceso
+area = PI * (radio ** 2)
+
+# Salida (equivalente a Escribir en pseudocódigo)
+print(f"El área del círculo de radio {radio} es: {area:.2f}")
+```
+
+##### Probar aquí en el navegador
+
+```{pyodide}
+# Constantes
+PI = 3.1416
+
+# Entrada editable para el navegador
+# Equivalente en Python local: radio = float(input("Ingrese el radio del círculo: "))
+radio = 4.0
+
+# Proceso
+area = PI * (radio ** 2)
+
+# Salida
+print(f"El área del círculo de radio {radio} es: {area:.2f}")
+```
+
+:::
 
 ::: {.callout-warning title="⚠️ Error frecuente: olvidar convertir `input()`"}
 Si se omiten `int()` o `float()` y el usuario ingresa `"10"` y `"5"`, entonces `"10" + "5"` **no da `15`**, sino la concatenación `"105"`. Y si intenta multiplicar dos cadenas (`"10" * "5"`), Python detiene el programa con `TypeError`.
@@ -336,6 +390,7 @@ Dado un tiempo total en segundos (`total_segundos = 3725`), calcule cuántas **h
 
 ```{pyodide}
 #| exercise: sem03_tiempo
+# Equivalente en Python local: total_segundos = int(input("Ingrese el total de segundos: "))
 total_segundos = 3725
 
 horas = ______
@@ -351,7 +406,8 @@ Una hora tiene `3600` segundos (`horas = total_segundos // 3600`). El sobrante d
 
 ::: {.solution exercise="sem03_tiempo"}
 ::: {.callout-tip title="Solución de referencia" collapse="true"}
-```python
+```{.python .tutor}
+# Equivalente en Python local: total_segundos = int(input("Ingrese el total de segundos: "))
 total_segundos = 3725
 
 horas = total_segundos // 3600

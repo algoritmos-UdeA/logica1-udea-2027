@@ -125,6 +125,14 @@ En la siguiente figura se observa el diagrama de flujo junto con la prueba de es
 
 ### Pseudocódigo y traducción a Python
 
+::: {.callout-note title="Cómo leer las dos pestañas de código"}
+Para mantener siempre clara la correspondencia directa **`Leer(...)` ↔ `input()`**, cada ejemplo muestra primero la **traducción fiel completa** con `input()` (lista para visualizar paso a paso en **Python Tutor** o ejecutar en Spyder/VS Code) y, en la segunda pestaña, una versión con variables editables para probar directamente en el navegador sin consola interactiva.
+:::
+
+::: {.panel-tabset}
+
+#### Pseudocódigo ↔ Python completo (con `input()`)
+
 ```text
 Inicio
     Leer(base)
@@ -134,13 +142,29 @@ Inicio
 Fin
 ```
 
+```{.python .tutor}
+# Entrada de datos (equivalente a Leer en pseudocódigo)
+base = float(input("Ingrese la base del triángulo: "))
+altura = float(input("Ingrese la altura del triángulo: "))
+
+# Proceso
+area = (base * altura) / 2
+
+# Salida (equivalente a Escribir en pseudocódigo)
+print(f"El área del triángulo es: {area:.2f}")
+```
+
+#### Probar aquí en el navegador
+
 ::: {.callout-note title="🔮 Prediga antes de ejecutar"}
-En el bloque siguiente se utilizan variables editables para simular las entradas directamente en el navegador. Antes de ejecutar, calcule manualmente el resultado para `base = 5.0` y `altura = 5.0`; luego pruebe con `base = 12.5` y `altura = 4.0`.
+Antes de pulsar **Run Code**, calcule manualmente el resultado para `base = 5.0` y `altura = 5.0`; luego pruebe cambiando los valores a `base = 12.5` y `altura = 4.0`.
 :::
 
 ```{pyodide}
-# Entradas (cambie estos valores para probar distintos casos)
+# Entradas editables para el navegador
+# Equivalente en Python local: base = float(input("Ingrese la base del triángulo: "))
 base = 5.0
+# Equivalente en Python local: altura = float(input("Ingrese la altura del triángulo: "))
 altura = 5.0
 
 # Proceso
@@ -149,6 +173,8 @@ area = (base * altura) / 2
 # Salida
 print(f"El área del triángulo es: {area:.2f}")
 ```
+
+:::
 
 ---
 
@@ -192,11 +218,32 @@ Fin
 
 :::
 
-### Verificación interactiva en Python
+### Traducción a Python y verificación interactiva
+
+::: {.panel-tabset}
+
+#### Python completo (con `input()`)
+
+```{.python .tutor}
+# Entrada de datos (equivalente a Leer en pseudocódigo)
+anio_inicial = int(input("Ingrese el año inicial: "))
+anio_final = int(input("Ingrese el año final: "))
+
+# Diseño 1: con variable auxiliar
+anios = anio_final - anio_inicial
+meses = 12 * anios
+
+# Salida (equivalente a Escribir en pseudocódigo)
+print(f"El número de meses entre {anio_inicial} y {anio_final} es: {meses}")
+```
+
+#### Probar aquí en el navegador
 
 ```{pyodide}
-# Entradas (supone anio_final >= anio_inicial)
+# Entradas editables para el navegador (supone anio_final >= anio_inicial)
+# Equivalente en Python local: anio_inicial = int(input("Ingrese el año inicial: "))
 anio_inicial = 2000
+# Equivalente en Python local: anio_final = int(input("Ingrese el año final: "))
 anio_final = 2024
 
 # Diseño 1: con variable auxiliar
@@ -209,6 +256,8 @@ meses_v2 = 12 * (anio_final - anio_inicial)
 print(f"Diseño 1 -> {meses_v1} meses")
 print(f"Diseño 2 -> {meses_v2} meses")
 ```
+
+:::
 
 ---
 
@@ -279,17 +328,59 @@ No es necesario incluir en la tabla de seguimiento las variables de texto que no
 | Leer entradas | `↘ 9.5` | `↘ 1500` | `?` | `?` | `?` | `?` |
 | Cálculos y salida | `9.5` | `1500` | `14250.0 ↗` | `1425.0 ↗` | `712.5 ↗` | `12112.5 ↗` |
 
-### Implementación interactiva en Python
+### Traducción a Python (con `input()` y prueba en el navegador)
+
+::: {.panel-tabset}
+
+#### Python completo (con `input()`)
+
+```{.python .tutor}
+# Constantes
+TASA_SALUD = 0.10
+TASA_PENSION = 0.05
+
+# Entradas (equivalente a Leer en pseudocódigo)
+nombre = input("Ingrese el nombre del trabajador: ")
+documento = input("Ingrese el documento del empleado: ")
+num_horas = float(input("Ingrese el número de horas trabajadas: "))
+valor_hora = float(input("Ingrese el valor de cada hora: "))
+
+# Proceso
+salario_base = num_horas * valor_hora
+imp_salud = salario_base * TASA_SALUD
+imp_pension = salario_base * TASA_PENSION
+salario_neto = salario_base - (imp_salud + imp_pension)
+
+# Salida (equivalente a Escribir en pseudocódigo)
+print("=" * 50)
+print("RECIBO DE PAGO")
+print(f"Trabajador: {nombre} (Documento: {documento})")
+print("-" * 50)
+print(f"Salario base:        ${salario_base:,.2f}")
+print(f"Impuesto de salud:   ${imp_salud:,.2f}")
+print(f"Impuesto de pensión: ${imp_pension:,.2f}")
+print("-" * 50)
+print(f"Salario neto:        ${salario_neto:,.2f}")
+print("=" * 50)
+```
+
+Descargue este archivo para ejecutarlo localmente en Spyder o Visual Studio Code: [nomina.py](codigo/nomina.py){download=""}.
+
+#### Probar aquí en el navegador
 
 ```{pyodide}
 # Constantes
 TASA_SALUD = 0.10
 TASA_PENSION = 0.05
 
-# Entradas (pruebe primero el Caso 1 y luego el Caso 2: 9.5 horas a 1500)
+# Entradas editables (pruebe primero el Caso 1 y luego el Caso 2: 9.5 horas a 1500)
+# Equivalente en Python local: nombre = input("Ingrese el nombre del trabajador: ")
 nombre = "Bryan"
+# Equivalente en Python local: documento = input("Ingrese el documento del empleado: ")
 documento = "1000666"
+# Equivalente en Python local: num_horas = float(input("Ingrese el número de horas trabajadas: "))
 num_horas = 100.0
+# Equivalente en Python local: valor_hora = float(input("Ingrese el valor de cada hora: "))
 valor_hora = 2000.0
 
 # Proceso
@@ -311,8 +402,6 @@ print(f"Salario neto:        ${salario_neto:,.2f}")
 print("=" * 50)
 ```
 
-::: {.callout-tip title="Ejecución local con entrada interactiva (`input()`)"}
-Para probar la versión que solicita los datos por teclado en Spyder o Visual Studio Code, descargue el archivo [nomina.py](codigo/nomina.py){download=""} y ejecútelo en su computador con `python nomina.py`.
 :::
 
 ::: {.callout-warning title="⚠️ Errores frecuentes en el planteamiento"}
@@ -390,7 +479,7 @@ Recuerde que en Python la potencia se escribe con `**` (por ejemplo, `radio ** 2
 
 ::: {.solution exercise="sem02_circulo"}
 ::: {.callout-tip title="Solución de referencia" collapse="true"}
-```python
+```{.python .tutor}
 PI = 3.1416
 radio = 4.0
 
@@ -440,7 +529,7 @@ Eleve la suma de los cuadrados a la potencia `0.5`: `(cateto_a ** 2 + cateto_b *
 
 ::: {.solution exercise="sem02_hipotenusa"}
 ::: {.callout-tip title="Solución de referencia" collapse="true"}
-```python
+```{.python .tutor}
 cateto_a = 3.0
 cateto_b = 4.0
 

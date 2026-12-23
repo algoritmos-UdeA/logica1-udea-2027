@@ -61,7 +61,7 @@ Ambos integrantes deben comprender tanto el algoritmo como el código y estar en
 
 ## Nivel 1 — Entrada, proceso y salida
 
-En estos primeros problemas concéntrese en identificar con claridad **entrada → proceso → salida**. En el editor interactivo de cada problema, las variables de entrada ya aparecen definidas con el **Caso 1**; una vez que pase la verificación, **cambie esos valores al Caso 2** y vuelva a pulsar **Run Code** para comprobar que su solución funciona de forma general.
+En estos primeros problemas concéntrese en identificar con claridad **entrada → proceso → salida**. En el editor interactivo de cada problema, las variables de entrada reemplazan temporalmente a `input()` con los valores del **Caso 1** para facilitar la verificación automática en el navegador; una vez que pase las pruebas (cambiando esos valores al **Caso 2**), recuerde sustituir esas asignaciones por `input()` / `int(input(...))` / `float(input(...))` en sus archivos locales `.py`. Cuando haya completado los espacios `______`, podrá pulsar **🔎 Ver paso a paso en Python Tutor** para inspeccionar su solución en memoria.
 
 ### 1. Nota definitiva del curso
 
@@ -94,7 +94,7 @@ Nota definitiva: 3.65
 
 ```{pyodide}
 #| exercise: lab1_ej1_notas
-# Entradas (pruebe también con el Caso 2: 3.0, 4.0, 2.5, 5.0)
+# Entradas (en local use input()/float(input(...)); pruebe también Caso 2: 3.0, 4.0, 2.5, 5.0)
 nombre = "María Gómez"
 identificacion = "1017654321"
 nota_1 = 4.0
@@ -154,7 +154,7 @@ Antes de codificar, responda en papel: ¿cuál es el total de estudiantes?, ¿c�
 
 ```{pyodide}
 #| exercise: lab1_ej2_porcentajes
-# Entradas (pruebe también con el Caso 2: 15 y 10)
+# Entradas (en local use int(input(...)); pruebe también Caso 2: 15 y 10)
 hombres = 8
 mujeres = 12
 
@@ -215,7 +215,7 @@ La agencia automotriz XGW ofrece el siguiente plan de financiación: dado el mon
 PORC_INICIAL = 0.35
 NUM_CUOTAS = 18
 
-# Entrada (pruebe también con el Caso 2: 85000000)
+# Entrada (en local use float(input(...)); pruebe también Caso 2: 85000000)
 monto_vehiculo = 60000000.0
 
 # Proceso
@@ -273,7 +273,7 @@ Un grupo de amigos cena en un restaurante y desea dividir la cuenta en partes ig
 
 ```{pyodide}
 #| exercise: lab1_ej4_restaurante
-# Entradas (pruebe también con el Caso 2: 85000, 15, 3)
+# Entradas (en local use float/int(input(...)); pruebe también Caso 2: 85000, 15, 3)
 consumo = 120000.0
 porc_propina = 10.0
 personas = 4
@@ -342,7 +342,7 @@ donde $P$ es el monto principal inicial, $r$ es la tasa de interés anual en for
 
 ```{pyodide}
 #| exercise: lab1_ej5_interes
-# Entradas (pruebe también con el Caso 2: 2000000, 0.08, 4, 5)
+# Entradas (en local use float/int(input(...)); pruebe también Caso 2: 2000000, 0.08, 4, 5)
 principal = 1000000.0
 tasa_anual = 0.05
 veces_anio = 12
@@ -403,7 +403,7 @@ donde $R$ es la longitud de la fila, $E$ es el espacio de un ensamble de poste e
 #| exercise: lab1_ej6_vides
 PIES_POR_METRO = 3.28084
 
-# Entradas en metros (pruebe también con el Caso 2: 45, 1.5, 2.5)
+# Entradas en metros (en local use float(input(...)); pruebe también Caso 2: 45, 1.5, 2.5)
 longitud_m = 30.0
 poste_m = 1.0
 espacio_m = 2.0
@@ -465,7 +465,7 @@ Dado un número entero positivo de exactamente dos dígitos (`10` a `99`), obten
 
 ```{pyodide}
 #| exercise: lab1_ej7_invertido
-# Entrada (pruebe también con el Caso 2: 48)
+# Entrada (en local use int(input(...)); pruebe también Caso 2: 48)
 numero = 23
 
 # Proceso (use operaciones aritméticas, no cadenas)
@@ -523,7 +523,7 @@ Analice antes de codificar: ¿qué ocurre cuando los minutos pasan de `59` a `60
 
 ```{pyodide}
 #| exercise: lab1_ej8_minuto
-# Entradas (pruebe los 3 casos: 10:23, 14:59 y 23:59)
+# Entradas (en local use int(input(...)); pruebe los 3 casos: 10:23, 14:59 y 23:59)
 hora = 23
 minutos = 59
 

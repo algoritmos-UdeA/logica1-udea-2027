@@ -4,6 +4,31 @@
   const PT_RENDER_BASE = "https://pythontutor.com/render.html#";
   const PT_EDIT_URL = "https://pythontutor.com/python-compiler.html#mode=edit";
 
+  function b64DecodeUtf8(b64) {
+    const cleaned = b64.trim();
+    const binary = atob(cleaned);
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  function parsePyodidePayload(cell) {
+    const id = cell.getAttribute("id");
+    if (!id) return null;
+    const script = document.querySelector(`script[type="${id}-contents"]`);
+    if (!script) return null;
+    const raw = (script.textContent || "").trim();
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw);
+    } catch (_) {
+      try {
+        return JSON.parse(b64DecodeUtf8(raw));
+      } catch (__) {
+        return null;
+      }
+    }
+  }
+
   function buildTutorUrl(code) {
     const params =
       "code=" + encodeURIComponent(code) +
@@ -18,19 +43,20 @@
     if (cmLines.length > 0) {
       return Array.from(cmLines).map((line) => line.textContent).join("\n");
     }
-    const id = cell.getAttribute("id");
-    if (id) {
-      const script = document.querySelector(`script[type="${id}-contents"]`);
-      if (script) {
-        try {
-          const parsed = JSON.parse(script.textContent);
-          if (typeof parsed.contents === "string") {
-            return parsed.contents;
-          }
-        } catch (_) {}
-      }
+    const payload = parsePyodidePayload(cell);
+    if (payload) {
+      if (typeof payload.code === "string") return payload.code;
+      if (typeof payload.contents === "string") return payload.contents;
     }
     return "";
+  }
+
+  function extractStaticCode(codeEl) {
+    const lineSpans = codeEl.querySelectorAll(":scope > span");
+    if (lineSpans.length > 0) {
+      return Array.from(lineSpans).map((s) => s.textContent).join("\n");
+    }
+    return codeEl.textContent || codeEl.innerText || "";
   }
 
   function shouldSkip(cell, initialCode) {
@@ -43,14 +69,19 @@
     return false;
   }
 
-  function createTutorBar(getCode) {
+  function hasBlankPlaceholder(code) {
+    return /_{3,}/.test(code);
+  }
+
+  function createTutorBar(getCode, options) {
+    const opts = options || {};
     const bar = document.createElement("div");
     bar.className = "python-tutor-bar";
 
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn-python-tutor";
-    btn.innerHTML = '<span aria-hidden="true">🔎</span> Ver paso a paso en Python Tutor';
+    btn.innerHTML = '<span aria-hidden="true">🔎</span> ' + (opts.label || "Ver paso a paso en Python Tutor");
     btn.title = "Abre el código actual en Python Tutor para inspeccionar su ejecución paso a paso";
 
     const msg = document.createElement("span");
@@ -59,6 +90,13 @@
     btn.addEventListener("click", async () => {
       const code = getCode().trimEnd();
       if (!code) return;
+
+      if (hasBlankPlaceholder(code)) {
+        msg.textContent = opts.hasSolution
+          ? "Complete primero los espacios ______ para visualizar su código (o abra la Solución de referencia para verla paso a paso en Python Tutor)."
+          : "Complete primero los espacios ______ en el editor para visualizar su solución en Python Tutor.";
+        return;
+      }
 
       const url = buildTutorUrl(code);
       if (new Blob([url]).size <= MAX_URL_BYTES) {
@@ -87,24 +125,39 @@
     // 1. Bloques interactivos {pyodide}
     document.querySelectorAll('.exercise-cell[id^="pyodide-"]').forEach((cell) => {
       if (cell.dataset.tutorAttached === "1") return;
+      const payload = parsePyodidePayload(cell);
       const initialCode = extractPyodideCode(cell);
       if (shouldSkip(cell, initialCode)) {
         cell.dataset.tutorAttached = "1";
         return;
       }
       cell.dataset.tutorAttached = "1";
-      const bar = createTutorBar(() => extractPyodideCode(cell));
+      const exerciseName = payload && payload.attr && payload.attr.exercise;
+      const hasSolution = !!(
+        exerciseName &&
+        document.querySelector(`.exercise-solution[data-exercise="${exerciseName}"]`)
+      );
+      const bar = createTutorBar(() => extractPyodideCode(cell), { hasSolution });
       cell.insertAdjacentElement("afterend", bar);
     });
 
     // 2. Bloques estáticos marcados explícitamente con la clase .tutor
     document.querySelectorAll("div.sourceCode.tutor, pre.tutor").forEach((block) => {
-      if (block.dataset.tutorAttached === "1") return;
-      const codeEl = block.querySelector("code");
+      const container =
+        block.closest(".code-copy-outer-scaffold") ||
+        block.closest("div.sourceCode") ||
+        block;
+      if (container.dataset.tutorAttached === "1") return;
+      const codeEl = container.querySelector("code");
       if (!codeEl) return;
-      block.dataset.tutorAttached = "1";
-      const bar = createTutorBar(() => codeEl.innerText || codeEl.textContent || "");
-      block.insertAdjacentElement("afterend", bar);
+      const initialCode = extractStaticCode(codeEl);
+      if (shouldSkip(container, initialCode)) {
+        container.dataset.tutorAttached = "1";
+        return;
+      }
+      container.dataset.tutorAttached = "1";
+      const bar = createTutorBar(() => extractStaticCode(codeEl));
+      container.insertAdjacentElement("afterend", bar);
     });
   }
 

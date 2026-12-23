@@ -176,7 +176,7 @@ Use `*` para multiplicar y `/` para dividir: `(base * altura) / 2`.
 
 ::: {.solution exercise="sem01_area_triangulo"}
 ::: {.callout-tip title="Solución de referencia" collapse="true"}
-```python
+```{.python .tutor}
 base = 8
 altura = 5
 area = (base * altura) / 2
@@ -253,7 +253,7 @@ Sume ambas notas entre paréntesis y divida el resultado entre `2`: `(nota_1 + n
 
 ::: {.solution exercise="sem01_promedio"}
 ::: {.callout-tip title="Solución de referencia" collapse="true"}
-```python
+```{.python .tutor}
 nota_1 = 4.2
 nota_2 = 3.8
 promedio = (nota_1 + nota_2) / 2
