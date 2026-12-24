@@ -3,12 +3,61 @@ title: "Semana 9 · Funciones: definición, invocación y pruebas con assert"
 subtitle: "Bloque 3 · Modularidad y arreglos 1D"
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-note title="Contenido en migración"}
-El material interactivo de la **Semana 9** se encuentra en proceso de migración y estructuración a formato de texto guía con bloques ejecutables en Pyodide.
+::: {.callout-warning title="En revisión"}
+El contenido de esta semana ha sido consolidado con apoyo de inteligencia artificial a partir del material base del curso y se encuentra pendiente de revisión final por parte del docente.
 :::
+
+## Propósito de la semana
+
+Esta semana inaugura el **Bloque 3 (Modularidad y arreglos 1D)** con un cambio fundamental en la forma de construir software: dejar de escribir programas monolíticos para descomponerlos en **funciones** con responsabilidades claras (*una función, una tarea*). Se estudia la definición (`def`), la invocación, los cuatro tipos de funciones según parámetros y retorno, la cohesión funcional y la verificación automatizada de funciones aisladas mediante **`assert`**.
+
+## Objetivos de aprendizaje
+
+Al finalizar esta semana, usted estará en capacidad de:
+
+- Explicar las ventajas de la modularización (abstracción, reutilización, confiabilidad y trabajo en paralelo) y aplicar la regla de **cohesión funcional** (*una función, una tarea*).
+- Definir e invocar funciones en Python distinguiendo los **cuatro tipos** según reciban o no parámetros y retornen o no un valor.
+- Separar **funciones puras de cálculo** (que reciben parámetros y retornan resultados con `return`, sin `input()` ni `print()`) de la interfaz del programa principal.
+- Diseñar y ejecutar **pruebas unitarias con `assert`** cubriendo casos típicos, límite y especiales, evitando errores comunes con decimales y paréntesis.
+- Desarrollar aplicaciones modulares completas siguiendo la secuencia *Análisis ▸ Diseño ▸ Codificación ▸ Pruebas ▸ Integración*.
 
 ## Materiales de la semana
 
-- [Notas de clase](notas.qmd) *(en preparación)*
+::: {.week-card-grid}
+
+::: {.week-card}
+### 📖 Notas de clase
+Texto guía sobre modularización, `def` / `return`, los 4 tipos de funciones, cohesión funcional, pruebas con `assert`, aplicaciones completas (áreas y calificaciones) y cierre *Verifique su comprensión*.
+
+[Ir a las notas de clase](notas.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 📊 Diapositivas
+Visor embebido de la presentación *Funciones: introducción* (`clase-09.pdf`) y 4 programas modulares descargables con pruebas `assert`.
+
+[Ver diapositivas](diapositivas.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 🎯 Evaluación parcial 2
+Semana referencial de la segunda evaluación parcial sobre estructuras de control ({{< var evaluacion.parcial2_peso >}}). Repase con el Taller 2.
+
+[Ir al Taller 2](../../talleres/taller-02-condicionales-ciclos.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+:::
+
+## Ruta de estudio sugerida (aula invertida)
+
+1. **Antes de clase:** lea las secciones 1 a 3 de las [Notas de clase](notas.qmd) para comprender la metáfora de caja negra, los 4 tipos de funciones y la diferencia entre `print()` y `return`.
+2. **Durante la sesión:** trabaje junto con el docente las pruebas unitarias con `assert` y el desarrollo completo de *Áreas de figuras* y *Calificaciones modular* apoyándose en las [Diapositivas](diapositivas.qmd).
+3. **Después de clase:** complete *Verifique su comprensión* al final de las notas y utilice **Python Tutor** para observar la pila de llamadas (*frames*) cuando una función invoca a otra.
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para organizar esta guía semanal bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::

@@ -1,11 +1,483 @@
 ---
-title: "Notas de clase: Funciones: definición, invocación y pruebas con assert"
-subtitle: "Semana 9 · Bloque 3 · Modularidad y arreglos 1D"
+title: "Notas de clase: Funciones y pruebas con assert"
+subtitle: "Semana 9 · Bloque 3: Modularidad y arreglos 1D"
 format: live-html
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-warning title="En preparación"}
-Este capítulo del texto guía correspondiente a la **Semana 9** se encuentra en proceso de migración. Próximamente incluirá explicaciones paso a paso, diagramas, ejemplos ejecutables en Python y ejercicios de comprobación.
+::: {.callout-warning title="En revisión"}
+Este capítulo del texto guía consolida las diapositivas, diagramas y ejemplos de introducción a funciones y pruebas unitarias con `assert` con apoyo de inteligencia artificial; se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-note title="Nuevo enfoque metodológico a partir del Bloque 3"}
+A partir de esta semana, los algoritmos dejan de escribirse como bloques únicos: la lógica se encapsula en **funciones puras** (reciben parámetros y devuelven resultados mediante `return`, sin mezclar `input()` ni `print()`), se verifican de forma automática con **`assert`** directamente en el navegador, y los programas completos con menús e `input()` se ofrecen como scripts `.py` descargables.
+:::
+
+## Objetivos de aprendizaje
+
+Al finalizar el estudio de este capítulo, usted estará en capacidad de:
+
+- Comprender qué es la **modularización**, sus ventajas y la regla de **cohesión funcional** (*una función, una tarea*).
+- Definir funciones en Python con `def` e invocarlas distinguiendo los **cuatro tipos** según parámetros y retorno.
+- Diferenciar con precisión entre **imprimir** un valor (`print`) y **retornar** un valor (`return`).
+- Escribir y ejecutar **pruebas unitarias con `assert`** antes de integrar las funciones en un programa principal.
+- Construir programas modulares donde unas funciones invoquen y reutilicen a otras.
+
+---
+
+## 1. ¿Por qué modularizar? Funciones y caja negra
+
+Un **módulo** o **función** es una porción independiente de código con nombre propio que realiza una tarea específica. **Modularizar** consiste en dividir un programa grande en funciones pequeñas que colaboran entre sí bajo la coordinación de un **programa principal**.
+
+Modularizar aporta cuatro ventajas directas en ingeniería de software:
+
+- **Abstracción:** permite concentrarse en *qué* hace una operación (por ejemplo, `celsius_a_fahrenheit(c)`) sin tener que recordar cada vez *cómo* está implementada por dentro (enfoque de **caja negra**).
+- **Reutilización y confiabilidad:** una función escrita y probada una sola vez puede invocarse tantas veces como sea necesario sin duplicar código.
+- **Trabajo simultáneo:** distintos integrantes de un equipo pueden implementar y probar funciones independientes en paralelo.
+- **Claridad estructural:** leer un programa principal compuesto por llamadas bien nombradas resulta mucho más rápido que descifrar cientos de líneas continuas.
+
+### Sin funciones frente a con funciones
+
+Compare el diagrama de flujo de una conversión de temperatura monolítica frente a su versión modular, donde el programa principal (**función llamadora**) delega el cálculo a una **función llamada** pasándole un parámetro y recibiendo un resultado:
+
+:::: {.columns}
+
+::: {.column width="34%"}
+![Versión monolítica (sin funciones): todo ocurre en un solo bloque.](img/no_modular.png){.diagrama width="72%" fig-align="center"}
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="62%"}
+![Versión modular: la función llamadora envía temp_c y recibe el retorno de la función llamada.](img/modular.png){.diagrama width="96%" fig-align="center"}
+:::
+
+::::
+
+### Definición (`def`), invocación y nombres significativos
+
+En Python, una función se define con la palabra clave `def`, un nombre en `snake_case` (una sola palabra sin espacios, preferiblemente iniciando con un verbo descriptivo como `calcular_salario_bruto`), sus **parámetros** entre paréntesis y dos puntos `:`:
+
+```python
+def celsius_a_fahrenheit(c):
+    f = (9 / 5) * c + 32
+    return f
+```
+
+::: {.callout-important title="📏 Tres reglas clave sobre definición e invocación"}
+1. **Definir una función NO la ejecuta:** Python solo memoriza su nombre y su cuerpo. El cuerpo se ejecuta únicamente cuando otra línea **invoca** la función (`temp_f = celsius_a_fahrenheit(100)`).
+2. **Paso de argumentos por posición:** los **argumentos** enviados al invocar (`100`) se copian en orden a los **parámetros** de la definición (`c`). Pueden ser literales, variables o expresiones.
+3. **`return` termina la función y entrega un valor:** al ejecutarse `return`, el control vuelve de inmediato a la función llamadora. Si una función no tiene `return` (o tiene `return` vacío), Python devuelve automáticamente el valor especial `None`.
+:::
+
+---
+
+## 2. Los cuatro tipos de funciones y formas de invocación
+
+Según si una función recibe parámetros y si devuelve un resultado con `return`, se distinguen cuatro categorías:
+
+| | **Sin `return`** *(solo ejecuta una acción, retorna `None`)* | **Con `return`** *(calcula y entrega un valor)* |
+|---|---|---|
+| **Sin parámetros** | **Tipo 1:** `mostrar_menu()` | **Tipo 2:** `leer_opcion()` |
+| **Con parámetros** | **Tipo 4:** `mostrar_area(figura, area)` | **Tipo 3:** `calcular_area_circulo(radio)` |
+
+### Siete formas de invocar funciones
+
+Observe en el siguiente bloque interactivo cómo se definen seis funciones de distintos tipos y cómo se invocan de siete maneras (incluso pasando el retorno de una función directamente como argumento de otra). Descargue la versión local: [trabajo_funciones.py](codigo/trabajo_funciones.py){download=""}.
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Fíjese en la última línea: `mostrar_area("rectángulo", calcular_area_rectangulo(4, 3))`. ¿Cuál de las dos funciones se ejecuta primero? Compruébelo luego con el botón **🔎 Ver paso a paso en Python Tutor**.
+:::
+
+```{pyodide}
+PI = 3.1416
+
+
+def celsius_a_fahrenheit(c):
+    return (9 / 5) * c + 32
+
+
+def fahrenheit_a_celsius(f):
+    return (f - 32) * 5 / 9
+
+
+def calcular_area_circulo(radio):
+    return PI * (radio ** 2)
+
+
+def calcular_area_rectangulo(base, altura):
+    return base * altura
+
+
+def mostrar_menu():
+    print("--- Áreas y conversiones ---")
+
+
+def mostrar_area(figura, area):
+    print(f"Área del {figura}: {area:.2f}")
+
+
+# 7 formas de invocar funciones
+mostrar_menu()                                              # 1. Sin argumentos ni retorno
+temp_f = celsius_a_fahrenheit(25)                           # 2. Guardar el retorno en variable
+print(f"100 °C = {celsius_a_fahrenheit(100):.1f} °F")       # 3. Usar el retorno dentro de print
+temp_c = fahrenheit_a_celsius(temp_f)                       # 4. Pasar una variable como argumento
+print(f"{temp_f:.1f} °F = {temp_c:.1f} °C")
+area = calcular_area_circulo(5)                             # 5. Un argumento con retorno
+mostrar_area("círculo", area)                               # 6. Dos argumentos sin retorno
+mostrar_area("rectángulo", calcular_area_rectangulo(4, 3))  # 7. Llamada anidada
+```
+
+---
+
+## 3. Cohesión funcional: una función, una tarea
+
+La **cohesión funcional** mide en qué grado todas las instrucciones de una función colaboran en una **única tarea bien definida**.
+
+::: {.callout-important title="📏 Prueba rápida de cohesión (la regla de la «y»)"}
+Si al describir lo que hace una función necesita usar la conjunción **«y»** (*«lee dos notas **y** calcula el promedio **y** lo imprime en pantalla»*), esa función tiene **baja cohesión** y conviene dividirla.
+:::
+
+Compare ambos estilos:
+
+:::: {.columns}
+
+::: {.column width="48%"}
+**❌ Baja cohesión (mezcla entrada, cálculo y salida)**
+
+```python
+def promedio_de_notas():
+    n1 = float(input("Nota 1: "))
+    n2 = float(input("Nota 2: "))
+    prom = (n1 + n2) / 2
+    print(f"Promedio: {prom:.2f}")
+```
+
+*No puede reutilizarse sin teclado ni probarse con `assert`.*
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+**✅ Alta cohesión (función pura de cálculo)**
+
+```python
+def calcular_promedio(a, b):
+    return (a + b) / 2
+```
+
+*Recibe datos por parámetro, devuelve el resultado con `return`, se reutiliza en cualquier contexto y se verifica con `assert`.*
+:::
+
+::::
+
+---
+
+## 4. Pruebas unitarias con `assert`
+
+Antes de conectar todas las funciones en un programa con menú (**integración**), se debe verificar cada función de cálculo por separado (**prueba unitaria**). Si una función falla aislada, el error está garantizado dentro de esa función; si falla solo después de integrarla, puede estar en la función, en el menú o en la lectura de datos.
+
+En Python, una prueba automatizada se escribe con **`assert`**:
+
+```python
+assert condicion, "Mensaje opcional si la condición falla"
+```
+
+- Si `condicion` es `True`, Python continúa en silencio (sin imprimir nada).
+- Si `condicion` es `False`, Python detiene la ejecución lanzando un **`AssertionError`** con el mensaje indicado.
+
+### Tipos de casos de prueba
+
+| Tipo de caso | Qué verifica | Ejemplo en `calcular_area_rectangulo(base, altura)` |
+|---|---|---|
+| **Típico** | Uso normal esperado | `(4, 3) → 12` |
+| **Límite** | Extremos del dominio válido | `(0, 5) → 0` |
+| **Especial** | Entradas atípicas o no contempladas | `(-4, 3) → -12` *(revela si falta validación)* |
+
+::: {.callout-warning title="⚠️ Seis reglas de oro al escribir `assert`"}
+1. **Una sola condición por `assert`:** si une varias con `and`, al fallar no sabrá cuál de ellas falló.
+2. **Primero lo obtenido, después lo esperado:** `assert calcular_area_rectangulo(4, 3) == 12`.
+3. **Decimales con `round()` (o tolerancia):** `0.1 + 0.2 == 0.3` evalúa a `False` por representación binaria; escriba `assert round(calcular_area_circulo(5), 2) == 78.54`.
+4. **Nunca envuelva `assert` entre paréntesis con coma:** `assert (condicion, "error")` **nunca falla**, porque Python interpreta `(condicion, "error")` como una tupla no vacía (siempre verdadera).
+5. **Solo se prueban con `assert` funciones con `return`:** `assert` no puede inspeccionar lo que una función imprimió en consola con `print()`.
+6. **`assert` es para pruebas de desarrollo, no para validar datos del usuario:** los datos de `input()` se validan con `if` / `while` (ya que `python -O` desactiva los `assert`).
+:::
+
+### Experimento: ¿basta un solo caso de prueba?
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Observe la función defectuosa siguiente: **suma** `base + altura` en lugar de multiplicarlas. Sin embargo, el primer `assert` pasa sin errores. Ejecute el bloque y luego descomente el segundo `assert` para comprobar por qué **un único caso de prueba puede dar falsa confianza**.
+:::
+
+```{pyodide}
+def calcular_area_rectangulo_bug(base, altura):
+    return base + altura  # Error intencional: suma en vez de multiplicar
+
+
+assert calcular_area_rectangulo_bug(2, 2) == 4   # ¡Pasa engañosamente! (2 + 2 == 2 * 2)
+print("El primer assert pasó, aunque la función está mal...")
+
+# Descomente la línea siguiente para descubrir el error:
+# assert calcular_area_rectangulo_bug(4, 3) == 12, "Se esperaba 12 para 4 x 3"
+```
+
+---
+
+## 5. Aplicaciones integradoras (Análisis ▸ Diseño ▸ Codificación ▸ Pruebas ▸ Integración)
+
+### Aplicación A: Calculadora modular de áreas de figuras
+
+Se diseña un programa con menú que calcula el área de un círculo, un rectángulo o un triángulo hasta que el usuario elija la opción `4` (Salir). Siguiendo el criterio de **una función, una tarea**, se identifican 6 funciones:
+
+| Función | Parámetros | Retorno | Tipo |
+|---|---|---|---|
+| `mostrar_menu()` | Ninguno | Ninguno | Tipo 1 |
+| `leer_opcion()` | Ninguno | `opcion` (`str`) | Tipo 2 |
+| `calcular_area_circulo(radio)` | `radio` | `area` (`float`) | Tipo 3 |
+| `calcular_area_rectangulo(base, altura)` | `base`, `altura` | `area` (`float`) | Tipo 3 |
+| `calcular_area_triangulo(base, altura)` | `base`, `altura` | `area` (`float`) | Tipo 3 |
+| `mostrar_area(figura, area)` | `figura`, `area` | Ninguno | Tipo 4 |
+
+Pruebe aquí en el navegador las funciones de cálculo junto con sus 6 pruebas `assert` (descargue la aplicación completa con menú e `input()`: [areas.py](codigo/areas.py){download=""}):
+
+```{pyodide}
+PI = 3.1416
+
+
+def calcular_area_circulo(radio):
+    return PI * (radio ** 2)
+
+
+def calcular_area_rectangulo(base, altura):
+    return base * altura
+
+
+def calcular_area_triangulo(base, altura):
+    return (base * altura) / 2
+
+
+def mostrar_area(figura, area):
+    print(f"Área del {figura}: {area:.2f}")
+
+
+# Pruebas unitarias (típicos y límite)
+assert calcular_area_rectangulo(4, 3) == 12
+assert calcular_area_rectangulo(0, 5) == 0
+assert calcular_area_triangulo(6, 2) == 6
+assert calcular_area_triangulo(0, 5) == 0
+assert round(calcular_area_circulo(5), 2) == 78.54
+assert calcular_area_circulo(0) == 0
+
+print("Todas las pruebas unitarias de áreas pasaron correctamente.")
+mostrar_area("círculo (r=5)", calcular_area_circulo(5))
+mostrar_area("rectángulo (4x3)", calcular_area_rectangulo(4, 3))
+mostrar_area("triángulo (b=6, h=2)", calcular_area_triangulo(6, 2))
+```
+
+---
+
+### Aplicación B: Calificaciones de un curso (una función que llama a otra)
+
+Retomando el problema de estadísticas de calificaciones de las Semanas 6 y 7, observe cómo la modularización elimina la repetición de validaciones contra división por cero:
+
+- `es_nota_aprobatoria(nota, nota_minima)`: decide si una nota aprueba (`True` / `False`).
+- `calcular_promedio(suma, cantidad)`: **centraliza en un solo lugar** la protección `if cantidad == 0: return 0.0`.
+- `imprimir_reporte(est_aprob, est_reprob, suma_aprob, suma_reprob)`: **invoca a `calcular_promedio()` tres veces** (aprobadas, reprobadas y general) sin repetir el `if / elif / else` de validación.
+
+#### Diagramas de flujo del programa principal y de `es_nota_aprobatoria()`
+
+:::: {.columns}
+
+::: {.column width="54%"}
+![Programa principal modular: delega la decisión a es_nota_aprobatoria() y la salida a imprimir_reporte().](img/ejemplo_modular.png){.diagrama width="92%" fig-align="center"}
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="42%"}
+![Función es_nota_aprobatoria(nota, nota_minima): recibe dos parámetros y retorna un booleano.](img/funcion_nota.png){.diagrama width="94%" fig-align="center"}
+:::
+
+::::
+
+Pruebe las funciones, sus pruebas `assert` y la generación del reporte con las notas de referencia (`4.0, 2.5, 3.0, 1.5, 4.8`) y con el caso límite donde nadie reprueba (`est_reprob = 0`). Descargue la versión completa con `input()`: [calificaciones_modular.py](codigo/calificaciones_modular.py){download=""}.
+
+```{pyodide}
+NOTA_MINIMA = 3.0
+
+
+def es_nota_aprobatoria(nota, nota_minima):
+    return nota >= nota_minima
+
+
+def calcular_promedio(suma, cantidad):
+    if cantidad == 0:
+        return 0.0
+    return suma / cantidad
+
+
+def imprimir_reporte(est_aprob, est_reprob, suma_aprob, suma_reprob):
+    total = est_aprob + est_reprob
+    prom_aprob = calcular_promedio(suma_aprob, est_aprob)
+    prom_reprob = calcular_promedio(suma_reprob, est_reprob)
+    prom_curso = calcular_promedio(suma_aprob + suma_reprob, total)
+
+    print(f"Aprobaron: {est_aprob} ({(est_aprob / total) * 100:.1f} %)")
+    print(f"Reprobaron: {est_reprob} ({(est_reprob / total) * 100:.1f} %)")
+    print(f"Promedio aprobadas: {prom_aprob:.2f}")
+    print(f"Promedio reprobadas: {prom_reprob:.2f}")
+    print(f"Promedio general: {prom_curso:.2f}")
+
+
+# Pruebas unitarias
+assert es_nota_aprobatoria(3.0, NOTA_MINIMA) is True
+assert es_nota_aprobatoria(2.9, NOTA_MINIMA) is False
+assert round(calcular_promedio(11.8, 3), 2) == 3.93
+assert calcular_promedio(0.0, 0) == 0.0
+
+print("--- Reporte con 5 notas (4.0, 2.5, 3.0, 1.5, 4.8) ---")
+imprimir_reporte(3, 2, 4.0 + 3.0 + 4.8, 2.5 + 1.5)
+
+print("\n--- Caso límite: todos aprobaron (sin división por cero) ---")
+imprimir_reporte(3, 0, 4.0 + 3.5 + 5.0, 0.0)
+```
+
+---
+
+## Verifique su comprensión
+
+Dedique de 3 a 5 minutos a resolver estos tres ejercicios cortos para comprobar si asimiló la definición de funciones, el uso de `return` y las pruebas con `assert`.
+
+### 1. Diferencia entre `print()` y `return` (predicción)
+
+Sin ejecutar el código, determine **qué imprime exactamente** el siguiente programa:
+
+```python
+def doble(x):
+    print(x * 2)
+
+
+resultado = doble(5)
+print("Resultado:", resultado)
+```
+
+::: {.callout-tip title="Ver respuesta" collapse="true"}
+Imprime dos líneas:
+
+```text
+10
+Resultado: None
+```
+
+La función `doble(5)` imprime `10` en pantalla, pero **no tiene `return`**, de modo que devuelve automáticamente `None`. Al guardar ese retorno en `resultado`, la variable queda valiendo `None` (y no podría usarse en una operación como `resultado + 1`).
+:::
+
+### 2. Errores comunes en `assert` (detecte los errores)
+
+Observe las dos pruebas siguientes e identifique **qué problema tiene cada una**:
+
+```python
+# Prueba A
+assert (calcular_area_rectangulo(4, 3) == 999, "Área incorrecta")
+
+# Prueba B
+assert (0.1 + 0.2) == 0.3
+```
+
+::: {.callout-tip title="Ver explicación" collapse="true"}
+1. **Prueba A (paréntesis con coma):** aunque `4 * 3 == 999` es `False`, los paréntesis convierten el contenido en una **tupla de dos elementos** `(False, "Área incorrecta")`. Como toda tupla no vacía se evalúa como verdadera en Python, este `assert` **nunca falla** y oculta el error. Debe escribirse sin paréntesis externos: `assert calcular_area_rectangulo(4, 3) == 12, "Área incorrecta"`.
+2. **Prueba B (comparación exacta de decimales):** por representación en punto flotante binario, `0.1 + 0.2` vale `0.30000000000000004`, por lo que `== 0.3` falla falsamente. Debe compararse redondeando (`round(0.1 + 0.2, 2) == 0.3`) o con tolerancia (`abs((0.1 + 0.2) - 0.3) < 1e-9`).
+:::
+
+### 3. Funciones que colaboran: `contar_divisores` y `es_primo` (micro-ejercicio)
+
+Implemente dos funciones puras (sin `input()` ni `print()`):
+
+1. `contar_divisores(n)`: recibe un entero positivo `n` y retorna cuántos divisores positivos tiene (incluyendo `1` y `n`).
+2. `es_primo(n)`: recibe un entero `n` y retorna `True` si es primo o `False` en caso contrario, **reutilizando `contar_divisores(n)`** (recuerde que `n < 2` no es primo).
+
+```{pyodide}
+#| exercise: sem09_primos_modular
+def contar_divisores(n):
+    cantidad = 0
+    for i in range(1, n + 1):
+        if ______:
+            cantidad += 1
+    return ______
+
+
+def es_primo(n):
+    if n < 2:
+        return False
+    return ______ == 2
+
+
+# Pruebas rápidas
+print("Divisores de 12:", contar_divisores(12))
+print("¿Es primo 13?:", es_primo(13))
+```
+
+::: {.hint exercise="sem09_primos_modular"}
+En `contar_divisores(n)`, `i` es divisor si `n % i == 0`, y al final retorne `cantidad`. En `es_primo(n)`, un entero `n >= 2` es primo si y solo si `contar_divisores(n) == 2`.
+:::
+
+::: {.solution exercise="sem09_primos_modular"}
+::: {.callout-tip title="Solución de referencia" collapse="true"}
+```{.python .tutor}
+def contar_divisores(n):
+    cantidad = 0
+    for i in range(1, n + 1):
+        if n % i == 0:
+            cantidad += 1
+    return cantidad
+
+
+def es_primo(n):
+    if n < 2:
+        return False
+    return contar_divisores(n) == 2
+
+
+print("Divisores de 12:", contar_divisores(12))
+print("¿Es primo 13?:", es_primo(13))
+```
+:::
+:::
+
+```{pyodide}
+#| exercise: sem09_primos_modular
+#| check: true
+try:
+    assert "contar_divisores" in globals() and "es_primo" in globals(), (
+        "Conserve los nombres `contar_divisores` y `es_primo`."
+    )
+    assert contar_divisores(1) == 1, "contar_divisores(1) debe retornar 1."
+    assert contar_divisores(12) == 6, "contar_divisores(12) debe retornar 6."
+    assert contar_divisores(13) == 2, "contar_divisores(13) debe retornar 2."
+    assert es_primo(0) is False, "0 no es primo."
+    assert es_primo(1) is False, "1 no es primo."
+    assert es_primo(2) is True, "2 es primo."
+    assert es_primo(4) is False, "4 no es primo."
+    assert es_primo(9) is False, "9 no es primo."
+    assert es_primo(13) is True, "13 es primo."
+    feedback = {
+        "correct": True,
+        "message": "Correcto. Todas las pruebas unitarias de `contar_divisores` y `es_primo` (casos típicos y límite) pasaron."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para consolidar, corregir y redactar estas notas de clase a partir de las diapositivas y ejemplos base del curso bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
 :::

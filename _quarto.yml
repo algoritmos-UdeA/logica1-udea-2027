@@ -102,6 +102,7 @@ website:
               href: semanas/semana-09/index.qmd
               contents:
                 - semanas/semana-09/notas.qmd
+                - semanas/semana-09/diapositivas.qmd
             - section: "Semana 10 · Diseño, módulos y librerías"
               href: semanas/semana-10/index.qmd
               contents:

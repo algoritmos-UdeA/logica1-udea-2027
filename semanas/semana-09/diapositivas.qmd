@@ -1,0 +1,32 @@
+---
+title: "Diapositivas · Semana 9"
+subtitle: "Funciones: definición, invocación y pruebas con assert"
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+En esta página puede visualizar la presentación de introducción a **funciones y pruebas unitarias con `assert`** y descargar los programas modulares completos para ejecutar en su computador.
+
+## Presentación: Funciones — Introducción
+
+Modularización, ventajas, definición (`def`) e invocación, los 4 tipos de funciones, cohesión funcional, pruebas con `assert`, ejemplo de áreas de figuras y calificaciones modular.
+
+```{=html}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe class="slide-frame" src="diapositivas/clase-09.pdf" title="Diapositivas: Funciones — Introducción"></iframe>
+</div>
+```
+
+[Abrir PDF en pantalla completa](diapositivas/clase-09.pdf){.btn .btn-primary .btn-sm target="_blank"}
+[Descargar PDF](diapositivas/clase-09.pdf){.btn .btn-outline-secondary .btn-sm download=""}
+
+## Código de ejemplo descargable (con `assert` e `input()`)
+
+- [temperaturas_modular.py](codigo/temperaturas_modular.py){download=""} — Conversión Celsius ↔ Fahrenheit con funciones puras y pruebas `assert`.
+- [trabajo_funciones.py](codigo/trabajo_funciones.py){download=""} — Definición de 6 funciones y demostración de 7 formas de invocación.
+- [areas.py](codigo/areas.py){download=""} — Aplicación completa de áreas de figuras (constante, funciones, `assert` y menú interactivo).
+- [calificaciones_modular.py](codigo/calificaciones_modular.py){download=""} — Estadísticas de calificaciones con `es_nota_aprobatoria()`, `calcular_promedio()` e `imprimir_reporte()`.
+
+::: {.callout-tip title="Visualización en dispositivos móviles"}
+Si su navegador móvil no incrusta documentos PDF en la página, utilice los botones **Abrir PDF en pantalla completa** o **Descargar PDF**.
+:::
