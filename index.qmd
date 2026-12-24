@@ -28,7 +28,7 @@ El contenido está organizado en **16 semanas** independientes del calendario. U
 |---|---|---|---|---|---|
 | [Semana 1](semanas/semana-01/index.qmd) | Presentación, conceptos básicos e introducción a algoritmos | [📖 Notas](semanas/semana-01/notas.qmd) | [📊 Ver](semanas/semana-01/diapositivas.qmd) | — | Entorno e instalación |
 | [Semana 2](semanas/semana-02/index.qmd) | Método de Pólya, diagramas de flujo y pseudocódigo | [📖 Notas](semanas/semana-02/notas.qmd) | [📊 Ver](semanas/semana-02/diapositivas.qmd) | — | Plantilla de Pólya |
-| [Semana 3](semanas/semana-03/index.qmd) | Fundamentos de Python, operadores y expresiones | [📖 Notas](semanas/semana-03/notas.qmd) | [📊 Ver](semanas/semana-03/diapositivas.qmd) | [💻 Lab 1](semanas/semana-03/laboratorio.qmd) | [Taller 1](talleres/index.qmd) |
+| [Semana 3](semanas/semana-03/index.qmd) | Fundamentos de Python, operadores y expresiones | [📖 Notas](semanas/semana-03/notas.qmd) | [📊 Ver](semanas/semana-03/diapositivas.qmd) | [💻 Lab 1](semanas/semana-03/laboratorio.qmd) | [📝 Taller 1](talleres/taller-01-secuenciales.qmd) |
 | [Semana 4](semanas/semana-04/index.qmd) | Estructuras condicionales simples, dobles y múltiples | [📖 Notas](semanas/semana-04/notas.qmd) | En preparación | — | {{< var evaluacion.parcial1_semana >}}: Parcial 1 ({{< var evaluacion.parcial1_peso >}}) |
 | [Semana 5](semanas/semana-05/index.qmd) | Repaso de condicionales y ciclo `while` (`Mientras`) | [📖 Notas](semanas/semana-05/notas.qmd) | En preparación | [💻 Lab 2](semanas/semana-05/laboratorio.qmd) | — |
 | [Semana 6](semanas/semana-06/index.qmd) | Control de ciclos: contador, acumulador, bandera, centinela y `break` | [📖 Notas](semanas/semana-06/notas.qmd) | En preparación | — | Práctica interactiva |

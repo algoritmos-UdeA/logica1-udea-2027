@@ -43,9 +43,16 @@ Visores embebidos de las dos presentaciones de la semana: *Conceptos básicos de
 
 ::: {.week-card}
 ### 💻 Laboratorio 1
-Práctica guiada de 8 problemas secuenciales en 3 niveles con verificación interactiva `assert` en el navegador.
+Práctica guiada de 8 problemas secuenciales en 3 niveles con sus enunciados completos y editores interactivos en blanco para plantear y probar cada solución desde cero.
 
 [Ir al Laboratorio 1](laboratorio.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+::: {.week-card}
+### 📝 Taller 1 (Cierre Bloque 1)
+Repaso integrador de expresiones, pruebas de escritorio y algoritmos secuenciales (Semanas 1–3) para preparar la primera evaluación parcial.
+
+[Ir al Taller 1](../../talleres/taller-01-secuenciales.qmd){.btn .btn-outline-secondary .btn-sm}
 :::
 
 :::

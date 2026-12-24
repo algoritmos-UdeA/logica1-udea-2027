@@ -1,0 +1,324 @@
+---
+title: "Taller 1 · Expresiones y algoritmos secuenciales"
+subtitle: "Repaso del Bloque 1 (Semanas 1–3) · Preparación para el Parcial 1"
+format: live-html
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+::: {.callout-warning title="En revisión"}
+Este taller ha sido migrado a formato web interactivo a partir del material oficial del curso y se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-important title="Autoría"}
+Este taller fue diseñado y es propiedad intelectual del docente **Carlos Andrés Mera Banguero**. En este sitio se transcribió respetando los enunciados originales y se agregó el anexo de consulta rápida de acuerdo con la notación vista en clase teórica.
+:::
+
+::: {.callout-note title="Cómo trabajar este taller"}
+Resuelva primero todos los puntos **a mano** (conversión de expresiones, pruebas de escritorio y algoritmos en pseudocódigo) antes de comprobar resultados en Python. Las soluciones no se publican para fomentar el estudio autónomo; lleve sus dudas e intentos a las sesiones de asesoría o monitoría.
+:::
+
+---
+
+## 1. Expresiones
+
+Convierta las siguientes expresiones matemáticas a expresiones algorítmicas:
+
+$$
+z = x^2 + 4xy
+$$
+
+$$
+p = \frac{x+y}{2z} + \frac{3x}{5} - \frac{z}{2(y^2)}
+$$
+
+$$
+a = \frac{-b + \sqrt[3]{a - 3(2b+3x)}}{2c - 2\sqrt[3]{b^{-3}}}
+$$
+
+$$
+w = \frac{-2(3x^{-2}+5y-2yz)}{5x+4yz-\left(\frac{3}{4}+y\right)^{\frac{2}{5}}}
+$$
+
+$$
+k = \sqrt{\frac{(4z)^2}{(b)^3}}
+$$
+
+::: {.callout-tip title="💡 Pista"}
+Si no recuerda el orden en que se evalúan los operadores, consulte la tabla de prioridad y asociatividad del [Anexo A.3](#a.3-prioridad-y-asociatividad-de-operadores). Además, una raíz $n$-ésima se puede escribir como una potencia con exponente fraccionario (por ejemplo, la raíz cúbica de `x` equivale a `x^(1/3)` en pseudocódigo o `x ** (1 / 3)` en Python).
+:::
+
+---
+
+## 2. Prueba de escritorio
+
+### 2.1 Seguimiento de expresiones
+
+Dadas las siguientes asignaciones:
+
+```text
+Entero:   a = 5, b = 4, CUATRO = 6, TRES = 2
+Real:     x = 0.5, y = 2, w
+Booleano: p, q, r, z
+```
+
+Realice la prueba de escritorio de las siguientes expresiones, **en el orden dado**:
+
+```text
+Inicio
+  a = 5, b = 4, CUATRO = 6, TRES = 2
+  x = 0.5, y = 2
+
+  a = 5 + b % CUATRO
+  p = 6 // CUATRO < TRES % 6
+  q = TRES + b - 1 != a or b >= -b * a and a ^ 2 <= 10
+  z = x * y * 10 == 0.1
+  w = b % a + 5 * CUATRO // TRES
+  r = not(x*a > y/b)
+  q = p or not(7>6) and 6<=4 and q
+  w = 10+38/(14-(10-12/(2*3)))-CUATRO*TRES
+  p = 7>4 and 5<=5 or 4==5 and r
+  q = not(9==9) and (7>8 or 8==6) or 9!=9
+  r = 5+9<=5 and 3*2==5 or 8<=2*2 or 2*2<=2+2
+  r = (not (14/2>8) or 5>5) and (5<=27/3 or 5+3<=3/2) and (not p or q)
+  z = 3^2+6*2==12/3 and (5+3==16/9 or 10/2<=9) or not(10>=2) or r
+Fin
+```
+
+::: {.callout-tip title="💡 Pista"}
+Si no recuerda el orden en que se evalúan los operadores aritméticos, relacionales y lógicos cuando aparecen combinados en una misma expresión, consulte la tabla de prioridad y asociatividad del [Anexo A.3](#a.3-prioridad-y-asociatividad-de-operadores).
+:::
+
+### 2.2 Diagrama de flujo (forma 1)
+
+Realice la prueba de escritorio del siguiente diagrama de flujo con el valor de entrada `n = 3`:
+
+![Diagrama de flujo — forma 1.](img/taller-01/diagrama_flujo2.png){.diagrama width="55%" fig-align="center"}
+
+### 2.3 Diagrama de flujo (forma 2)
+
+Realice la prueba de escritorio del siguiente diagrama de flujo con el valor de entrada `n = 3`:
+
+![Diagrama de flujo — forma 2.](img/taller-01/diagrama_flujo3.png){.diagrama width="55%" fig-align="center"}
+
+::: {.callout-note title="Espacio opcional para verificar después de resolver en papel"}
+Una vez haya terminado su prueba de escritorio a mano, puede usar este editor en blanco para contrastar sus resultados en Python (recuerde reemplazar `^` por `**`) o inspeccionarlos paso a paso en **Python Tutor**.
+:::
+
+```{pyodide}
+# Use este espacio solo después de completar su prueba de escritorio en papel
+
+```
+
+---
+
+## 3. Algoritmos secuenciales
+
+Escriba en pseudocódigo la secuencia de pasos que permita solucionar cada uno de los siguientes problemas.
+
+### 3.1 Conversión de unidades de almacenamiento
+
+Haga un algoritmo que, dado el tamaño de un disco duro en MegaBytes (MB), permita a una persona saber el tamaño de ese disco en GigaBytes (GB) y TeraBytes (TB).
+
+::: {.callout-tip title="💡 Pista"}
+Recuerde que `1 GB` equivale a `1024 MB`, y `1 TB` equivale a `1024 GB`.
+:::
+
+### 3.2 Edades de Pedro y sus hijos
+
+Haga un algoritmo que calcule y muestre la edad de Pedro a partir de las edades de sus tres hijos sabiendo lo siguiente. Primero se le debe preguntar la edad a Carlos, es decir, este es un dato de entrada. María tiene tres veces la edad de Carlos, menos el módulo entre 100 y la edad de Carlos. Julián tiene tantos años como el resultado de hacer la división entera entre 85 y la edad de María, más el año actual módulo la edad de Carlos. Luego la edad de Pedro es dos veces la edad de Carlos, más la edad de María módulo 5, menos dos veces la edad de Julián dividida de manera entera con 10.
+
+### 3.3 Salario semanal con horas diurnas y nocturnas
+
+Se requiere un algoritmo que permita calcular el salario semanal de un empleado que trabaja por horas. El valor de la hora varía así: cada hora diurna se paga a una tarifa de \$12.500, mientras que la hora nocturna tiene un recargo del 25 % sobre el valor de la hora diurna. La empresa debe descontar al empleado el 4 % de lo devengado por salud y el 8 % por pensión, además de un 10 % por retención en la fuente. El algoritmo debe mostrar el salario bruto, el valor de cada descuento y el salario neto que debe recibir el empleado dadas las horas diurnas y nocturnas trabajadas en la semana.
+
+::: {.callout-tip title="💡 Pista"}
+Recuerde convertir cada porcentaje (`25 %`, `4 %`, `8 %`, `10 %`) a su forma decimal (`0.25`, `0.04`, `0.08`, `0.10`) antes de multiplicarlo.
+:::
+
+### 3.4 Normalización de tiempo
+
+Dada una medida de tiempo expresada en horas, minutos y segundos con valores arbitrarios, elabore un programa que transforme dicha medida en una expresión correcta. Por ejemplo, dada la medida `3h 118m 195s`, el algoritmo debe mostrar como resultado `5h 1m 15s`.
+
+::: {.callout-tip title="💡 Pista"}
+Para convertir un exceso de segundos a minutos (o de minutos a horas), use la división entera (`//`) para obtener las unidades completas que se acarrean, y el módulo (`%`) para obtener el resto que queda en la unidad original.
+:::
+
+### 3.5 Calorías quemadas en una rutina
+
+Escriba un algoritmo que permita calcular las calorías quemadas durante una rutina de ejercicios. El usuario debe ingresar el tiempo (en minutos) dedicado a cada actividad: correr, nadar y hacer ciclismo. El algoritmo debe utilizar las siguientes fórmulas para calcular las calorías quemadas:
+
+- Correr: 10 calorías por minuto.
+- Nadar: 8 calorías por minuto.
+- Ciclismo: 7 calorías por minuto.
+
+Finalmente, el algoritmo debe mostrar el total de calorías quemadas al final de la rutina.
+
+### 3.6 Cuota mensual de una vivienda
+
+Se requiere un programa que calcule la cuota mensual ($m$) que se debe pagar para comprar una casa cuyo valor es $h$. Para el cálculo se debe utilizar una tasa de interés $i$ (entre `0` y `100`) a un plazo de $n$ años. El cálculo de la cuota se hace con base en la siguiente fórmula:
+
+$$
+m = \frac{hr}{1-(1+r)^{-12n}}
+$$
+
+Tenga presente que:
+
+$$
+r = \frac{i}{100 \cdot 12}
+$$
+
+### 3.7 Ángulos de un triángulo irregular
+
+El profesor de geometría requiere que usted desarrolle un programa que ayude a los estudiantes a calcular los ángulos $A$ y $B$ de un triángulo irregular, a partir del ángulo $C$ y el valor de los lados $a$ y $b$.
+
+![Triángulo irregular con lados a, b, c y ángulos A, B, C.](img/taller-01/triangulo.png){.diagrama width="42%" fig-align="center"}
+
+::: {.callout-tip title="💡 Pista"}
+Recuerde la ley del coseno, $c^2 = a^2 + b^2 - 2ab\cos(C)$, para hallar el lado $c$ que falta, y luego la ley del seno, $\frac{a}{\mathrm{sen}(A)} = \frac{b}{\mathrm{sen}(B)} = \frac{c}{\mathrm{sen}(C)}$, para hallar los ángulos $A$ y $B$ restantes.
+:::
+
+### Espacio de práctica libre en Python
+
+Si desea implementar y probar alguno de los algoritmos anteriores en Python (después de diseñarlo en pseudocódigo y realizar su prueba de escritorio), utilice este editor en blanco:
+
+```{pyodide}
+# Escriba aquí su solución en Python para cualquiera de los problemas 3.1 a 3.7
+
+```
+
+---
+
+## Anexo: Tablas de referencia rápida
+
+Las siguientes tablas resumen, con la notación usada en clase, los conceptos necesarios para resolver el taller (entrada/salida/proceso, operadores y sus prioridades). No forman parte del taller original del profesor Mera; se agregan como material de consulta.
+
+### A.1 Entrada, salida y proceso
+
+| Tipo | Diagrama de bloques | Pseudocódigo | Python |
+|---|---|---|---|
+| Entrada | ![Bloque Read v1,v2,…](img/taller-01/diagrama_entrada_read.png){width="115px"} | `Leer(v1, v2, …)` | `v1 = input(...)`<br>`v2 = input(...)` |
+| Salida | ![Bloque Print v1,v2,…](img/taller-01/diagrama_salida_print.png){width="115px"} | `Escribir(v1, v2, …)` | `print(v1, v2, …)` |
+| Proceso | ![Bloque c = a + b](img/taller-01/diagrama_proceso_asignacion.png){width="110px"} | `c = a + b` | `c = a + b` |
+| Condición | ![Bloque condición](img/taller-01/diagrama_condicional.png){width="105px"} | `Si (condición) Entonces`<br>&nbsp;&nbsp;`...`<br>`Sino`<br>&nbsp;&nbsp;`...`<br>`Fin_Si` | `if condicion:`<br>&nbsp;&nbsp;`...`<br>`else:`<br>&nbsp;&nbsp;`...` |
+
+> En Python, `input()` siempre devuelve texto (`str`); si el valor se va a usar en una operación numérica, debe convertirse con `int()` o `float()` (por ejemplo: `v1 = float(input(...))`).
+
+### A.2 Operadores aritméticos
+
+| Pseudocódigo | Python | Nombre | Ejemplo | Resultado |
+|---|---|---|---|---|
+| `+` | `+` | Suma | `5 + 3` | `8` |
+| `-` | `-` | Resta | `5 - 3` | `2` |
+| `*` | `*` | Multiplicación | `5 * 3` | `15` |
+| `/` | `/` | División real | `7 / 2` | `3.5` |
+| `//` | `//` | División entera | `7 // 2` | `3` |
+| `%` | `%` | Módulo (residuo) | `7 % 2` | `1` |
+| `^` | `**` | Potencia | `2 ^ 3` | `8` |
+
+### A.3 Prioridad y asociatividad de operadores {#a.3-prioridad-y-asociatividad-de-operadores}
+
+Cuando concurren en una misma expresión diferentes tipos de operadores, se aplican las siguientes reglas de prioridad y asociatividad:
+
+| Prioridad | Operadores | Asociatividad |
+|---|---|---|
+| 1 | `()` | Adentro → Afuera |
+| 2 | `^` (potencia; `**` en Python) | Derecha → Izquierda |
+| 3 | `+` (unario), `-` (unario) | Derecha → Izquierda |
+| 4 | `*`, `/`, `//`, `%` | Izquierda → Derecha |
+| 5 | `+`, `-` (binarios) | Izquierda → Derecha |
+| 6 | `>`, `>=`, `<`, `<=`, `!=`, `==` | Izquierda → Derecha (encadenados) |
+| 7 | `not` | Derecha → Izquierda |
+| 8 | `and` | Izquierda → Derecha |
+| 9 | `or` | Izquierda → Derecha |
+
+### A.4 Operadores relacionales
+
+Un operador relacional compara sus operandos y devuelve un valor lógico (booleano) según si la comparación es verdadera o falsa.
+
+| Operador | Nombre | Ejemplo | Resultado |
+|---|---|---|---|
+| `>` | Mayor | `1 > 3` | `F` (`False`) |
+| `>=` | Mayor o igual | `2 >= 1` | `V` (`True`) |
+| `<` | Menor | `-5 < -1` | `V` (`True`) |
+| `<=` | Menor o igual | `3 <= 3` | `V` (`True`) |
+| `!=` | Diferente | `13 != 4` | `V` (`True`) |
+| `==` | Igual (comparación) | `0 == 1` | `F` (`False`) |
+
+### A.5 Operadores lógicos
+
+| `x` | `not x` |
+|---|---|
+| `F` | `V` |
+| `V` | `F` |
+
+| `x` | `y` | `x and y` | `x or y` |
+|---|---|---|---|
+| `F` | `F` | `F` | `F` |
+| `F` | `V` | `F` | `V` |
+| `V` | `F` | `F` | `V` |
+| `V` | `V` | `V` | `V` |
+
+### A.6 Método de Pólya
+
+El punto 3 (algoritmos secuenciales) se resuelve con mayor claridad aplicando los cuatro pasos del método de Pólya antes de escribir el pseudocódigo:
+
+| Paso | Pregunta clave | Qué se produce |
+|---|---|---|
+| 1. Entender el problema | ¿Qué se pide calcular? ¿Cuáles son las entradas, salidas, auxiliares, constantes y fórmulas? | Lista de variables/constantes y relaciones matemáticas |
+| 2. Diseñar un plan | ¿Cómo se llega de las entradas a las salidas? | Esquema `[Entradas] → [Proceso] → [Salidas]` |
+| 3. Implementar el plan | ¿Cómo se traduce el plan a diagrama de flujo y pseudocódigo? | Diagrama de flujo y pseudocódigo (`Inicio` / `Leer` / … / `Escribir` / `Fin`) |
+| 4. Revisar el plan | ¿El algoritmo funciona para distintos casos de prueba? | Prueba de escritorio con al menos dos casos (`↓` entradas, `↑` resultados) |
+
+### A.7 Cómo hacer la prueba de escritorio
+
+La prueba de escritorio consiste en simular a mano, **en el orden dado**, la ejecución del algoritmo con valores concretos para verificar que produce el resultado esperado antes de programarlo:
+
+- **Una columna por cada variable** relevante que interviene en los cálculos.
+- **Notación de flechas:** `↓` para un valor que *ingresa* como entrada; `↑` para un valor que se *calcula*.
+- En algoritmos puramente secuenciales (como los del punto 3), **una fila por caso de prueba** suele bastar porque cada variable se calcula una sola vez.
+- En algoritmos con ciclos o decisiones repetitivas, se añade **una fila por cada iteración** usando los valores vigentes de la fila anterior.
+
+**Ejemplo 1 — Algoritmo secuencial (cálculo de salario neto):**
+
+| `valor_hora` | `num_horas` | `salario_base` | `imp_salud` | `imp_pension` | `salario_neto` |
+|---|---|---|---|---|---|
+| `↓ 2000` | `↓ 100` | `↑ 200000` | `↑ 20000` | `↑ 10000` | `↑ 170000` |
+
+**Ejemplo 2 — Algoritmo con ciclo** *(adelanto de la [Semana 5](../semanas/semana-05/notas.qmd): suma de los primeros $N$ números enteros mayores que 0)*:
+
+![Diagrama de flujo de ejemplo con ciclo Mientras.](img/taller-01/ejemplo_diagrama_flujo.png){.diagrama width="40%" fig-align="center"}
+
+```text
+Inicio
+    num = 1
+    suma = 0
+    Leer(N)
+    Mientras (num <= N) Haga
+        suma = suma + num
+        num = num + 1
+    Fin_Mientras
+    Escribir(suma)
+Fin
+```
+
+**Prueba de escritorio** (caso `N = 4`):
+
+| `N` | `num` | `suma` |
+|---|---|---|
+| ~~`?`~~ | ~~`?`~~ | ~~`?`~~ |
+| `↓ 4` | ~~`1`~~ | ~~`0`~~ |
+| &nbsp; | ~~`2`~~ | ~~`1`~~ |
+| &nbsp; | ~~`3`~~ | ~~`3`~~ |
+| &nbsp; | ~~`4`~~ | ~~`6`~~ |
+| &nbsp; | `5` | `↑ 10` |
+
+::: {.callout-tip title="Ciclo recomendado"}
+**Entender → Diseñar → Predecir (prueba de escritorio) → Implementar → Verificar.** Prediga primero el resultado a mano; luego ejecute el código con los mismos datos. Si la salida difiere de su predicción, identifique antes si el error está en el algoritmo, en su predicción o en la implementación.
+:::
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para adaptar y organizar este taller a partir del material original del docente Carlos Andrés Mera Banguero bajo la dirección del docente del curso. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::
