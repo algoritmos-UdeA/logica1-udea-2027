@@ -1,0 +1,38 @@
+---
+title: "Diapositivas · Semana 5"
+subtitle: "Ciclo Mientras (while) — Parte 1: iteraciones conocidas"
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+En esta página puede visualizar la presentación del tema de **ciclos (`Mientras` / `while`)** y descargar los scripts completos con `input()` correspondientes a esta semana.
+
+::: {.callout-note title="Alcance de esta presentación (Semanas 5 y 6)"}
+Esta presentación cubre de forma continua el bloque del ciclo `Mientras` / `while`:
+
+- **Semana 5 (esta semana):** repaso de año bisiesto, motivación de ciclos, tres componentes de un ciclo, contadores, acumuladores, bandera booleana y ejemplos con **número de iteraciones conocido** (Ejemplos 1 a 4).
+- **Semana 6:** ciclos con **número de iteraciones desconocido** (bandera frente a centinela), ciclos infinitos y ruptura controlada con `break` (Ejemplos 5 a 14).
+:::
+
+## Presentación: Estructuras repetitivas (`Mientras` / `while`)
+
+```{=html}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe class="slide-frame" src="diapositivas/clase-07.pdf" title="Diapositivas: Estructuras repetitivas (Mientras / while)"></iframe>
+</div>
+```
+
+[Abrir PDF en pantalla completa](diapositivas/clase-07.pdf){.btn .btn-primary .btn-sm target="_blank"}
+[Descargar PDF](diapositivas/clase-07.pdf){.btn .btn-outline-secondary .btn-sm download=""}
+
+## Código de ejemplo descargable (con `input()`)
+
+- [bisiesto.py](codigo/bisiesto.py){download=""} — Repaso de condicionales: año bisiesto con condición combinada (`and` / `or`).
+- [suma_n.py](codigo/suma_n.py){download=""} — Suma de los primeros `N` números enteros positivos (contador y acumulador).
+- [factorial.py](codigo/factorial.py){download=""} — Cálculo del factorial $n!$ para $n \ge 0$ (acumulador de producto).
+- [signos_alternantes.py](codigo/signos_alternantes.py){download=""} — Secuencia descendente con signo alternante en dos formas (bandera booleana y `(-1) ** i`).
+- [pares_impares.py](codigo/pares_impares.py){download=""} — Conteo y promedio de `N` números pares e impares validando división entre cero.
+
+::: {.callout-tip title="Visualización en dispositivos móviles"}
+Si su navegador móvil no incrusta documentos PDF en la página, utilice los botones **Abrir PDF en pantalla completa** o **Descargar PDF**.
+:::

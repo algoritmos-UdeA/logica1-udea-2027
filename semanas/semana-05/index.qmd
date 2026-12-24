@@ -1,15 +1,63 @@
 ---
-title: "Semana 5 · Repaso de condicionales y ciclo Mientras (while)"
+title: "Semana 5 · Ciclo Mientras (while) — Parte 1"
 subtitle: "Bloque 2 · Control de flujo"
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-note title="Contenido en migración"}
-El material interactivo de la **Semana 5** se encuentra en proceso de migración y estructuración a formato de texto guía con bloques ejecutables en Pyodide.
+::: {.callout-warning title="En revisión"}
+El contenido de esta semana ha sido consolidado con apoyo de inteligencia artificial a partir del material base del curso y se encuentra pendiente de revisión final por parte del docente.
 :::
+
+## Propósito de la semana
+
+Con las estructuras condicionales ya afianzadas en la Semana 4 —que se practican a fondo en el **Laboratorio 2**—, esta semana introduce la primera estructura repetitiva del curso: el ciclo **`Mientras` / `while`** para problemas con **número de iteraciones conocido**. Se formalizan los tres componentes de todo ciclo, se analizan los casos frontera y el error *off-by-one*, y se trabajan contadores, acumuladores y banderas booleanas comparando siempre el diagrama de flujo, el pseudocódigo y el programa en Python.
+
+## Objetivos de aprendizaje
+
+Al finalizar esta semana, usted estará en capacidad de:
+
+- Identificar los tres componentes de un ciclo (`inicialización`, `condición de control` y `cuerpo con actualización obligatoria`) en diagramas de flujo, pseudocódigo y Python.
+- Prevenir y diagnosticar errores de conteo (*off-by-one*) y ciclos infinitos mediante pruebas de escritorio.
+- Utilizar adecuadamente **variables de control**, **contadores**, **acumuladores** (de suma y de producto) y **banderas booleanas**.
+- Combinar ciclos `while` y condicionales (`if / elif / else`) validando casos límite como la división entre cero.
+- Resolver problemas completos de estructuras condicionales simples, dobles, múltiples y anidadas en el **Laboratorio 2**.
 
 ## Materiales de la semana
 
-- [Notas de clase](notas.qmd) *(en preparación)*
-- [Laboratorio 2 · Estructuras condicionales](laboratorio.qmd) *(en preparación)*
+::: {.week-card-grid}
+
+::: {.week-card}
+### 📖 Notas de clase
+Texto guía sobre `Mientras` / `while` (iteraciones conocidas): repaso de año bisiesto, casos frontera, contadores, acumuladores, secuencia alternante, pares/impares y cierre *Verifique su comprensión*.
+
+[Ir a las notas de clase](notas.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 📊 Diapositivas
+Visor embebido de la presentación completa de ciclos (`clase-07.pdf`, Parte 1 correspondiente a esta semana) y scripts descargables con `input()`.
+
+[Ver diapositivas](diapositivas.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 💻 Laboratorio 2
+Práctica guiada de **Estructuras condicionales** (14 problemas en tres niveles con editores en blanco en el navegador y videos introductorios).
+
+[Ir al Laboratorio 2](laboratorio.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+:::
+
+## Ruta de estudio sugerida (aula invertida)
+
+1. **Antes de clase:** vea los dos videos cortos de introducción a condicionales en el [Laboratorio 2](laboratorio.qmd) y lea las secciones 1 a 3 de las [Notas de clase](notas.qmd) para familiarizarse con los tres componentes de un ciclo y el error *off-by-one*.
+2. **Durante la sesión:** revise junto con el docente los ejemplos de suma, factorial, signos alternantes y conteo/promedio de pares e impares apoyándose en las [Diapositivas](diapositivas.qmd), y avance en el diseño en papel (método de Pólya) del [Laboratorio 2](laboratorio.qmd).
+3. **Después de clase:** complete la sección *Verifique su comprensión* al final de las notas, inspeccione la evolución de las variables en **Python Tutor** y verifique en Python los 14 problemas del laboratorio.
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para organizar esta guía semanal bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::

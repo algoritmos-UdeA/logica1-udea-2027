@@ -1,11 +1,1138 @@
 ---
-title: "Notas de clase: Repaso de condicionales y ciclo Mientras (while)"
-subtitle: "Semana 5 · Bloque 2 · Control de flujo"
+title: "Notas de clase: Ciclo Mientras (while) — Parte 1"
+subtitle: "Semana 5 · Bloque 2: Control de flujo"
 format: live-html
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-warning title="En preparación"}
-Este capítulo del texto guía correspondiente a la **Semana 5** se encuentra en proceso de migración. Próximamente incluirá explicaciones paso a paso, diagramas, ejemplos ejecutables en Python y ejercicios de comprobación.
+::: {.callout-warning title="En revisión"}
+Este capítulo del texto guía consolida las diapositivas, diagramas de flujo y ejemplos prácticos sobre estructuras repetitivas con `Mientras` / `while` (iteraciones conocidas) con apoyo de inteligencia artificial; se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-note title="Cómo estudiar estas notas"}
+Al igual que en la Semana 4, en cada ejemplo observará primero el **diagrama de flujo** completo (haga clic sobre cualquier figura para ampliarla) y, a continuación, un panel con dos pestañas: la comparación lado a lado **Pseudocódigo ↔ Python completo (con `input()`)** y un bloque interactivo para **probar aquí en el navegador** (ambos con botón **🔎 Ver paso a paso en Python Tutor**).
+:::
+
+## Objetivos de aprendizaje
+
+Al finalizar el estudio de este capítulo, usted estará en capacidad de:
+
+- Reconocer cuándo un problema requiere una **estructura repetitiva (ciclo)** en lugar de copiar y pegar instrucciones secuenciales.
+- Identificar los **tres componentes esenciales** de un ciclo `Mientras` / `while`: **inicialización**, **condición de control** y **cuerpo con actualización obligatoria**.
+- Detectar y corregir errores de frontera (*off-by-one*) y **ciclos infinitos** mediante pruebas de escritorio rigurosas.
+- Diferenciar los roles de **variable de control**, **contador**, **acumulador** y **bandera booleana** en algoritmos con número de iteraciones conocido.
+- Combinar condicionales (`if / elif / else`) y ciclos `while` validando casos límite como la división entre cero.
+
+---
+
+## 1. Puente desde condicionales: el año bisiesto
+
+Antes de iniciar las estructuras repetitivas, conviene cerrar el tema de la [Semana 4](../semana-04/notas.qmd) con un problema clásico donde varias reglas lógicas se sintetizan en una sola expresión booleana: determinar si un año del calendario gregoriano es **bisiesto**.
+
+Un año es bisiesto si cumple **alguna** de las dos condiciones siguientes:
+
+1. Es divisible por `4` **y** no es divisible por `100` (por ejemplo, `2024` es bisiesto, pero `1900` no lo es).
+2. Es divisible por `400` (por ejemplo, `2000` sí es bisiesto).
+
+Aunque este problema puede resolverse mediante condicionales anidados y una bandera auxiliar, las operaciones lógicas `and` y `or` permiten expresar la regla completa en un único bloque de decisión.
+
+### Diagrama de flujo
+
+![Determinación de año bisiesto mediante una única condición combinada.](img/bisiesto.png){.diagrama width="64%" fig-align="center"}
+
+### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Pseudocódigo ↔ Python completo (con `input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    Leer(anio)
+    Si (((anio % 4 == 0) y (anio % 100 != 0)) o (anio % 400 == 0)) Entonces
+        Escribir(anio, "es bisiesto")
+    Sino
+        Escribir(anio, "no es bisiesto")
+    Fin_Si
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+anio = int(input("Digite el año: "))
+
+if ((anio % 4 == 0) and (anio % 100 != 0)) or (anio % 400 == 0):
+    print(f"{anio} es bisiesto")
+else:
+    print(f"{anio} no es bisiesto")
+```
+:::
+
+::::
+
+Descargue el script local: [bisiesto.py](codigo/bisiesto.py){download=""}.
+
+#### Probar aquí en el navegador
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Pruebe con los cuatro casos frontera del calendario gregoriano: `1900` (divisible por 100, no por 400), `2000` (divisible por 400), `2024` (divisible por 4, no por 100) y `2025` (no divisible por 4). ¿Qué imprime cada uno?
+:::
+
+```{pyodide}
+# Equivalente a: anio = int(input("Digite el año: "))
+anio = 1900
+
+if ((anio % 4 == 0) and (anio % 100 != 0)) or (anio % 400 == 0):
+    print(f"{anio} es bisiesto")
+else:
+    print(f"{anio} no es bisiesto")
+```
+
+:::
+
+---
+
+## 2. ¿Por qué necesitamos ciclos? La estructura `Mientras` / `while`
+
+Considere el siguiente problema: *imprimir en pantalla los números del 1 al 10*. Con lo visto hasta la Semana 4 sería posible escribir diez instrucciones `print()` consecutivas. Sin embargo, ¿qué ocurriría si se pidiera imprimir los números del 1 al 1000, o del 1 al `N`, donde `N` lo ingresa el usuario en tiempo de ejecución? Copiar instrucciones deja de ser viable porque la cantidad de repeticiones crece con los datos de entrada.
+
+Un **ciclo** (o **bucle**) es una estructura de control que permite repetir un bloque de instrucciones cero, una o muchas veces mientras una **condición de control** permanezca verdadera.
+
+### Los tres componentes obligatorios de un ciclo
+
+Todo ciclo controlado por condición (`Mientras` / `while`) está formado por tres partes bien definidas:
+
+1. **① Inicialización:** se ejecuta **una sola vez**, *antes* de entrar al ciclo. Da el valor de partida a la variable de control (y a cualquier contador o acumulador). No pertenece al cuerpo del ciclo.
+2. **② Condición de control (o parada):** expresión booleana evaluada **antes de cada iteración**, incluida la primera. Si es verdadera, se ejecuta el cuerpo; si es falsa, el ciclo termina inmediatamente (si es falsa desde el inicio, el cuerpo se ejecuta **0 veces**).
+3. **③ Cuerpo (con actualización obligatoria):** conjunto de instrucciones que se repiten en cada vuelta. Debe contener una instrucción que modifique la variable de control hacia el punto de parada; si se omite, la condición nunca cambiará y se producirá un **ciclo infinito**.
+
+![Estructura general del ciclo Mientras / while: rombo de condición, cuerpo y flecha de retorno.](img/df_ciclo.png){.diagrama width="46%" fig-align="center"}
+
+Observe la correspondencia directa entre las tres representaciones que se emplean en el curso:
+
+| Componente | Diagrama de flujo | Pseudocódigo del curso | Python |
+|---|---|---|---|
+| ① Inicialización | Bloque de proceso previo al rombo | Instrucción antes de `Mientras` | Instrucción antes de `while` |
+| ② Condición de control | Rombo de decisión con retorno | `Mientras (condición) Haga` | `while condicion:` |
+| ③ Cuerpo y actualización | Bloques dentro del lazo antes de volver al rombo | Entre `Mientras` y `Fin_Mientras` | Bloque indentado (4 espacios) bajo `while` |
+
+::: {.callout-important title="📏 Convención del curso: dos grandes familias de ciclos"}
+Según si al entrar al ciclo se conoce o no cuántas vueltas se darán, los problemas repetitivos se dividen en dos familias:
+
+- **Número de iteraciones conocido** *(esta semana)*: se sabe de antemano cuántas repeticiones se harán (una constante fija o un valor `N` leído antes del ciclo). Se controlan con un **contador**.
+- **Número de iteraciones desconocido** *(Semana 6)*: el fin del ciclo depende de un evento durante la ejecución (por ejemplo, que el usuario responda «no» o digite `-1`). Se controlan mediante **banderas**, **centinelas** o ruptura controlada (`break`).
+:::
+
+---
+
+## 3. Casos frontera, orden de actualización y error *off-by-one*
+
+Antes de resolver problemas aplicados, resulta fundamental observar paso a paso cómo evoluciona la variable de control dentro de un ciclo mínimo.
+
+### El ejemplo `hola_ciclos` y el error *off-by-one*
+
+Observe este programa breve cuyo propósito es imprimir `"Hola"` varias veces y mostrar al final el valor de `i`:
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    N = 10
+    i = 0
+    Mientras (i <= N) Haga
+        i = i + 1
+        Escribir("Hola")
+    Fin_Mientras
+    Escribir("Valor de i al salir:", i)
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python**
+
+```{.python .tutor}
+N = 10
+i = 0
+while i <= N:
+    i = i + 1
+    print("Hola")
+print("Valor de i al salir:", i)
+```
+:::
+
+::::
+
+Al realizar la **prueba de escritorio** se descubre algo que sorprende en una primera lectura: aunque `N = 10`, la palabra `"Hola"` se imprime **11 veces**, y al terminar `i` vale **11**.
+
+| Iteración | `i` al evaluar `i <= 10` | ¿Condición verdadera? | `i` tras `i = i + 1` | Salida |
+|---:|---:|---|---:|---|
+| 1 | `0` | Sí | `1` | `Hola` |
+| 2 | `1` | Sí | `2` | `Hola` |
+| ... | ... | Sí | ... | ... |
+| 10 | `9` | Sí | `10` | `Hola` |
+| 11 | `10` | Sí | `11` | `Hola` |
+| Fin | `11` | **No** | — | `Valor de i al salir: 11` |
+
+::: {.callout-warning title="⚠️ Error frecuente: error off-by-one (corrido en uno)"}
+Se denomina **error *off-by-one*** (desviado en una unidad) al fallo por el cual un ciclo ejecuta exactamente **una iteración de más o una de menos** respecto a lo esperado, o imprime valores corridos en `1`.
+
+Sus tres causas más habituales son:
+
+1. Usar `<=` en lugar de `<` (o viceversa) en la condición del ciclo.
+2. Inicializar la variable de control en `0` cuando la condición asume inicio en `1` (o al revés).
+3. Actualizar la variable de control **antes** de usarla en lugar de **después** dentro del cuerpo.
+
+Es un error sutil porque el programa no lanza ningún fallo y sí termina: solo una **prueba de escritorio** permite detectarlo a tiempo.
+:::
+
+### Seis casos frontera para dominar el comportamiento de `while`
+
+Compare cuidadosamente estos seis ciclos breves. Todos tienen la misma estructura sintáctica, pero pequeños cambios en la inicialización, la condición o la actualización modifican radicalmente el resultado:
+
+| Caso | Inicialización | Condición | Cuerpo | Salida generada | Observación clave |
+|---|---|---|---|---|---|
+| **1** | `i = 0` | `i < 3` | `print(i)` luego `i = i + 1` | `0, 1, 2` | 3 iteraciones; `i` termina en `3`. |
+| **2** | `i = 1` | `i <= 3` | `print(i)` luego `i = i + 1` | `1, 2, 3` | 3 iteraciones; rango corrido a `[1, 3]`; `i` termina en `4`. |
+| **3** | `i = 0` | `i < 3` | `i = i + 1` luego `print(i)` | `1, 2, 3` | Mismas 3 vueltas del Caso 1, pero imprime el valor ya incrementado. |
+| **4** | `i = 0` | `i < 3` | `print(i)` *(sin actualizar `i`)* | `0, 0, 0, ...` | **Ciclo infinito:** viola el componente ③ (no ejecutar sin límite). |
+| **5** | `i = 10` | `i >= 0` | `print(i)` luego `i = i - 3` | `10, 7, 4, 1` | El paso `-3` salta el `0` y termina en `i = -2`. |
+| **6** | `i = 100` | `i > 0` | `print(i)` luego `i = i // 3` | `100, 33, 11, 3, 1` | La división entera converge exactamente a `0`. |
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Ejecute el bloque siguiente y verifique las salidas de los Casos 1, 2, 3, 5 y 6. Antes de pulsar *Run Code*, prediga cuál será el valor final de `i` **después** de salir de cada ciclo.
+:::
+
+```{pyodide}
+print("--- Caso 1 (i=0, i<3, print antes) ---")
+i = 0
+while i < 3:
+    print(i, end=" ")
+    i = i + 1
+print(f"| i final = {i}")
+
+print("--- Caso 3 (i=0, i<3, incremento antes) ---")
+i = 0
+while i < 3:
+    i = i + 1
+    print(i, end=" ")
+print(f"| i final = {i}")
+
+print("--- Caso 5 (decremento de 3 en 3) ---")
+i = 10
+while i >= 0:
+    print(i, end=" ")
+    i = i - 3
+print(f"| i final = {i}")
+
+print("--- Caso 6 (división entera entre 3) ---")
+i = 100
+while i > 0:
+    print(i, end=" ")
+    i = i // 3
+print(f"| i final = {i}")
+```
+
+::: {.callout-tip title="💡 Cuatro preguntas rápidas antes de escribir un ciclo"}
+1. ¿Con qué valor exacto arranca la variable de control?
+2. ¿Con qué valor exacto debe detenerse el ciclo (y qué ocurre si el paso «salta» ese valor)?
+3. ¿La actualización está dentro del cuerpo y **después** o **antes** de usar la variable?
+4. ¿Garantiza la actualización que la condición llegará a ser falsa en un número finito de pasos?
+:::
+
+---
+
+## 4. Variables de apoyo: control, contador y acumulador
+
+Al diseñar algoritmos con ciclos, cada variable cumple un papel específico. Reconocer estos roles evita errores de inicialización y facilita el diseño:
+
+| Rol de variable | Función en el algoritmo | Inicialización típica | Patrón de actualización |
+|---|---|---|---|
+| **Variable de control** | Decide si el ciclo continúa o termina. | Valor inicial del recorrido (`0`, `1`, `n`) | Cambia en cada vuelta hacia la parada |
+| **Contador** | Cuenta eventos o iteraciones sumando una **constante**. | `0` (o `1` si numera desde 1) | `cont = cont + 1` (`cont += 1`) |
+| **Acumulador** | Totaliza una suma o un producto con valores **variables**. | `0` para suma; `1` para producto | `suma = suma + x` (`suma += x`) o `prod *= x` |
+| **Bandera** *(flag)* | Guarda un estado lógico (`True` / `False`) que cambia al ocurrir un evento. | `False` o `True` según el estado inicial | `bandera = True` o `bandera = not bandera` |
+| **Centinela** *(Semana 6)* | Valor especial fuera del rango válido que indica el fin de los datos. | Leído del usuario (por ejemplo, `-1`) | Nueva lectura en cada iteración |
+
+::: {.callout-tip title="🐍 Propio de Python: operadores de asignación compuesta"}
+Las expresiones `cont = cont + 1` y `suma = suma + num` pueden abreviarse como `cont += 1` y `suma += num` (existen también `-=`, `*=`, `/=`, `//=`, `%=`). A diferencia de C o Java, **Python no posee los operadores `i++` ni `i--`**: la forma más concisa de incrementar en `1` es `i += 1`.
+:::
+
+### Ejemplo 1: Imprimir los primeros `N` números y serie de pares hasta `N`
+
+Retomando el problema motivador, imprimir los enteros de `1` a `N` requiere un contador `i` inicializado en `1` que se incremente de uno en uno hasta superar `N`.
+
+#### Diagrama de flujo
+
+![Impresión de los números de 1 hasta N (con N = 10) mediante un ciclo Mientras.](img/ciclo_1_a_10.png){.diagrama width="46%" fig-align="center"}
+
+#### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### 1 a N: Pseudocódigo ↔ Python
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    N = 10
+    i = 1
+    Mientras (i <= N) Haga
+        Escribir(i)
+        i = i + 1
+    Fin_Mientras
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python**
+
+```{.python .tutor}
+N = 10
+i = 1
+
+while i <= N:
+    print(i)
+    i = i + 1
+```
+:::
+
+::::
+
+#### Variante: pares de 0 a N (dos estrategias)
+
+Observe cómo un mismo problema —imprimir los pares entre `0` y `N`— puede resolverse filtrando con módulo (`%`) o ajustando el paso del contador.
+
+:::: {.columns}
+
+::: {.column width="48%"}
+**Forma 1: paso 1 + filtro con `%`**
+
+```text
+Inicio
+    Leer(N)
+    num = 0
+    Mientras (num <= N) Haga
+        Si (num % 2 == 0) Entonces
+            Escribir(num)
+        Fin_Si
+        num = num + 1
+    Fin_Mientras
+Fin
+```
+
+```{.python .tutor}
+N = int(input("Digite el límite N: "))
+num = 0
+
+while num <= N:
+    if num % 2 == 0:
+        print(num)
+    num += 1
+```
+:::
+
+::: {.column width="52%"}
+**Forma 2: paso 2 (sin condicional)**
+
+```text
+Inicio
+    Leer(N)
+    num = 0
+    Mientras (num <= N) Haga
+        Escribir(num)
+        num = num + 2
+    Fin_Mientras
+Fin
+```
+
+```{.python .tutor}
+N = int(input("Digite el límite N: "))
+num = 0
+
+while num <= N:
+    print(num)
+    num += 2
+```
+:::
+
+::::
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+# Equivalente a: N = int(input("Digite el límite N: "))
+N = 10
+
+# Forma 1: recorre todos los números (11 evaluaciones para N = 10)
+num = 0
+vueltas_f1 = 0
+print("Forma 1 (paso 1 con %):", end=" ")
+while num <= N:
+    vueltas_f1 += 1
+    if num % 2 == 0:
+        print(num, end=" ")
+    num += 1
+print(f"-> {vueltas_f1} iteraciones")
+
+# Forma 2: salta directamente de par en par (6 evaluaciones para N = 10)
+num = 0
+vueltas_f2 = 0
+print("Forma 2 (paso 2):      ", end=" ")
+while num <= N:
+    vueltas_f2 += 1
+    print(num, end=" ")
+    num += 2
+print(f"-> {vueltas_f2} iteraciones")
+```
+
+:::
+
+Ambas estrategias producen exactamente la misma salida (`0 2 4 6 8 10`), pero la Forma 2 realiza prácticamente **la mitad de las iteraciones** y elimina la evaluación condicional interna. Cuando `N` es grande, elegir bien el paso del ciclo mejora de forma notable la eficiencia.
+
+---
+
+### Ejemplo 2: Suma de los primeros `N` números enteros positivos
+
+> **Enunciado:** dado un número entero positivo `N`, calcule la suma $1 + 2 + 3 + \dots + N$.
+
+Aquí aparecen por primera vez **dos variables con roles distintos** cooperando dentro del mismo ciclo:
+
+- `num`: **contador y variable de control**, inicializado en `1`.
+- `suma`: **acumulador de suma**, inicializado en `0` (elemento neutro de la adición).
+
+#### Diagrama de flujo
+
+![Cálculo de la suma 1 + 2 + ... + N utilizando contador num y acumulador suma.](img/suma_numeros.png){.diagrama width="48%" fig-align="center"}
+
+#### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Pseudocódigo ↔ Python completo (con `input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    num = 1
+    suma = 0
+    Leer(N)
+    Mientras (num <= N) Haga
+        suma = suma + num
+        num = num + 1
+    Fin_Mientras
+    Escribir(suma)
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+num = 1   # Contador
+suma = 0  # Acumulador
+
+N = int(input("Ingrese la cantidad de números a sumar: "))
+
+while num <= N:
+    suma = suma + num
+    num = num + 1
+
+print(f"La suma de los {N} primeros números es {suma}")
+```
+:::
+
+::::
+
+Descargue el script local: [suma_n.py](codigo/suma_n.py){download=""}.
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+num = 1
+suma = 0
+
+# Equivalente a: N = int(input("Ingrese la cantidad de números a sumar: "))
+N = 5
+
+while num <= N:
+    suma = suma + num
+    num = num + 1
+
+print(f"La suma de los {N} primeros números es {suma}")
+```
+
+:::
+
+#### Prueba de escritorio para `N = 5`
+
+| Iteración | `num` (antes) | `num <= 5` | `suma` (después) | `num` (después) |
+|---:|---:|---|---:|---:|
+| Inicio | `1` | — | `0` | `1` |
+| 1 | `1` | Verdadera | `0 + 1 = 1` | `2` |
+| 2 | `2` | Verdadera | `1 + 2 = 3` | `3` |
+| 3 | `3` | Verdadera | `3 + 3 = 6` | `4` |
+| 4 | `4` | Verdadera | `6 + 4 = 10` | `5` |
+| 5 | `5` | Verdadera | `10 + 5 = 15` | `6` |
+| Fin | `6` | **Falsa** | **`15`** | **`6`** |
+
+---
+
+### Ejemplo 3: Factorial de un número entero no negativo
+
+> **Enunciado:** dado un entero $n \ge 0$, calcule su factorial $n!$, definido como:
+
+$$
+n! = \begin{cases}
+1 & \text{si } n = 0 \\
+1 \times 2 \times 3 \times \dots \times n & \text{si } n \ge 1
+\end{cases}
+$$
+
+A diferencia del ejemplo anterior, el acumulador `fact` no suma sino que **multiplica**. Por ello debe inicializarse en **`1`** (elemento neutro de la multiplicación): si se inicializara en `0`, el resultado sería siempre `0`. Además, inicializar `fact = 1` resuelve automáticamente el caso frontera $0! = 1$, pues con `n = 0` la condición `1 <= 0` es falsa desde el principio y el ciclo no se ejecuta ninguna vez.
+
+#### Diagrama de flujo
+
+![Cálculo del factorial de n mediante contador i y acumulador de producto fact.](img/factorial.png){.diagrama width="48%" fig-align="center"}
+
+::: {.callout-note title="Aclaración sobre el diagrama"}
+En el diagrama original aparece `Leer(n)` en minúscula y `i <= N` en mayúscula. En Python los identificadores distinguen mayúsculas de minúsculas, por lo que en el pseudocódigo y en el programa se mantiene de forma uniforme `n`.
+:::
+
+#### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Pseudocódigo ↔ Python completo (con `input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    i = 1
+    fact = 1
+    Leer(n)
+    Mientras (i <= n) Haga
+        fact = fact * i
+        i = i + 1
+    Fin_Mientras
+    Escribir(fact)
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+i = 1     # Contador
+fact = 1  # Acumulador de producto
+
+n = int(input("Digite un número entero mayor o igual a 0: "))
+
+while i <= n:
+    fact = fact * i
+    i = i + 1
+
+print(f"{n}! = {fact}")
+```
+:::
+
+::::
+
+Descargue el script local: [factorial.py](codigo/factorial.py){download=""}.
+
+#### Probar aquí en el navegador
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Pruebe con `n = 4`, `n = 5` y con el caso frontera `n = 0`. Observe en Python Tutor cuántas veces entra al ciclo cuando `n = 0`.
+:::
+
+```{pyodide}
+i = 1
+fact = 1
+
+# Equivalente a: n = int(input("Digite un número entero mayor o igual a 0: "))
+n = 4
+
+while i <= n:
+    fact = fact * i
+    i = i + 1
+
+print(f"{n}! = {fact}")
+```
+
+:::
+
+#### Prueba de escritorio para `n = 4`
+
+| Iteración | `i` (antes) | `i <= 4` | `fact` (después) | `i` (después) |
+|---:|---:|---|---:|---:|
+| Inicio | `1` | — | `1` | `1` |
+| 1 | `1` | Verdadera | `1 * 1 = 1` | `2` |
+| 2 | `2` | Verdadera | `1 * 2 = 2` | `3` |
+| 3 | `3` | Verdadera | `2 * 3 = 6` | `4` |
+| 4 | `4` | Verdadera | `6 * 4 = 24` | `5` |
+| Fin | `5` | **Falsa** | **`24`** | **`5`** |
+
+---
+
+## 5. Alternancia de signos: bandera booleana frente a fórmula cerrada
+
+> **Enunciado:** dado un número entero positivo `n`, imprima la secuencia descendente desde `n` hasta `1` alternando el signo en cada término, comenzando por positivo. Por ejemplo, para `n = 6` debe imprimirse: `6 -5 4 -3 2 -1`.
+
+Este ejercicio muestra que un mismo problema algorítmico suele admitir más de una solución limpia. Aquí se contrastan dos técnicas recurrentes en programación:
+
+- **Forma A (bandera booleana):** se declara `flag_negativo = False` (el primer número es positivo). En cada iteración se decide el signo según la bandera y luego se invierte su estado mediante `flag_negativo = not flag_negativo`.
+- **Forma B (fórmula matemática):** se lleva un contador `i = 0, 1, 2, ...` y se multiplica `num` por $(-1)^i$, que produce `1, -1, 1, -1, ...` sin necesidad de un condicional dentro del ciclo.
+
+### Diagramas de flujo (Forma A frente a Forma B)
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![Forma A: bandera booleana alternada con not(flag_negativo).](img/alternante_bandera.png){.diagrama width="96%" fig-align="center"}
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="46%"}
+![Forma B: fórmula cerrada ((-1) ** i) * num sin condicional.](img/alternante_potencia.png){.diagrama width="90%" fig-align="center"}
+:::
+
+::::
+
+### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Forma A (bandera): Pseudocódigo ↔ Python (`input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    flag_negativo = Falso
+    Leer(n)
+    num = n
+    Mientras (num > 0) Haga
+        Si (flag_negativo == Verdadero) Entonces
+            Escribir(-num)
+        Sino
+            Escribir(num)
+        Fin_Si
+        flag_negativo = no(flag_negativo)
+        num = num - 1
+    Fin_Mientras
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+flag_negativo = False
+
+n = int(input("Ingrese un número entero positivo: "))
+num = n
+
+while num > 0:
+    if flag_negativo:
+        print(-num, end=" ")
+    else:
+        print(num, end=" ")
+    flag_negativo = not flag_negativo
+    num = num - 1
+```
+:::
+
+::::
+
+#### Forma B (fórmula `(-1)**i`): Pseudocódigo ↔ Python (`input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    i = 0
+    Leer(n)
+    num = n
+    Mientras (num > 0) Haga
+        Escribir(((-1) ** i) * num)
+        i = i + 1
+        num = num - 1
+    Fin_Mientras
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+i = 0
+
+n = int(input("Ingrese un número entero positivo: "))
+num = n
+
+while num > 0:
+    print(((-1) ** i) * num, end=" ")
+    i = i + 1
+    num = num - 1
+```
+:::
+
+::::
+
+Descargue ambas versiones juntas: [signos_alternantes.py](codigo/signos_alternantes.py){download=""}.
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+# Equivalente a: n = int(input("Ingrese un número entero positivo: "))
+n = 6
+
+print("Forma A (bandera):", end=" ")
+flag_negativo = False
+num = n
+while num > 0:
+    if flag_negativo:
+        print(-num, end=" ")
+    else:
+        print(num, end=" ")
+    flag_negativo = not flag_negativo
+    num = num - 1
+print()
+
+print("Forma B ((-1)**i):", end=" ")
+i = 0
+num = n
+while num > 0:
+    print(((-1) ** i) * num, end=" ")
+    i = i + 1
+    num = num - 1
+print()
+```
+
+:::
+
+---
+
+## 6. Ejemplo integrador: conteo y promedio de pares e impares
+
+> **Enunciado:** diseñe un programa que lea `N` números enteros (positivos, negativos o cero) e informe la **cantidad** y el **promedio** de los números pares y de los números impares ingresados. El programa debe manejar correctamente los casos en que no se ingresen números pares, no se ingresen números impares o no se ingrese ningún número (`N = 0`).
+
+### Paso 1: Identificación de variables (de Pólya a la práctica)
+
+| Variable | Rol en el algoritmo | Tipo | Inicialización |
+|---|---|---|---|
+| `N` | Cantidad total de números a leer (entrada) | Entera | Se lee antes del ciclo |
+| `num` | Número leído en la iteración actual (entrada) | Entera | Se lee dentro del ciclo |
+| `i` | Variable de control y contador de lecturas | Entera | `0` |
+| `cant_pares` | Contador de números pares | Entera | `0` |
+| `cant_impares` | Contador de números impares | Entera | `0` |
+| `sum_pares` | Acumulador de números pares | Entera | `0` |
+| `sum_impares` | Acumulador de números impares | Entera | `0` |
+| `prom_pares`, `prom_impares` | Salidas calculadas tras validar división | Real | Se calculan al final si el contador respectivo es mayor que `0` |
+
+### Paso 2: Casos de prueba y prueba de escritorio del ciclo
+
+Antes de calcular los promedios, conviene comprobar con casos variados (incluidos negativos, cero y grupos vacíos) que los contadores y acumuladores recojan los valores correctos:
+
+| Caso | `N` | Números ingresados | `cant_pares` | `sum_pares` | `cant_impares` | `sum_impares` |
+|---:|---:|---|---:|---:|---:|---:|
+| 1 | `5` | `3, 4, 7, 8, 10` | `3` | `22` | `2` | `10` |
+| 2 | `3` | `2, 4, 6` | `3` | `12` | `0` | `0` |
+| 3 | `3` | `1, 3, 5` | `0` | `0` | `3` | `9` |
+| 4 | `0` | *(ninguno)* | `0` | `0` | `0` | `0` |
+| 5 | `1` | `8` | `1` | `8` | `0` | `0` |
+| 6 | `1` | `7` | `0` | `0` | `1` | `7` |
+| 7 | `3` | `0, 1, 2` | `2` | `2` | `1` | `1` |
+| 8 | `3` | `-4, -3, 6` | `2` | `2` | `1` | `-3` |
+
+*Nota sobre el Caso 8:* en Python `-3 % 2` evalúa a `1` (distinto de `0`), por lo que la condición `num % 2 == 0` clasifica correctamente enteros positivos, negativos y el cero (`0 % 2 == 0`, par).
+
+**Prueba de escritorio del Caso 1 (`N = 5`, entradas `3, 4, 7, 8, 10`):**
+
+| Iteración | `i` (antes) | `num` | `num % 2 == 0` | `cant_pares` | `sum_pares` | `cant_impares` | `sum_impares` | `i` (después) |
+|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| Inicio | `0` | — | — | `0` | `0` | `0` | `0` | `0` |
+| 1 | `0` | `3` | No | `0` | `0` | `1` | `3` | `1` |
+| 2 | `1` | `4` | Sí | `1` | `4` | `1` | `3` | `2` |
+| 3 | `2` | `7` | No | `1` | `4` | `2` | `10` | `3` |
+| 4 | `3` | `8` | Sí | `2` | `12` | `2` | `10` | `4` |
+| 5 | `4` | `10` | Sí | `3` | `22` | `2` | `10` | `5` |
+| Fin | `5` | — | *(sale)* | **`3`** | **`22`** | **`2`** | **`10`** | **`5`** |
+
+### Paso 3: Evitar el error de división por cero al desplegar resultados
+
+::: {.callout-warning title="⚠️ Error frecuente: usar `or` al validar dos denominadores"}
+Un fallo muy común al cerrar este tipo de algoritmos consiste en escribir:
+
+```python
+if (cant_impares != 0) or (cant_pares != 0):
+    prom_pares = sum_pares / cant_pares
+    prom_impares = sum_impares / cant_impares
+```
+
+Si el usuario ingresa solo números pares (Caso 2 o Caso 5: `cant_pares > 0`, `cant_impares == 0`), la condición con `or` resulta **verdadera** y el programa intenta calcular `sum_impares / 0`, provocando un `ZeroDivisionError`.
+
+La solución correcta consiste en analizar explícitamente los **cuatro escenarios mutuamente excluyentes**: (1) ningún número ingresado, (2) solo impares (`cant_pares == 0`), (3) solo pares (`cant_impares == 0`), y (4) ambos grupos presentes.
+:::
+
+### Diagrama de flujo de la validación final
+
+```{mermaid}
+flowchart TD
+    Start(["Fin del ciclo Mientras"]) --> C1{"cant_impares == 0?"}
+    C1 -- "Sí" --> C2{"cant_pares == 0?"}
+    C1 -- "No" --> C3{"cant_pares == 0?"}
+    C2 -- "Sí" --> A["Escribir('No se ingresaron números')"]
+    C2 -- "No" --> B["Escribir('No se ingresaron impares')<br/>prom_pares = sum_pares / cant_pares<br/>Escribir(cant_pares, prom_pares)"]
+    C3 -- "Sí" --> C["Escribir('No se ingresaron pares')<br/>prom_impares = sum_impares / cant_impares<br/>Escribir(cant_impares, prom_impares)"]
+    C3 -- "No" --> D["prom_pares = sum_pares / cant_pares<br/>prom_impares = sum_impares / cant_impares<br/>Escribir(cant_pares, prom_pares)<br/>Escribir(cant_impares, prom_impares)"]
+    A --> End(["Fin"])
+    B --> End
+    C --> End
+    D --> End
+```
+
+### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Pseudocódigo ↔ Python completo (con `input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    cant_pares = 0
+    cant_impares = 0
+    sum_pares = 0
+    sum_impares = 0
+    i = 0
+    Leer(N)
+    Mientras (i < N) Haga
+        Leer(num)
+        Si (num % 2 == 0) Entonces
+            cant_pares = cant_pares + 1
+            sum_pares = sum_pares + num
+        Sino
+            cant_impares = cant_impares + 1
+            sum_impares = sum_impares + num
+        Fin_Si
+        i = i + 1
+    Fin_Mientras
+
+    Si (cant_impares == 0) Entonces
+        Si (cant_pares == 0) Entonces
+            Escribir("No se ingresaron números.")
+        Sino
+            Escribir("No se ingresaron impares.")
+            prom_pares = sum_pares / cant_pares
+            Escribir(cant_pares, prom_pares)
+        Fin_Si
+    Sino
+        Si (cant_pares == 0) Entonces
+            Escribir("No se ingresaron pares.")
+            prom_impares = sum_impares / cant_impares
+            Escribir(cant_impares, prom_impares)
+        Sino
+            prom_pares = sum_pares / cant_pares
+            prom_impares = sum_impares / cant_impares
+            Escribir(cant_pares, prom_pares)
+            Escribir(cant_impares, prom_impares)
+        Fin_Si
+    Fin_Si
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+cant_pares = 0
+cant_impares = 0
+sum_pares = 0
+sum_impares = 0
+i = 0
+
+N = int(input("Digite la cantidad de números a ingresar: "))
+
+while i < N:
+    num = int(input(f"Ingrese el número {i + 1}: "))
+    if num % 2 == 0:
+        cant_pares += 1
+        sum_pares += num
+    else:
+        cant_impares += 1
+        sum_impares += num
+    i += 1
+
+if (cant_impares == 0) and (cant_pares == 0):
+    print("No se ingresaron números.")
+elif cant_pares == 0:
+    print("No se ingresaron números pares.")
+    prom_impares = sum_impares / cant_impares
+    print(f"Impares: {cant_impares} | Promedio: {prom_impares:.2f}")
+elif cant_impares == 0:
+    print("No se ingresaron números impares.")
+    prom_pares = sum_pares / cant_pares
+    print(f"Pares: {cant_pares} | Promedio: {prom_pares:.2f}")
+else:
+    prom_pares = sum_pares / cant_pares
+    prom_impares = sum_impares / cant_impares
+    print(f"Pares: {cant_pares} | Promedio: {prom_pares:.2f}")
+    print(f"Impares: {cant_impares} | Promedio: {prom_impares:.2f}")
+```
+:::
+
+::::
+
+Descargue el script local: [pares_impares.py](codigo/pares_impares.py){download=""}.
+
+#### Probar aquí en el navegador
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+En el bloque siguiente se simulan hasta 5 entradas mediante `n1..n5` (sin usar estructuras aún no vistas en el curso). Pruebe el Caso 1 (`N = 5` con `3, 4, 7, 8, 10`), luego cambie a `N = 0` (Caso 4), después a `N = 1` con `n1 = 8` (Caso 5) y `N = 1` con `n1 = 7` (Caso 6). Verifique que ninguno produzca división entre cero.
+:::
+
+```{pyodide}
+cant_pares = 0
+cant_impares = 0
+sum_pares = 0
+sum_impares = 0
+i = 0
+
+# Equivalente a leer N y luego N números con input() (pruebe N entre 0 y 5)
+N = 5
+n1, n2, n3, n4, n5 = 3, 4, 7, 8, 10
+
+while i < N:
+    if i == 0:
+        num = n1
+    elif i == 1:
+        num = n2
+    elif i == 2:
+        num = n3
+    elif i == 3:
+        num = n4
+    else:
+        num = n5
+
+    if num % 2 == 0:
+        cant_pares += 1
+        sum_pares += num
+    else:
+        cant_impares += 1
+        sum_impares += num
+    i += 1
+
+if (cant_impares == 0) and (cant_pares == 0):
+    print("No se ingresaron números.")
+elif cant_pares == 0:
+    print("No se ingresaron números pares.")
+    prom_impares = sum_impares / cant_impares
+    print(f"Impares: {cant_impares} | Promedio: {prom_impares:.2f}")
+elif cant_impares == 0:
+    print("No se ingresaron números impares.")
+    prom_pares = sum_pares / cant_pares
+    print(f"Pares: {cant_pares} | Promedio: {prom_pares:.2f}")
+else:
+    prom_pares = sum_pares / cant_pares
+    prom_impares = sum_impares / cant_impares
+    print(f"Pares: {cant_pares} | Promedio: {prom_pares:.2f}")
+    print(f"Impares: {cant_impares} | Promedio: {prom_impares:.2f}")
+```
+
+:::
+
+Verificación de los casos frontera clave:
+
+- **Caso 4 (`N = 0`):** `cant_impares == 0` y `cant_pares == 0` → entra a la primera rama e imprime `"No se ingresaron números."`.
+- **Caso 5 (`N = 1`, entrada `8`):** `cant_pares = 1` y `cant_impares = 0` → entra a `elif cant_impares == 0:` → informa que no hubo impares y calcula únicamente `prom_pares = 8 / 1 = 8.00`.
+- **Caso 6 (`N = 1`, entrada `7`):** `cant_pares = 0` y `cant_impares = 1` → entra a `elif cant_pares == 0:` → informa que no hubo pares y calcula únicamente `prom_impares = 7 / 1 = 7.00`.
+
+---
+
+## Verifique su comprensión
+
+Dedique de 3 a 5 minutos a resolver estos tres ejercicios cortos para comprobar si asimiló los conceptos clave de la semana.
+
+### 1. Traza de un ciclo y frontera (predicción)
+
+Sin ejecutar el código, realice la prueba de escritorio e indique **qué imprime exactamente** el siguiente fragmento y cuál es el **valor final de `k`** al salir del ciclo:
+
+```python
+k = 2
+total = 0
+while k < 10:
+    k = k + 3
+    total = total + k
+print(total, k)
+```
+
+::: {.callout-tip title="Ver respuesta" collapse="true"}
+El programa imprime **`24 11`**.
+
+Traza paso a paso:
+
+| Vuelta | `k` al evaluar `k < 10` | `k` tras `k = k + 3` | `total` tras `total = total + k` |
+|---:|---:|---:|---:|
+| 1 | `2` (Verdadera) | `5` | `0 + 5 = 5` |
+| 2 | `5` (Verdadera) | `8` | `5 + 8 = 13` |
+| 3 | `8` (Verdadera) | `11` | `13 + 11 = 24` |
+| Fin | `11` (Falsa) | — | — |
+
+Observe que `k = k + 3` ocurre **antes** de acumular en `total`: por eso el último valor sumado es `11` (aunque `11` ya no cumple `k < 10`), y al salir `k` vale `11`.
+:::
+
+### 2. Acumulador y actualización (detecte los errores)
+
+El siguiente fragmento pretende calcular el producto de los enteros de `1` a `5` ($5! = 120$), pero contiene **dos errores graves**. Identifíquelos antes de abrir la explicación:
+
+```python
+n = 5
+i = 1
+prod = 0
+while i <= n:
+    prod = prod * i
+i = i + 1
+print(prod)
+```
+
+::: {.callout-tip title="Ver explicación" collapse="true"}
+1. **Inicialización incorrecta del acumulador de producto:** `prod = 0` hace que `prod * i` valga siempre `0` en todas las iteraciones. Un acumulador de multiplicación debe inicializarse en `1` (`prod = 1`).
+2. **Actualización fuera del cuerpo del ciclo (ciclo infinito):** `i = i + 1` no está indentado dentro del `while`, por lo que `i` permanece en `1` indefinidamente y la condición `1 <= 5` nunca se vuelve falsa.
+
+Versión corregida:
+
+```python
+n = 5
+i = 1
+prod = 1
+while i <= n:
+    prod = prod * i
+    i = i + 1
+print(prod)
+```
+:::
+
+### 3. Múltiplos de 3 entre `1` y `N` (micro-ejercicio)
+
+Complete el ciclo `while` para recorrer los enteros desde `1` hasta `N` (inclusive, con `N = 15`) y calcular:
+
+- `cantidad`: cuántos números en ese rango son múltiplos de `3`.
+- `suma_mult`: la suma de todos esos múltiplos de `3`.
+
+Para `N = 15`, los múltiplos de `3` son `3, 6, 9, 12, 15`, por lo que `cantidad = 5` y `suma_mult = 45`.
+
+```{pyodide}
+#| exercise: sem05_multiplos_3
+N = 15
+i = 1
+cantidad = 0
+suma_mult = 0
+
+while ______:
+    if ______:
+        cantidad += 1
+        suma_mult += i
+    ______
+
+print(f"Múltiplos de 3 entre 1 y {N}: {cantidad} | Suma: {suma_mult}")
+```
+
+::: {.hint exercise="sem05_multiplos_3"}
+La condición del ciclo es `i <= N` para incluir `N`; un número `i` es múltiplo de `3` cuando `i % 3 == 0`; y no olvide actualizar `i += 1` **fuera** del `if` (pero dentro del `while`) para evitar un ciclo infinito.
+:::
+
+::: {.solution exercise="sem05_multiplos_3"}
+::: {.callout-tip title="Solución de referencia" collapse="true"}
+```{.python .tutor}
+N = 15
+i = 1
+cantidad = 0
+suma_mult = 0
+
+while i <= N:
+    if i % 3 == 0:
+        cantidad += 1
+        suma_mult += i
+    i += 1
+
+print(f"Múltiplos de 3 entre 1 y {N}: {cantidad} | Suma: {suma_mult}")
+```
+:::
+:::
+
+```{pyodide}
+#| exercise: sem05_multiplos_3
+#| check: true
+try:
+    assert "cantidad" in globals() and "suma_mult" in globals(), (
+        "Conserve los nombres de variables `cantidad` y `suma_mult`."
+    )
+    cant_esp = N // 3
+    suma_esp = 3 * cant_esp * (cant_esp + 1) // 2
+    assert cantidad == cant_esp, (
+        f"Para N = {N} se esperaban {cant_esp} múltiplos de 3, pero `cantidad` vale {cantidad}."
+    )
+    assert suma_mult == suma_esp, (
+        f"Para N = {N} se esperaba `suma_mult = {suma_esp}`, pero se obtuvo {suma_mult}."
+    )
+    feedback = {
+        "correct": True,
+        "message": f"Correcto. Entre 1 y {N} hay {cantidad} múltiplos de 3 y suman {suma_mult}. Pruebe cambiando N a 20 o a 2."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para consolidar, corregir y redactar estas notas de clase a partir de las diapositivas y ejemplos base del curso bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
 :::

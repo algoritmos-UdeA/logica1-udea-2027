@@ -78,6 +78,7 @@ website:
               href: semanas/semana-05/index.qmd
               contents:
                 - semanas/semana-05/notas.qmd
+                - semanas/semana-05/diapositivas.qmd
                 - semanas/semana-05/laboratorio.qmd
             - section: "Semana 6 · Bandera, centinela y break"
               href: semanas/semana-06/index.qmd
