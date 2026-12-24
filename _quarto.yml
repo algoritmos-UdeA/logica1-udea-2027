@@ -94,6 +94,7 @@ website:
               href: semanas/semana-08/index.qmd
               contents:
                 - semanas/semana-08/notas.qmd
+                - semanas/semana-08/diapositivas.qmd
                 - semanas/semana-08/laboratorio.qmd
         - section: "Bloque 3 · Modularidad y arreglos 1D"
           contents:
@@ -138,6 +139,7 @@ website:
       contents:
         - talleres/index.qmd
         - talleres/taller-01-secuenciales.qmd
+        - talleres/taller-02-condicionales-ciclos.qmd
 
   page-footer:
     left: "{{< var curso.institucion >}} · {{< var curso.programa >}}"

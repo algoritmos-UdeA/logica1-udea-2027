@@ -1,0 +1,39 @@
+---
+title: "Diapositivas · Semana 8"
+subtitle: "Ciclos anidados y cierre de estructuras repetitivas"
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+En esta página puede visualizar la presentación de cierre de estructuras repetitivas (sección de **ciclos anidados**) y descargar los scripts completos con `input()` correspondientes a esta semana.
+
+::: {.callout-note title="Alcance de esta presentación (Semanas 7 y 8)"}
+Esta presentación es la continuación directa de la [Semana 7](../semana-07/diapositivas.qmd):
+
+- **Semana 7 (repaso):** estructura `Para` / `for`, `range()`, secuencias, series, divisores, primalidad, Fibonacci, extremos y `continue`.
+- **Semana 8 (esta semana):** **ciclos anidados**, casos de uso (patrones geométricos, series con factorial, conteo de primos) y ejercicios de cierre del Bloque 2.
+:::
+
+## Presentación: Ciclo `Para` y ciclos anidados
+
+```{=html}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe class="slide-frame" src="../semana-07/diapositivas/clase-08.pdf" title="Diapositivas: Ciclos anidados"></iframe>
+</div>
+```
+
+[Abrir PDF en pantalla completa](../semana-07/diapositivas/clase-08.pdf){.btn .btn-primary .btn-sm target="_blank"}
+[Descargar PDF](../semana-07/diapositivas/clase-08.pdf){.btn .btn-outline-secondary .btn-sm download=""}
+
+## Código de ejemplo descargable (con `input()`)
+
+- [cuadrado.py](codigo/cuadrado.py){download=""} — Cuadrado sólido de asteriscos de $N \times N$.
+- [cuadrado_hueco.py](codigo/cuadrado_hueco.py){download=""} — Cuadrado hueco de asteriscos de $N \times N$ con bordes.
+- [piramide.py](codigo/piramide.py){download=""} — Pirámide centrada de asteriscos con dos ciclos internos consecutivos.
+- [primos_hasta_n.py](codigo/primos_hasta_n.py){download=""} — Cantidad de números primos entre `2` y `num_sup` (`for` dentro de `for` con `break`).
+- [primeros_n_primos.py](codigo/primeros_n_primos.py){download=""} — Primeros `N` números primos (`for` dentro de `while`).
+- [aproximacion_ex.py](codigo/aproximacion_ex.py){download=""} — Aproximación de $e^x$ por serie de Taylor con cálculo de factorial en ciclo interno.
+
+::: {.callout-tip title="Visualización en dispositivos móviles"}
+Si su navegador móvil no incrusta documentos PDF en la página, utilice los botones **Abrir PDF en pantalla completa** o **Descargar PDF**.
+:::

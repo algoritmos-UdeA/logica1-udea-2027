@@ -1,11 +1,754 @@
 ---
-title: "Notas de clase: Ciclos anidados y cierre de estructuras repetitivas"
-subtitle: "Semana 8 · Bloque 2 · Control de flujo"
+title: "Notas de clase: Ciclos anidados"
+subtitle: "Semana 8 · Bloque 2: Control de flujo"
 format: live-html
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-warning title="En preparación"}
-Este capítulo del texto guía correspondiente a la **Semana 8** se encuentra en proceso de migración. Próximamente incluirá explicaciones paso a paso, diagramas, ejemplos ejecutables en Python y ejercicios de comprobación.
+::: {.callout-warning title="En revisión"}
+Este capítulo del texto guía consolida las diapositivas y ejemplos prácticos sobre ciclos anidados con apoyo de inteligencia artificial; se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-note title="Cómo estudiar estas notas"}
+En cada ejemplo observará primero el **diagrama de flujo** o la tabla de diseño por filas y, a continuación, pestañas para comparar **Pseudocódigo ↔ Python completo (con `input()`)** lado a lado y para **probar el algoritmo aquí en el navegador** (ambos con acceso directo a **🔎 Ver paso a paso en Python Tutor**).
+:::
+
+## Objetivos de aprendizaje
+
+Al finalizar el estudio de este capítulo, usted estará en capacidad de:
+
+- Trazar paso a paso la ejecución de **ciclos anidados**, distinguiendo las instrucciones que se ejecutan $F \times C$ veces de las que solo se ejecutan $F$ veces.
+- Generar patrones bidimensionales (cuadrados, triángulos y pirámides) combinando ciclos internos con `print(..., end="")` y `print()`.
+- Anidar ciclos de distinto tipo (`for` dentro de `while`) y comprender el alcance local de `break` en el ciclo más interno.
+- Inicializar contadores, acumuladores y banderas en el **nivel exacto** requerido por cada algoritmo (por ejemplo, `fact = 1` dentro del ciclo externo en la serie de $e^x$).
+
+---
+
+## 1. ¿Qué es un ciclo anidado? La regla $F \times C$
+
+Un **ciclo anidado** es un ciclo ubicado **dentro del cuerpo** de otro ciclo. Cada ciclo posee su propia variable de control (habitualmente `i` para el externo y `j` para el interno), su propia inicialización y su propia condición de parada.
+
+La regla fundamental es sencilla: **por cada vuelta del ciclo externo, el ciclo interno se ejecuta completo de principio a fin**. Si el ciclo externo da `F` vueltas y el interno da `C` vueltas:
+
+- El **cuerpo del ciclo interno** se ejecuta **`F × C` veces**.
+- Las instrucciones colocadas en el ciclo externo **después del ciclo interno** se ejecutan únicamente **`F` veces**.
+
+### Diagrama de flujo general
+
+```{mermaid}
+flowchart TD
+    A(["Inicio"]) --> B["i = 1"]
+    B --> C{"i <= F?"}
+    C -- "No" --> Z(["Fin"])
+    C -- "Sí" --> D["j = 1<br/>(se reinicia en cada fila)"]
+    D --> E{"j <= C?"}
+    E -- "Sí" --> F["Cuerpo interno<br/>(F × C veces)"]
+    F --> G["j = j + 1"]
+    G --> E
+    E -- "No" --> H["Después del interno<br/>(F veces)"]
+    H --> I["i = i + 1"]
+    I --> C
+```
+
+### Equivalencia Pseudocódigo ↔ Python
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Para (i = 1, F, 1) Haga
+    Para (j = 1, C, 1) Haga
+        // Se ejecuta F * C veces
+    Fin_Para
+    // Se ejecuta F veces
+Fin_Para
+```
+:::
+
+::: {.column width="53%"}
+**Python**
+
+```python
+for i in range(1, F + 1):
+    for j in range(1, C + 1):
+        # Se ejecuta F * C veces
+        ...
+    # Se ejecuta F veces
+    ...
+```
+:::
+
+::::
+
+::: {.callout-tip title="🐍 Propio de Python: `print(..., end='')` y `print()`"}
+Al dibujar figuras por filas y columnas se emplean dos detalles de `print`:
+
+- `print("*", end="")` imprime un carácter **sin** saltar de línea (cambia el salto de línea por defecto `"\n"` por una cadena vacía `""`).
+- `print()` sin argumentos produce únicamente un **salto de línea**; se ubica **después del ciclo interno** (al nivel del externo) para pasar a la fila siguiente.
+:::
+
+---
+
+## 2. Patrones geométricos y dependencia entre ciclos
+
+### Ejemplo 1: Cuadrado sólido y cuadrado hueco de $N \times N$
+
+En el **cuadrado sólido**, el ciclo interno siempre da `N` vueltas (independiente de `i`). En el **cuadrado hueco**, una alternativa doble dentro del ciclo de filas distingue los bordes superior e inferior (`i == 0` o `i == N - 1`, con `N` asteriscos) de las filas intermedias (un asterisco, `N - 2` espacios y otro asterisco).
+
+::: {.panel-tabset}
+
+#### Cuadrado sólido: Pseudocódigo ↔ Python (`input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    Leer(N)
+    Para (i = 1, N, 1) Haga
+        Para (j = 1, N, 1) Haga
+            Escribir("*")  // sin salto
+        Fin_Para
+        Escribir()         // salto de línea
+    Fin_Para
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+N = int(input("Ingrese el lado del cuadrado (positivo): "))
+
+for i in range(N):
+    for j in range(N):
+        print("*", end="")
+    print()
+```
+:::
+
+::::
+
+Descargar: [cuadrado.py](codigo/cuadrado.py){download=""}.
+
+#### Cuadrado hueco: Pseudocódigo ↔ Python (`input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    Leer(N)
+    Para (i = 0, N - 1, 1) Haga
+        Si (i == 0 o i == N - 1) Entonces
+            Para (j = 1, N, 1) Haga
+                Escribir("*")
+            Fin_Para
+        Sino
+            Escribir("*")
+            Para (j = 1, N - 2, 1) Haga
+                Escribir(" ")
+            Fin_Para
+            Escribir("*")
+        Fin_Si
+        Escribir()
+    Fin_Para
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+N = int(input("Ingrese el lado del cuadrado (positivo): "))
+
+for i in range(N):
+    if i == 0 or i == N - 1:
+        for j in range(N):
+            print("*", end="")
+    else:
+        print("*", end="")
+        for j in range(1, N - 1):
+            print(" ", end="")
+        print("*", end="")
+    print()
+```
+:::
+
+::::
+
+Descargar: [cuadrado_hueco.py](codigo/cuadrado_hueco.py){download=""}.
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+# Equivalente a: N = int(input("Ingrese el lado del cuadrado (positivo): "))
+N = 5
+
+print("=== Cuadrado sólido ===")
+for i in range(N):
+    for j in range(N):
+        print("*", end="")
+    print()
+
+print("\n=== Cuadrado hueco ===")
+for i in range(N):
+    if i == 0 or i == N - 1:
+        for j in range(N):
+            print("*", end="")
+    else:
+        print("*", end="")
+        for j in range(1, N - 1):
+            print(" ", end="")
+        print("*", end="")
+    print()
+```
+
+:::
+
+---
+
+### Ejemplo 2: Pirámide centrada (dos ciclos internos consecutivos)
+
+> **Enunciado:** dado un entero positivo `N`, imprima una pirámide centrada de `N` filas. Para `N = 4`:
+
+```text
+   *
+  ***
+ *****
+*******
+```
+
+Analizando la figura fila por fila (`N = 4`):
+
+| Fila `i` | Espacios (`N - i`) | Asteriscos (`2 * i - 1`) |
+|---:|---:|---:|
+| `1` | `3` | `1` |
+| `2` | `2` | `3` |
+| `3` | `1` | `5` |
+| `4` | `0` | `7` |
+
+Dentro del ciclo externo aparecen **dos ciclos internos uno después del otro**: el primero imprime los espacios iniciales (que disminuyen de `1` en `1`) y el segundo imprime los asteriscos (que aumentan de `2` en `2`). En la última fila, `range(0)` queda vacío y no imprime ningún espacio, sin necesidad de un `if` extra.
+
+::: {.panel-tabset}
+
+#### Pirámide: Pseudocódigo ↔ Python (`input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    num_asteriscos = 1
+    Leer(N)
+    num_espacios = N - 1
+    Para (i = 1, N, 1) Haga
+        Para (j = 1, num_espacios, 1) Haga
+            Escribir(" ")
+        Fin_Para
+        num_espacios = num_espacios - 1
+        Para (j = 1, num_asteriscos, 1) Haga
+            Escribir("*")
+        Fin_Para
+        num_asteriscos = num_asteriscos + 2
+        Escribir()
+    Fin_Para
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+N = int(input("Ingrese el número de filas: "))
+num_espacios = N - 1
+num_asteriscos = 1
+
+for i in range(1, N + 1):
+    for j in range(num_espacios):
+        print(" ", end="")
+    num_espacios -= 1
+
+    for j in range(num_asteriscos):
+        print("*", end="")
+    num_asteriscos += 2
+
+    print()
+```
+:::
+
+::::
+
+Descargar: [piramide.py](codigo/piramide.py){download=""}.
+
+#### Probar aquí en el navegador (pirámide y triángulo numérico)
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Observe el segundo bloque (triángulo numérico `1 / 2 2 / 3 3 3 ...`): el límite del ciclo interno depende directamente de la variable externa `i` (`range(i)`). Pruebe cambiando `N = 5`.
+:::
+
+```{pyodide}
+# Equivalente a: N = int(input("Ingrese el número de filas: "))
+N = 4
+
+print("=== Pirámide centrada ===")
+num_espacios = N - 1
+num_asteriscos = 1
+for i in range(1, N + 1):
+    for j in range(num_espacios):
+        print(" ", end="")
+    num_espacios -= 1
+    for j in range(num_asteriscos):
+        print("*", end="")
+    num_asteriscos += 2
+    print()
+
+print("\n=== Triángulo numérico (límite interno depende de i) ===")
+for i in range(1, N + 1):
+    for j in range(i):
+        print(i, end=" ")
+    print()
+```
+
+:::
+
+---
+
+## 3. Ciclos anidados con `break` y combinación `while` + `for`: números primos
+
+En la [Semana 7](../semana-07/notas.qmd) se verificó si **un solo** número era primo. Ahora se repite esa prueba para **múltiples candidatos**, lo que da lugar a dos variantes clásicas que ilustran cuándo anidar `for` dentro de `for` y cuándo anidar `for` dentro de `while`.
+
+### Ejemplo 3: Cantidad de primos hasta `num_sup` (`for` dentro de `for`)
+
+Como se conoce el límite superior `num_sup`, el ciclo externo es un `for` que recorre los candidatos desde **`2`** hasta `num_sup`. Por cada candidato `i`, el ciclo interno busca un divisor entre `2` e `i // 2` y usa `break` apenas encuentra uno.
+
+::: {.callout-warning title="⚠️ Error frecuente: empezar en `1` o reiniciar la bandera fuera del ciclo"}
+Dos fallos clásicos en este ejercicio son:
+
+1. **Recorrer desde `1` (`range(1, num_sup + 1)`):** con `i = 1`, `range(2, 1 // 2 + 1)` queda vacío y el `1` se cuenta erróneamente como primo (recuerde que el primer número primo es `2`).
+2. **Inicializar `es_primo = True` antes del ciclo externo:** en cuanto aparece el primer número compuesto (`4`), `es_primo` pasa a `False` y nunca vuelve a `True`, descartando todos los primos posteriores.
+:::
+
+### Ejemplo 4: Los primeros `N` números primos (`for` dentro de `while`)
+
+Si en lugar de un límite superior se pide mostrar los **primeros `N` primos** (por ejemplo, `N = 5` → `2, 3, 5, 7, 11`), **no se sabe de antemano hasta qué número habrá que llegar**. Por eso el ciclo externo debe ser un **`while`** controlado por `primos_encontrados < N`, mientras que el ciclo interno de divisores sigue siendo un `for`.
+
+::: {.panel-tabset}
+
+#### Primos hasta `num_sup` (`for` en `for`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    Leer(num_sup)
+    cant_primos = 0
+    Para (i = 2, num_sup, 1) Haga
+        es_primo = Verdadero
+        Para (j = 2, i // 2, 1) Haga
+            Si (i % j == 0) Entonces
+                es_primo = Falso
+                Romper
+            Fin_Si
+        Fin_Para
+        Si (es_primo) Entonces
+            Escribir(i)
+            cant_primos = cant_primos + 1
+        Fin_Si
+    Fin_Para
+    Escribir("Cantidad:", cant_primos)
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+num_sup = int(input("Indique el límite superior: "))
+cant_primos = 0
+
+for i in range(2, num_sup + 1):
+    es_primo = True
+    for j in range(2, i // 2 + 1):
+        if i % j == 0:
+            es_primo = False
+            break
+    if es_primo:
+        print(i, end=" ")
+        cant_primos += 1
+
+print()
+print(f"Cantidad de primos hasta {num_sup}: {cant_primos}")
+```
+:::
+
+::::
+
+Descargar: [primos_hasta_n.py](codigo/primos_hasta_n.py){download=""}.
+
+#### Primeros `N` primos (`for` en `while`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    Leer(N)
+    primos_encontrados = 0
+    num = 2
+    Mientras (primos_encontrados < N) Haga
+        es_primo = Verdadero
+        Para (j = 2, num // 2, 1) Haga
+            Si (num % j == 0) Entonces
+                es_primo = Falso
+                Romper
+            Fin_Si
+        Fin_Para
+        Si (es_primo) Entonces
+            Escribir(num)
+            primos_encontrados = primos_encontrados + 1
+        Fin_Si
+        num = num + 1
+    Fin_Mientras
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+N = int(input("Indique cuántos números primos desea ver: "))
+primos_encontrados = 0
+num = 2
+
+while primos_encontrados < N:
+    es_primo = True
+    for j in range(2, num // 2 + 1):
+        if num % j == 0:
+            es_primo = False
+            break
+    if es_primo:
+        print(num, end=" ")
+        primos_encontrados += 1
+    num += 1
+print()
+```
+:::
+
+::::
+
+Descargar: [primeros_n_primos.py](codigo/primeros_n_primos.py){download=""}.
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+# Ejemplo 3: cantidad de primos hasta num_sup = 20 (deben ser 8)
+num_sup = 20
+cant_primos = 0
+print(f"Primos hasta {num_sup}:", end=" ")
+for i in range(2, num_sup + 1):
+    es_primo = True
+    for j in range(2, i // 2 + 1):
+        if i % j == 0:
+            es_primo = False
+            break
+    if es_primo:
+        print(i, end=" ")
+        cant_primos += 1
+print(f"-> Total: {cant_primos}")
+
+# Ejemplo 4: primeros N = 5 primos (deben ser 2, 3, 5, 7, 11)
+N = 5
+primos_encontrados = 0
+num = 2
+print(f"Primeros {N} primos:", end=" ")
+while primos_encontrados < N:
+    es_primo = True
+    for j in range(2, num // 2 + 1):
+        if num % j == 0:
+            es_primo = False
+            break
+    if es_primo:
+        print(num, end=" ")
+        primos_encontrados += 1
+    num += 1
+print()
+```
+
+:::
+
+---
+
+## 4. Series con factorial interno: aproximación de $e^x$
+
+> **Enunciado:** dados un valor real `x` y un entero `N >= 0`, aproxime $e^x$ mediante los `N + 1` términos de su serie de Taylor:
+
+$$
+e^x \approx \sum_{n=0}^{N} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots + \frac{x^N}{N!}
+$$
+
+Aquí el **ciclo externo** recorre los exponentes `n = 0, 1, ..., N` y acumula en `suma`; dentro de cada iteración, un **ciclo interno** calcula `fact = n!` reiniciando **`fact = 1` en cada vuelta del ciclo externo**. Cuando `n = 0`, `range(1, 1)` queda vacío y `fact` permanece en `1`, produciendo automáticamente $0! = 1$ y $x^0 / 0! = 1$.
+
+### Diagrama de flujo
+
+```{mermaid}
+flowchart TD
+    Start(["Inicio"]) --> Init["suma = 0<br/>Leer(N), Leer(x)"]
+    Init --> OutLoop{{"Para n = 0, N, 1"}}
+    OutLoop -- "Sí" --> FactInit["fact = 1<br/>(se reinicia en cada término)"]
+    FactInit --> InLoop{{"Para j = 1, n, 1"}}
+    InLoop -- "Sí" --> Mult["fact = fact * j"]
+    Mult --> InLoop
+    InLoop -- "No" --> Acc["term = (x ** n) / fact<br/>suma = suma + term"]
+    Acc --> OutLoop
+    OutLoop -- "No" --> Show["Escribir(suma)"]
+    Show --> End(["Fin"])
+```
+
+### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Pseudocódigo ↔ Python completo (con `input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    suma = 0
+    Leer(N)
+    Leer(x)
+    Para (n = 0, N, 1) Haga
+        fact = 1
+        Para (j = 1, n, 1) Haga
+            fact = fact * j
+        Fin_Para
+        term = (x ** n) / fact
+        suma = suma + term
+    Fin_Para
+    Escribir("e^", x, "=", suma)
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+suma = 0.0
+
+N = int(input("Indique N (exponente del último término): "))
+x = float(input("Indique el valor real de x: "))
+
+for n in range(0, N + 1):
+    fact = 1
+    for j in range(1, n + 1):
+        fact *= j
+    term = (x ** n) / fact
+    suma += term
+
+print(f"e^{x} aproximado con N = {N} es: {suma:.6f}")
+```
+:::
+
+::::
+
+Descargar: [aproximacion_ex.py](codigo/aproximacion_ex.py){download=""}.
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+suma = 0.0
+
+# Equivalente a leer N y x con input()
+N = 10
+x = 1.0
+
+for n in range(0, N + 1):
+    fact = 1
+    for j in range(1, n + 1):
+        fact *= j
+    term = (x ** n) / fact
+    suma += term
+
+print(f"e^{x} aproximado con N = {N} es: {suma:.6f}")
+```
+
+:::
+
+#### Prueba de escritorio para `N = 3`, `x = 1`
+
+| `n` | Vueltas del ciclo interno (`j`) | `fact` | `term` | `suma` |
+|---:|---|---:|---:|---:|
+| Inicio | — | — | — | `0.0` |
+| `0` | *(ninguna)* | `1` | `1.0000` | `1.0000` |
+| `1` | `1` | `1` | `1.0000` | `2.0000` |
+| `2` | `1, 2` | `2` | `0.5000` | `2.5000` |
+| `3` | `1, 2, 3` | `6` | `0.1667` | **`2.6667`** |
+
+---
+
+## 5. Ocho reglas clave para no fallar con ciclos anidados
+
+1. **Inicialice cada variable en el nivel correcto:** si mide algo de *todo el programa* (`suma`, `cant_primos`), va **antes del ciclo externo**; si mide algo de *cada iteración del externo* (`fact = 1`, `es_primo = True`), va **dentro del ciclo externo, antes del interno**.
+2. **Decida después de que termine el ciclo interno:** la conclusión sobre un candidato (como `if es_primo:`) solo es válida una vez el ciclo interno completó su recorrido.
+3. **`break` y `continue` solo afectan al ciclo más interno:** si necesita salir de ambos ciclos a la vez, utilice una bandera verificada también en el ciclo externo.
+4. **Con un `while` interno, reinicie su variable de control en cada vuelta:** a diferencia de `for`, `while` no reinicia `j` automáticamente; si `j = 1` queda antes del ciclo externo, el ciclo interno solo funcionará en la primera vuelta.
+5. **Use variables de control distintas:** nunca reuse `i` en ambos ciclos (`i` y `j`, o nombres semánticos como `fila` y `col`).
+6. **Revise los casos borde del ciclo interno:** compruebe qué sucede en la primera y la última vuelta cuando el rango interno queda vacío (`n = 0` en $0!$, o última fila de la pirámide).
+7. **Asigne nombres que reflejen el rol:** utilice banderas booleanas (`es_primo`) para preguntas de sí/no y contadores reales (`cant_primos`) cuando realmente necesite contar.
+8. **Depure con valores pequeños (`N = 2` o `3`):** use **Python Tutor** o `print()` con sangría para distinguir visualmente el avance de `i` y de `j`.
+
+---
+
+## Verifique su comprensión
+
+Dedique de 3 a 5 minutos a resolver estos tres ejercicios cortos para comprobar si asimiló el funcionamiento de los ciclos anidados.
+
+### 1. Reinicio de variable en `while` anidado (predicción)
+
+Observe la ubicación de `m = 6` en el siguiente fragmento. Sin ejecutarlo, indique **cuántas veces exactas** imprime `"Hola"`:
+
+```python
+j = 2
+k = 5
+m = 6
+n = 9
+while j < k:
+    while m < n:
+        print("Hola")
+        m = m + 1
+    j = j + 1
+```
+
+::: {.callout-tip title="Ver respuesta" collapse="true"}
+Imprime `"Hola"` únicamente **3 veces** (no `3 × 3 = 9`).
+
+- En la primera vuelta del ciclo externo (`j = 2`), `m` recorre `6, 7, 8`, imprime `"Hola"` 3 veces y termina en `m = 9`.
+- En las vueltas siguientes (`j = 3` y `j = 4`), como `m = 6` quedó **fuera** del ciclo externo, `m` sigue valiendo `9`, la condición `9 < 9` es falsa y el ciclo interno no vuelve a ejecutarse. Si `m = 6` se moviera dentro del `while j < k:`, imprimiría `9` veces.
+:::
+
+### 2. Acumulador inicializado en el nivel incorrecto (detecte el error)
+
+Un estudiante escribió este código para aproximar $e^x$ con `N = 3` y `x = 1.0`, esperando obtener `2.666667`, pero el programa imprimió `2.583333`. Identifique el error exacto:
+
+```python
+suma = 0.0
+fact = 1
+N = 3
+x = 1.0
+
+for n in range(0, N + 1):
+    for j in range(1, n + 1):
+        fact *= j
+    suma += (x ** n) / fact
+
+print(f"{suma:.6f}")
+```
+
+::: {.callout-tip title="Ver explicación" collapse="true"}
+**Error:** `fact = 1` se ubicó **antes del ciclo externo** en lugar de dentro de él.
+
+- Para `n = 2`, `fact` queda en `2` ($2!$).
+- Para `n = 3`, en vez de reiniciar en `1`, multiplica sobre el `2` anterior: `fact = 2 * 1 * 2 * 3 = 12` (en lugar de `6`), por lo que suma `1/12` en lugar de `1/6`, dando `2.5 + 0.083333 = 2.583333`.
+
+**Corrección:** mover `fact = 1` a la primera línea dentro de `for n in range(0, N + 1):`.
+:::
+
+### 3. Suma de una tabla de productos (micro-ejercicio)
+
+Complete los ciclos `for` anidados para recorrer una tabla de `F = 3` filas (`i` de `1` a `F` inclusive) por `C = 4` columnas (`j` de `1` a `C` inclusive), acumulando en `suma_total` todos los productos `i * j` y contando en `celdas` cuántas multiplicaciones se realizaron.
+
+Para `F = 3` y `C = 4`, `celdas` debe ser `12` y `suma_total` debe ser `60`.
+
+```{pyodide}
+#| exercise: sem08_suma_tabla
+F = 3
+C = 4
+suma_total = 0
+celdas = 0
+
+for i in range(______):
+    for j in range(______):
+        suma_total += ______
+        celdas += 1
+
+print(f"Celdas: {celdas} | Suma total: {suma_total}")
+```
+
+::: {.hint exercise="sem08_suma_tabla"}
+Los rangos inclusivos son `range(1, F + 1)` para el ciclo externo y `range(1, C + 1)` para el interno; en cada celda sume `i * j` a `suma_total`.
+:::
+
+::: {.solution exercise="sem08_suma_tabla"}
+::: {.callout-tip title="Solución de referencia" collapse="true"}
+```{.python .tutor}
+F = 3
+C = 4
+suma_total = 0
+celdas = 0
+
+for i in range(1, F + 1):
+    for j in range(1, C + 1):
+        suma_total += i * j
+        celdas += 1
+
+print(f"Celdas: {celdas} | Suma total: {suma_total}")
+```
+:::
+:::
+
+```{pyodide}
+#| exercise: sem08_suma_tabla
+#| check: true
+try:
+    assert "suma_total" in globals() and "celdas" in globals(), (
+        "Conserve los nombres de variables `suma_total` y `celdas`."
+    )
+    esp_celdas = F * C
+    esp_suma = (F * (F + 1) // 2) * (C * (C + 1) // 2)
+    assert celdas == esp_celdas, (
+        f"Para {F}x{C} se esperaban {esp_celdas} celdas, pero `celdas` vale {celdas}."
+    )
+    assert suma_total == esp_suma, (
+        f"Para {F}x{C} se esperaba `suma_total = {esp_suma}`, pero se obtuvo {suma_total}."
+    )
+    feedback = {
+        "correct": True,
+        "message": f"Correcto. Una tabla de {F}×{C} tiene {celdas} celdas y sus productos suman {suma_total}."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para consolidar, corregir y redactar estas notas de clase a partir de las diapositivas y ejemplos base del curso bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
 :::

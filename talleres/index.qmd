@@ -10,7 +10,7 @@ Los talleres de repaso reúnen preguntas conceptuales, ejercicios de prueba de e
 | Taller | Temática | Semanas asociadas | Estado |
 |---|---|---|---|
 | [**Taller 1**](taller-01-secuenciales.qmd) | Expresiones y algoritmos secuenciales | Semanas 1–3 (Bloque 1) | [Abrir taller](taller-01-secuenciales.qmd) |
-| **Taller 2** | Estructuras condicionales y ciclos | Semanas 4–8 (Bloque 2) | En preparación |
+| [**Taller 2**](taller-02-condicionales-ciclos.qmd) | Estructuras condicionales y ciclos | Semanas 4–8 (Bloque 2) | [Abrir taller](taller-02-condicionales-ciclos.qmd) |
 | **Taller 3** | Funciones, contratos y módulos | Semanas 9–10 (Bloque 3) | En preparación |
 | **Taller 4** | Arreglos unidimensionales, búsqueda y ordenamiento | Semanas 11–12 (Bloque 3) | En preparación |
 | **Taller 5** | Programación orientada a objetos (UML y clases) | Semana 13 (Bloque 4) | En preparación |

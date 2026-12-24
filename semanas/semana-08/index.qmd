@@ -3,13 +3,68 @@ title: "Semana 8 · Ciclos anidados y cierre de estructuras repetitivas"
 subtitle: "Bloque 2 · Control de flujo"
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-note title="Contenido en migración"}
-El material interactivo de la **Semana 8** se encuentra en proceso de migración y estructuración a formato de texto guía con bloques ejecutables en Pyodide.
+::: {.callout-warning title="En revisión"}
+El contenido de esta semana ha sido consolidado con apoyo de inteligencia artificial a partir del material base del curso y se encuentra pendiente de revisión final por parte del docente.
 :::
+
+## Propósito de la semana
+
+Esta semana cierra el **Bloque 2 (Control de flujo)** integrando todas las estructuras selectivas y repetitivas mediante **ciclos anidados** (un ciclo dentro del cuerpo de otro). Se estudian patrones geométricos de filas y columnas, la combinación de `for` y `while` con `break` para trabajar con conjuntos de números primos y el cálculo de series con factorial interno ($e^x$). Además, se desarrolla el **Laboratorio 3 (Ciclos)** y se dispone del **Taller 2** como repaso integral para la Evaluación parcial 2.
+
+## Objetivos de aprendizaje
+
+Al finalizar esta semana, usted estará en capacidad de:
+
+- Analizar y trazar la ejecución de **ciclos anidados** aplicando la regla de multiplicación de iteraciones ($F \times C$) y verificando dependencias entre el ciclo externo y el interno.
+- Construir figuras y patrones bidimensionales controlando el formato de salida con `print(..., end="")` y `print()`.
+- Combinar ciclos de distinto tipo (`for` dentro de `while`) y manejar correctamente el alcance de `break` en estructuras anidadas.
+- Ubicar la inicialización de contadores, banderas y acumuladores en el **nivel exacto** (antes del ciclo externo o dentro de él antes del ciclo interno).
+- Resolver problemas completos de estructuras de control en el **Laboratorio 3** y en el **Taller 2**.
 
 ## Materiales de la semana
 
-- [Notas de clase](notas.qmd) *(en preparación)*
-- [Laboratorio 3 · Estructuras repetitivas](laboratorio.qmd) *(en preparación)*
+::: {.week-card-grid}
+
+::: {.week-card}
+### 📖 Notas de clase
+Texto guía sobre ciclos anidados: regla $F \times C$, figuras de asteriscos, primos con `for`/`while` + `break`, serie de $e^x$, 8 reglas de oro y cierre *Verifique su comprensión*.
+
+[Ir a las notas de clase](notas.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 📊 Diapositivas
+Visor embebido de la presentación de cierre de estructuras repetitivas (Parte 2: ciclos anidados) y 6 scripts descargables con `input()`.
+
+[Ver diapositivas](diapositivas.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 💻 Laboratorio 3
+Práctica individual de **Ciclos** (10 problemas en tres niveles con editores `{pyodide}` en blanco, videos introductorios y anexo de equivalencias).
+
+[Ir al Laboratorio 3](laboratorio.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+::: {.week-card}
+### 📝 Taller 2 (Bloque 2)
+Taller integral de repaso sobre condicionales y ciclos (19 pruebas de escritorio y 29 problemas verificados) para preparar la Evaluación parcial 2.
+
+[Ir al Taller 2](../../talleres/taller-02-condicionales-ciclos.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+:::
+
+## Ruta de estudio sugerida (aula invertida)
+
+1. **Antes de clase:** vea los dos videos de introducción a `while` y `for` en el [Laboratorio 3](laboratorio.qmd) y lea las secciones 1 y 2 de las [Notas de clase](notas.qmd) sobre la regla $F \times C$ y figuras con asteriscos.
+2. **Durante la sesión:** analice junto con el docente los algoritmos de primos anidados, la serie de $e^x$ y las 8 reglas de inicialización apoyándose en las [Diapositivas](diapositivas.qmd), y avance en el diseño en papel del [Laboratorio 3](laboratorio.qmd).
+3. **Después de clase:** resuelva *Verifique su comprensión*, complete los 10 problemas del laboratorio y trabaje los ejercicios del [Taller 2](../../talleres/taller-02-condicionales-ciclos.qmd) de cara a la Evaluación parcial 2 ({{< var evaluacion.parcial2_semana >}}).
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para organizar esta guía semanal bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::

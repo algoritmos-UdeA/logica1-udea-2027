@@ -1,0 +1,729 @@
+---
+title: "Taller 2 · Estructuras condicionales y ciclos"
+subtitle: "Bloque 2 (Semanas 4–8) · Preparación para la Evaluación parcial 2"
+format: live-html
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+::: {.callout-warning title="En revisión"}
+Este taller de repaso ha sido adaptado a formato web interactivo a partir del material oficial del curso y se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-important title="Autoría y fuentes"}
+Este taller es una recopilación basada en un taller de ciclos preparado previamente por el docente del curso, y la mayoría de sus enunciados provienen de los libros de **Efraín Alberto Oviedo**, *Lógica de Programación*, y de **Joyce Farrell**, *Introducción a la programación lógica y diseño* (7.ª ed., Cengage Learning). Los enunciados pertenecen a sus autores; se han precisado algunos datos para garantizar su resolución unívoca y se han añadido casos de prueba, pistas y preguntas de reflexión alineadas con la notación del curso. Consulte el detalle en [Fuentes de los ejercicios](#fuentes-de-los-ejercicios).
+:::
+
+Este taller sirve de repaso integral para la **Evaluación parcial 2 ({{< var evaluacion.parcial2_semana >}})** sobre **estructuras de control**: condicionales ([Semana 4](../semanas/semana-04/notas.qmd)) y ciclos `Mientras` / `while` y `Para` / `for` ([Semanas 5](../semanas/semana-05/notas.qmd), [6](../semanas/semana-06/notas.qmd), [7](../semanas/semana-07/notas.qmd) y [8](../semanas/semana-08/notas.qmd)).
+
+## Cómo trabajar cada problema
+
+En los problemas de las secciones 2 a 5, siga la metodología de los laboratorios:
+
+1. **Entender:** identifique entradas, salidas y proceso.
+2. **Diseñar a mano:** escriba el pseudocódigo o diagrama de flujo y realice la **prueba de escritorio** con al menos uno de los casos de prueba.
+3. **Implementar y verificar:** codifique en Python y compare la salida con los casos de prueba. Si no coincide, decida primero si el error está en el algoritmo, en la predicción o en el código.
+
+Los casos de prueba **no son los únicos posibles**: agregue sus propios casos límite (el valor exacto donde cambia una condición, `N = 0`, ningún dato antes del centinela, etc.).
+
+---
+
+## 1. Prueba de escritorio
+
+Realice la prueba de escritorio de cada código **a mano, sin la ayuda del computador**. Haga una tabla con una columna por variable (en el orden en que aparecen) y anote la salida. Al terminar, compruebe su resultado usando el botón **🔎 Ver paso a paso en Python Tutor** disponible debajo de cada bloque.
+
+### 1.1 Condicionales
+
+**Código 1.** Haga la prueba de escritorio para `(x, y) = (7, 3)`, `(7, 8)`, `(2, 3)` y `(5, 6)`.
+
+```{.python .tutor}
+x = 7
+y = 3
+if x > 5 and y > 5:
+    z = x + y
+elif x > 5 or y > 5:
+    z = x - y
+else:
+    z = x * y
+print(z)
+```
+
+**Código 2.** Haga la prueba de escritorio para `n = 9`, `n = 10`, `n = 15` y `n = 7`.
+
+```{.python .tutor}
+n = 9
+mensaje = ""
+if n % 3 == 0:
+    mensaje = mensaje + "Fizz"
+if n % 5 == 0:
+    mensaje = mensaje + "Buzz"
+if mensaje == "":
+    print(n)
+else:
+    print(mensaje)
+```
+
+**Código 3.** Es el mismo Código 2, pero con `elif` en la segunda condición. Repita la prueba con los mismos cuatro valores de `n`.
+
+```{.python .tutor}
+n = 9
+mensaje = ""
+if n % 3 == 0:
+    mensaje = mensaje + "Fizz"
+elif n % 5 == 0:
+    mensaje = mensaje + "Buzz"
+if mensaje == "":
+    print(n)
+else:
+    print(mensaje)
+```
+
+::: {.callout-note title="Pregunta para pensar"}
+¿Para cuál valor de `n` los códigos 2 y 3 dan resultados distintos? ¿Por qué? ¿Cuándo dos `if` seguidos **no** son equivalentes a un `if`-`elif`?
+:::
+
+### 1.2 Ciclo `while`
+
+**Código 4.** Variables: `a`, `b`, `c`.
+
+```{.python .tutor}
+a = 1
+b = 2
+c = 5
+while a < c:
+    a = a + 1
+    b = b + c
+print(a, b, c)
+```
+
+**Código 5.** Variables: `d`, `e`, `f`.
+
+```{.python .tutor}
+d = 4
+e = 6
+f = 7
+while d > f:
+    d = d + 1
+    e = e - 1
+print(d, e, f)
+```
+
+**Código 6.** Variables: `g`, `h`.
+
+```{.python .tutor}
+g = 4
+h = 6
+while g < h:
+    g = g + 1
+print(g, h)
+```
+
+**Código 7.** Variables: `j`, `k`, `m`, `n`.
+
+```{.python .tutor}
+j = 2
+k = 5
+n = 9
+while j < k:
+    m = 6
+    while m < n:
+        print("Adiós")
+        m = m + 1
+    j = j + 1
+```
+
+**Código 8.** Variables: `j`, `k`, `m`, `n`.
+
+```{.python .tutor}
+j = 2
+k = 5
+m = 6
+n = 9
+while j < k:
+    while m < n:
+        print("Hola")
+        m = m + 1
+    j = j + 1
+```
+
+::: {.callout-note title="Pregunta para pensar"}
+Los códigos 7 y 8 solo se diferencian en **dónde** está la instrucción `m = 6`. ¿Cuántas veces imprime cada uno? ¿Por qué? (Compare con la regla 4 en las [Notas de la Semana 8](../semanas/semana-08/notas.qmd)).
+:::
+
+**Código 9.** Variables: `p`, `q`, `r`.
+
+```{.python .tutor}
+p = 2
+q = 4
+while p < q:
+    print("Adiós")
+    r = 1
+    while r < q:
+        print("Adiós")
+        r = r + 1
+    p = p + 1
+```
+
+### 1.3 Ciclo `for` y ruptura de ciclos
+
+**Código 10.** Variables: `i`, `s`.
+
+```{.python .tutor}
+s = 0
+for i in range(10, 0, -3):
+    s = s + i
+    print(i, s)
+print("Final:", s)
+```
+
+**Código 11.** Variables: `i`, `j`. Recuerde que `print(..., end=" ")` no salta de línea y que `print()` solo salta de línea.
+
+```{.python .tutor}
+for i in range(1, 4):
+    for j in range(i, 4):
+        print(i * j, end=" ")
+    print()
+```
+
+**Código 12.** Haga la prueba de escritorio para `n = 12`, `n = 35` y `n = 13`. Variables: `n`, `d`.
+
+```{.python .tutor}
+n = 12
+d = 2
+while d < n:
+    if n % d == 0:
+        break
+    d = d + 1
+print(d)
+```
+
+::: {.callout-note title="Pregunta para pensar"}
+¿Qué representa el valor que imprime el Código 12? ¿Qué pasa cuando `n` es primo?
+:::
+
+### 1.4 `break` y `continue`
+
+Recuerde la diferencia (ver el [Anexo A.4](#a4-estructuras-repetitivas)):
+
+- `break` (`Romper`) **termina el ciclo por completo**: la ejecución sigue en la primera instrucción después del ciclo.
+- `continue` (`Continuar`) **salta el resto del cuerpo** solo en la vuelta actual: el ciclo sigue con la siguiente vuelta.
+
+**Código 13.** Variables: `s`, `i`.
+
+```{.python .tutor}
+s = 0
+for i in range(1, 10):
+    s = s + i
+    if s > 10:
+        break
+    print(i, s)
+print("Final:", i, s)
+```
+
+::: {.callout-note title="Pregunta para pensar"}
+En la vuelta en que se ejecuta el `break`, ¿se alcanza a ejecutar el `print(i, s)` del cuerpo? ¿Qué valores de `i` y `s` muestra la última línea?
+:::
+
+**Código 14.** Variable: `i`.
+
+```{.python .tutor}
+for i in range(1, 11):
+    if i % 3 == 0:
+        continue
+    print(i, end=" ")
+print()
+```
+
+**Código 15.** Variables: `s`, `i`.
+
+```{.python .tutor}
+s = 0
+for i in range(1, 8):
+    if i % 4 == 0:
+        break
+    s = s + i
+    print(i, s)
+print("Final:", s)
+```
+
+**Código 16.** Es el mismo Código 15, pero con `continue` en lugar de `break`. Variables: `s`, `i`.
+
+```{.python .tutor}
+s = 0
+for i in range(1, 8):
+    if i % 4 == 0:
+        continue
+    s = s + i
+    print(i, s)
+print("Final:", s)
+```
+
+::: {.callout-note title="Pregunta para pensar"}
+Los códigos 15 y 16 solo se diferencian en una palabra. ¿En qué vuelta empiezan a dar resultados distintos? ¿Qué valor de `i` no se suma en el Código 16, y cuáles no se suman en el Código 15?
+:::
+
+**Código 17.** `continue` dentro de un `while`. Variable: `i`.
+
+```{.python .tutor}
+i = 0
+while i < 6:
+    i = i + 1
+    if i % 2 == 0:
+        continue
+    print(i)
+print("Final:", i)
+```
+
+::: {.callout-note title="Pregunta para pensar"}
+¿Qué pasaría si la instrucción `i = i + 1` se moviera al **final** del cuerpo, después del `print(i)`? Haga en papel las primeras tres vueltas de esa versión. ¿Por qué en un `while` hay que tener cuidado de que el `continue` no salte la actualización de la variable de control?
+:::
+
+**Código 18.** `break` dentro de ciclos anidados. Variables: `i`, `j`.
+
+```{.python .tutor}
+for i in range(1, 4):
+    for j in range(1, 4):
+        if j > i:
+            break
+        print(i * j, end=" ")
+    print()
+```
+
+::: {.callout-note title="Pregunta para pensar"}
+Cuando se ejecuta el `break`, ¿termina el ciclo de `j`, el de `i` o los dos? ¿Cuántas veces se ejecuta el `print()` que salta de línea?
+:::
+
+**Código 19.** `break` y `continue` en el mismo ciclo. Haga la prueba de escritorio suponiendo que el usuario ingresa, en este orden: `4`, `7`, `10`, `3`, `-1`. Variables: `suma`, `cnt`, `x`.
+
+```{.python .tutor}
+suma = 0
+cnt = 0
+while True:
+    x = int(input("Numero: "))
+    if x == -1:
+        break
+    if x % 2 != 0:
+        continue
+    suma = suma + x
+    cnt = cnt + 1
+print(cnt, suma)
+```
+
+::: {.callout-note title="Pregunta para pensar"}
+¿Qué hace este programa con los números impares? ¿Qué rol cumple el `-1`? ¿Qué imprime si el primer número que ingresa el usuario es `-1`?
+:::
+
+---
+
+## 2. Estructuras condicionales
+
+**2.1** Un almacén de escritorios hace los siguientes descuentos: si el cliente compra menos de 5 unidades se le da un descuento del 10 % sobre la compra; si el número de unidades es mayor o igual a 5 pero menor que 10, se le otorga un 20 %, y si son 10 o más se le da un 40 %. Haga un algoritmo que determine cuánto debe pagar un cliente si el valor de cada escritorio es de \$800.000.
+
+| Unidades | Total a pagar |
+|---|---|
+| `3` | \$2.160.000 |
+| `5` | \$3.200.000 |
+| `9` | \$5.760.000 |
+| `10` | \$4.800.000 |
+
+*Pregunta para pensar:* según la tabla, comprar 10 escritorios sale más barato que comprar 9. ¿Es un error del algoritmo o de la política de descuentos?
+
+**2.2** Una frutería ofrece las manzanas con descuento según la siguiente tabla:
+
+| N.º de manzanas compradas | Descuento |
+|---|---|
+| `0` – `2` | `0 %` |
+| `3` – `5` | `10 %` |
+| `6` – `10` | `15 %` |
+| `11` en adelante | `20 %` |
+
+Determine cuánto pagará una persona que compre manzanas en esa frutería. El precio de cada manzana es un dato de entrada.
+
+| Manzanas | Precio por manzana | Total a pagar |
+|---|---|---|
+| `2` | \$1.000 | \$2.000 |
+| `3` | \$1.000 | \$2.700 |
+| `6` | \$1.000 | \$5.100 |
+| `10` | \$1.000 | \$8.500 |
+| `11` | \$1.000 | \$8.800 |
+
+**2.3** Haga un algoritmo que determine cuál es el mayor en un grupo de cuatro datos diferentes.
+
+::: {.callout-tip title="💡 Pista"}
+En el [Laboratorio 2](../semanas/semana-05/laboratorio.qmd) se resolvió el mayor de **tres** números. Compare dos estrategias: anidar las comparaciones, o guardar en una variable `mayor` el mejor valor visto hasta el momento y compararlo con cada dato siguiente. ¿Cuál crece mejor si fueran 10 datos?
+:::
+
+**2.4** Haga un algoritmo que determine la suma del valor menor y el valor mayor en un grupo de 4 datos.
+
+| Datos | Mayor | Menor | Suma |
+|---|---|---|---|
+| `7, 2, 9, 4` | `9` | `2` | `11` |
+| `-3, 5, 0, 1` | `5` | `-3` | `2` |
+| `6, 6, 6, 6` | `6` | `6` | `12` |
+
+**2.5** Haga un algoritmo que lea la abscisa (`X`) y la ordenada (`Y`) de un punto del plano cartesiano y determine si pertenece o no a la recta $Y = 3X + 5$. Suponga que las coordenadas son números enteros.
+
+| `X` | `Y` | ¿Pertenece? |
+|---|---|---|
+| `1` | `8` | Sí |
+| `-2` | `-1` | Sí |
+| `0` | `4` | No |
+
+*Pregunta para pensar:* ¿por qué se pide que las coordenadas sean enteras? Pruebe en Python `0.1 + 0.2 == 0.3`.
+
+**2.6** Elabore un algoritmo que lea un punto `(x, y)` y diga si está o no en el área determinada por la parábola $Y = 4 - X^2$ y la recta $Y = X - 3$. Considere que los puntos del borde están dentro del área.
+
+::: {.callout-tip title="💡 Pista"}
+Haga primero un dibujo. Entre los dos puntos de corte, la parábola queda por encima de la recta, así que un punto está en el área si su `y` está **entre** las dos curvas evaluadas en su `x`.
+:::
+
+| Punto | ¿Está en el área? |
+|---|---|
+| `(0, 0)` | Sí |
+| `(0, 5)` | No |
+| `(3, -5)` | No |
+| `(2, -0.5)` | Sí |
+| `(-3, -6)` | Sí (está en el borde) |
+
+**2.7** Elabore un algoritmo que lea el par ordenado `(A, B)` y determine si está o no en el área comprendida entre las rectas $Y = 2X - 2$, $Y = X + 1$ y $X = 20$. Considere que los puntos del borde están dentro del área.
+
+| Punto `(A, B)` | ¿Está en el área? |
+|---|---|
+| `(10, 15)` | Sí |
+| `(10, 20)` | No |
+| `(25, 30)` | No |
+| `(2, 3)` | No |
+| `(3, 4)` | Sí (vértice donde se cortan las dos rectas) |
+
+**2.8** Un proveedor de computadores ofrece un descuento del 10 % si el computador cuesta \$1.000.000 o más. Además, independientemente, ofrece un 5 % de descuento si la marca es `ABACO`. Determine cuánto pagará un cliente por la compra de un computador, con IVA incluido. Suponga que ambos descuentos se calculan sobre el precio original y que el IVA (19 %) se aplica después de los descuentos.
+
+| Precio | Marca | Total a pagar |
+|---|---|---|
+| \$2.000.000 | `ABACO` | \$2.023.000 |
+| \$800.000 | `ABACO` | \$904.400 |
+| \$1.000.000 | `Otra` | \$1.071.000 |
+| \$500.000 | `Otra` | \$595.000 |
+
+*Pregunta para pensar:* la palabra «independientemente» indica que los dos descuentos pueden aplicarse a la vez. ¿Qué pasaría con el primer caso de prueba si usara `if`-`elif` en lugar de dos `if` separados?
+
+**2.9** Determine el precio de un pasaje de ida y vuelta en avión, conociendo la distancia del viaje (solo ida) y el número de días de estancia. Si la distancia es superior a 1.000 km **y** el número de días de estancia es superior a 7, la aerolínea hace un descuento del 30 %. El precio por kilómetro es de \$89,50.
+
+| Distancia (km) | Días | Precio |
+|---|---|---|
+| `1200` | `10` | \$150.360 |
+| `1200` | `7` | \$214.800 |
+| `800` | `10` | \$143.200 |
+| `1000` | `15` | \$179.000 |
+
+**2.10** En un juego de preguntas que se responden `"SI"` o `"NO"`, gana quien responda correctamente las tres preguntas. Si se responde mal cualquiera de ellas, ya no se hace la siguiente y el juego termina. Las preguntas son:
+
+1. ¿En Python, `range(1, 5)` incluye el número `5`? *(respuesta correcta: `NO`)*
+2. ¿El ciclo `Mientras` puede ejecutarse cero veces? *(respuesta correcta: `SI`)*
+3. ¿En Python, `7 // 2` da como resultado `3`? *(respuesta correcta: `SI`)*
+
+El programa debe indicar si el jugador ganó o en qué pregunta perdió.
+
+::: {.callout-tip title="💡 Pista"}
+«Ya no se hace la siguiente» significa que la segunda pregunta solo se lee **dentro** del camino donde la primera fue correcta. Es un caso de anidamiento real, no de condiciones independientes.
+:::
+
+**2.11** Cierta universidad tiene un programa para estimular a los estudiantes con buen rendimiento académico:
+
+| Nivel | Promedio | Créditos | Descuento |
+|---|---|---|---|
+| Pregrado | `4,5` o más | `28` | `25 %` |
+| Pregrado | mayor o igual a `4,0` y menor que `4,5` | `25` | `10 %` |
+| Pregrado | mayor que `3,5` y menor que `4,0` | `20` | `0 %` |
+| Pregrado | mayor o igual a `2,5` y menor que `3,5` | `15` | `0 %` |
+| Pregrado | menor que `2,5` | no puede matricularse | — |
+| Posgrado | `4,5` o más | `20` | `20 %` |
+| Posgrado | menor que `4,5` | `10` | `0 %` |
+
+Haga un algoritmo que determine cuánto debe pagar un estudiante y cuántos créditos registra, si el valor de cada crédito es de \$50.000 para pregrado y \$300.000 para posgrado.
+
+| Nivel | Promedio | Créditos | Total a pagar |
+|---|---|---|---|
+| Pregrado | `4,7` | `28` | \$1.050.000 |
+| Pregrado | `4,2` | `25` | \$1.125.000 |
+| Pregrado | `3,7` | `20` | \$1.000.000 |
+| Pregrado | `3,0` | `15` | \$750.000 |
+| Pregrado | `2,0` | — | No puede matricularse |
+| Posgrado | `4,6` | `20` | \$4.800.000 |
+| Posgrado | `4,0` | `10` | \$3.000.000 |
+
+*Pregunta para pensar:* ¿qué debería pasar con un estudiante de pregrado con promedio exactamente **3,5**? Revise la tabla con cuidado. ¿Cómo corregiría el enunciado?
+
+**Para explorar por su cuenta:** se tienen cuatro esferas (`A, B, C, D`), de las cuales tres son de igual peso y una es diferente. Elabore un algoritmo que determine cuál es la esfera diferente y si es de mayor o menor peso (Oviedo, cap. 4, ejercicio resuelto N.º 15).
+
+```{pyodide}
+# Espacio libre de práctica en Python para los ejercicios de la Sección 2 (Condicionales)
+
+```
+
+---
+
+## 3. Ciclos con contadores y acumuladores
+
+**3.1** Un vendedor desea calcular la comisión total sobre la venta de varios artículos. Al vendedor le corresponde el 10 % de comisión sobre los artículos cuyo precio es menor o igual a \$1.000 y el 7 % sobre aquellos cuyo precio es mayor de \$1.000. Elabore un algoritmo para obtener la comisión total, si se sabe que el vendedor hizo `N` ventas.
+
+| `N` | Precios | Comisión total |
+|---|---|---|
+| `3` | `500, 1000, 2000` | \$290 |
+| `0` | — | \$0 |
+
+**3.2** En un curso se practican 4 evaluaciones con los siguientes porcentajes: 25 %, 20 %, 25 % y 30 %, respectivamente. Para cada uno de los `N` estudiantes se informa el código y las cuatro notas. Haga un algoritmo que calcule la nota definitiva de cada estudiante, el promedio de notas definitivas del curso y el porcentaje de estudiantes que perdieron (definitiva menor que `3,0`).
+
+| Código | Notas | Definitiva |
+|---|---|---|
+| `101` | `4.0, 3.5, 3.0, 4.5` | `3.80` |
+| `102` | `2.0, 3.0, 2.0, 3.0` | `2.50` |
+| `103` | `5.0, 4.0, 3.0, 1.0` | `3.10` |
+
+Resultado del curso: promedio `3.13`, porcentaje de perdedores `33.33 %`.
+
+**3.3** Se tiene la siguiente información de cada uno de los `N` estudiantes de una universidad: edad, género (`1`: hombre; `2`: mujer) y carrera (`1`: ingeniería; `2`: otra carrera). Haga un algoritmo que obtenga:
+
+- El promedio de edad de los estudiantes de ingeniería.
+- El porcentaje de hombres en la universidad.
+- El porcentaje de mujeres que estudian ingeniería (respecto al total de mujeres).
+
+| Edad | Género | Carrera |
+|---|---|---|
+| `18` | `1` | `1` |
+| `20` | `2` | `1` |
+| `22` | `2` | `2` |
+| `19` | `1` | `2` |
+| `25` | `2` | `1` |
+
+Resultado esperado: promedio de edad en ingeniería `21.00`, porcentaje de hombres `40.00 %`, porcentaje de mujeres en ingeniería `66.67 %`.
+
+::: {.callout-tip title="💡 Pista"}
+Cada porcentaje y cada promedio es una división. Proteja cada división contra el caso en que no haya estudiantes de ingeniería o no haya mujeres (ver [Semana 5](../semanas/semana-05/notas.qmd)).
+:::
+
+**3.4** Cada uno de cuatro atletas desea saber si ha bajado o subido de peso desde la última vez que se pesó. Para esto, cada uno se pesa cinco veces, calcula el promedio de su peso actual y lo compara con el peso anterior. Haga un algoritmo que determine para cada atleta si bajó de peso, subió de peso o está estable, y cuánto es el cambio de peso en caso de existir diferencia.
+
+| Peso anterior | Cinco pesadas | Promedio actual | Resultado |
+|---|---|---|---|
+| `70` | `70, 71, 69, 70, 70` | `70.00` | Estable |
+| `80` | `78, 79, 78.5, 79.5, 78` | `78.60` | Bajó `1.40` |
+| `60` | `61, 62, 61.5, 60.5, 62` | `61.40` | Subió `1.40` |
+
+::: {.callout-tip title="💡 Pista"}
+Es un problema de **ciclos anidados**: un ciclo externo para los atletas y uno interno para las pesadas. ¿En cuál de los dos debe reiniciar en cero el acumulador de pesos? Formatee con `:.2f` para evitar imprecisiones binarias de punto flotante.
+:::
+
+**3.5** Se tienen `N` registros de vehículos, cada uno con tipo (`1`: carro; `2`: moto; `3`: bus), combustible (`1`: gasolina; `2`: diésel; `3`: eléctrico) y antigüedad (en años). Haga un algoritmo que obtenga: (1) número de carros eléctricos, (2) total de vehículos a gasolina, (3) motos diésel con menos de 5 años, (4) buses eléctricos, (5) total de vehículos diésel, y (6) motos a gasolina con menos de 10 años.
+
+| Tipo | Combustible | Antigüedad |
+|---|---|---|
+| `1` | `3` | `2` |
+| `3` | `3` | `8` |
+| `2` | `2` | `3` |
+| `2` | `1` | `12` |
+| `1` | `1` | `1` |
+| `3` | `2` | `6` |
+| `2` | `1` | `7` |
+
+Resultado esperado, en el orden de la lista: `1`, `3`, `1`, `1`, `2`, `1`.
+
+---
+
+## 4. Centinela, validación y búsqueda de extremos
+
+**4.1** Yabe Online Auctions requiere que sus vendedores publiquen los artículos para la venta por un periodo de seis semanas, durante el cual el precio de cualquier artículo no vendido baja 12 % cada semana. Diseñe una aplicación que permita introducir precios hasta que se introduzca un valor centinela apropiado y muestre el precio de cada artículo de la semana uno a la seis.
+
+| Precio inicial | Semanas 1 a 6 |
+|---|---|
+| `10` | `10.00, 8.80, 7.74, 6.81, 6.00, 5.28` |
+| `25` | `25.00, 22.00, 19.36, 17.04, 14.99, 13.19` |
+
+*Pregunta para pensar:* ¿qué valor centinela es apropiado para un precio? ¿Por qué `0` o un número negativo sirven y `10` no?
+
+**4.2** Diseñe un programa para la Hollywood Movie Rating Guide donde cada cliente introduce un valor de `0` a `4` estrellas. Si un usuario introduce un valor fuera de rango, se le vuelve a pedir hasta que ingrese un valor válido. El programa se ejecuta continuamente hasta que el gerente introduce un número negativo para salir y despliega la calificación promedio de la película.
+
+| Valores introducidos (en orden) | Salida esperada |
+|---|---|
+| `4, 3, 7, 2, -1` | El `7` se rechaza y se vuelve a pedir; promedio `3.00` |
+| `-1` | Mensaje indicando que no hubo calificaciones |
+
+::: {.callout-tip title="💡 Pista"}
+Hay **dos** ciclos: uno externo controlado por el centinela (número negativo) y uno interno de validación (valores mayores que `4`). ¿Cuál condición se revisa primero?
+:::
+
+**4.3** Un restaurante paga a sus meseros una comisión del 7 % sobre toda venta más otra según el tipo de venta: 15 % contado (`1`), 10 % cheque (`2`) y 5 % tarjeta (`3`). Por cada venta se lee identificación del mesero (`1, 2, 3`), tipo de venta y cuantía, hasta introducir `0` como identificación del mesero. Obtenga el total a pagar a cada uno de los tres meseros.
+
+| Mesero | Tipo | Cuantía |
+|---|---|---|
+| `1` | `1` | `100000` |
+| `2` | `3` | `200000` |
+| `1` | `2` | `50000` |
+| `3` | `1` | `80000` |
+| `0` | — | — |
+
+Resultado esperado: mesero 1 \$30.500, mesero 2 \$24.000, mesero 3 \$17.600.
+
+**4.4** Una empresa tiene un número variable de empleados, cada uno con código, nombre, número de hijos, salario por hora y horas trabajadas en el mes. El devengado es `salario_hora * horas`. La retención es:
+
+- Más de `6` hijos: sin retención.
+- Devengado menor de \$300.000 (y `6` hijos o menos): porcentaje igual a `(6 - hijos) / 2`.
+- Devengado mayor o igual a \$300.000 (y `6` hijos o menos): si tiene menos de `3` hijos, `3 %`; si tiene `3` hijos o más, porcentaje igual a `10 / hijos`.
+
+El subsidio por cada hijo es de \$1.200. Muestre para cada empleado: código, nombre, devengado, retención, subsidio y total a pagar (`devengado - retención + subsidio`), leyendo hasta que el código sea `0`.
+
+| Código | Nombre | Hijos | Salario/hora | Horas | Devengado | Retención | Subsidio | Total |
+|---|---|---|---|---|---|---|---|---|
+| `1` | Ana | `2` | `2000` | `100` | `200000` | `4000` (2 %) | `2400` | `198400` |
+| `2` | Luis | `4` | `5000` | `160` | `800000` | `20000` (2.5 %) | `4800` | `784800` |
+| `3` | Marta | `0` | `4000` | `100` | `400000` | `12000` (3 %) | `0` | `388000` |
+| `4` | Pedro | `7` | `1500` | `100` | `150000` | `0` (0 %) | `8400` | `158400` |
+
+**4.5** Cuando la CENTRAL recibe una llamada, se informa la ubicación de la emergencia mediante coordenadas `(x, y)` y las coordenadas de las `N` ambulancias en servicio. Elabore un algoritmo que informe las coordenadas de la ambulancia más cercana al punto de emergencia usando $d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$ (calcule la raíz cuadrada con `** 0.5`).
+
+| Emergencia | Ambulancias | Más cercana |
+|---|---|---|
+| `(3, 4)` | `(0, 0), (5, 5), (2, 3), (10, 1)` | `(2, 3)`, a una distancia de `1.41` |
+
+*Pregunta extra:* ¿hace falta calcular la raíz cuadrada para saber cuál ambulancia está más cerca?
+
+**4.6** Se tienen `N` registros, cada uno con 4 longitudes de patas de una mesa. Determine si cada registro permite fabricar una mesa no coja de cuatro patas (las 4 iguales), o en su defecto de tres patas (al menos 3 iguales), y muestre el número de mesas de 4 y de 3 patas junto con el total de patas sobrantes.
+
+| Registro | Resultado | Patas sobrantes |
+|---|---|---|
+| `70, 70, 70, 70` | Mesa de 4 patas | `0` |
+| `70, 70, 70, 68` | Mesa de 3 patas | `1` |
+| `70, 68, 66, 70` | Ninguna mesa | `4` |
+| `65, 70, 65, 65` | Mesa de 3 patas | `1` |
+
+Resultado esperado: `1` mesa de cuatro patas, `2` mesas de tres patas y `6` patas sobrantes.
+
+**4.7** Para cada uno de `N` estudiantes se tiene la nota obtenida en una materia. Obtenga la nota máxima, la nota mínima, cuántos ganaron y cuántos perdieron (se gana con `3,0` o más).
+
+| Notas | Máxima | Mínima | Ganaron | Perdieron |
+|---|---|---|---|---|
+| `3.5, 4.8, 2.0, 3.0` | `4.8` | `2.0` | `3` | `1` |
+
+*Para explorar por su cuenta:* modifique el ejercicio 4.2 para que cada usuario tenga máximo **tres intentos** para introducir una calificación válida antes de pasar al siguiente usuario.
+
+---
+
+## 5. Series y sucesiones
+
+**5.1** Escriba un algoritmo que lea un entero `N` y calcule el resultado de la serie:
+
+$$
+1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \cdots \pm \frac{1}{N}
+$$
+
+| `N` | Resultado |
+|---|---|
+| `1` | `1.000000` |
+| `2` | `0.500000` |
+| `4` | `0.583333` |
+| `5` | `0.783333` |
+
+**5.2** Imprima los términos de la siguiente serie y obtenga su suma:
+
+$$
+2,\ 5,\ 7,\ 10,\ 12,\ 15,\ 17,\ \ldots,\ 1800
+$$
+
+Resultado esperado: la serie tiene `720` términos y su suma es `648720`.
+
+::: {.callout-tip title="💡 Pista"}
+Observe cuánto se suma para pasar de un término al siguiente (`+3`, `+2`, `+3`, `+2`, ...). Una bandera booleana alternada con `not` (ver [Semana 5](../semanas/semana-05/notas.qmd)) resuelve este patrón de forma muy limpia.
+:::
+
+**5.3** Cierta sucesión parte de `0, 1, 1` y cada término nuevo se forma sumando los **tres** anteriores:
+
+$$
+0,\ 1,\ 1,\ 2,\ 4,\ 7,\ 13,\ 24,\ \ldots
+$$
+
+Genere y muestre los primeros `N` términos de la sucesión.
+
+| `N` | Salida |
+|---|---|
+| `1` | `0` |
+| `3` | `0 1 1` |
+| `10` | `0 1 1 2 4 7 13 24 44 81` |
+
+**5.4** Dado un valor real `x`, determine la suma de los `N` primeros términos de la serie:
+
+$$
+f(x) = \frac{x}{2!} + \frac{2x^2}{4!} + \frac{3x^3}{6!} + \frac{4x^4}{8!} + \frac{5x^5}{10!} + \cdots
+$$
+
+| `x` | `N` | Resultado |
+|---|---|---|
+| `1` | `1` | `0.500000` |
+| `1` | `3` | `0.587500` |
+| `2` | `4` | `1.368254` |
+
+**5.5** El seno de un ángulo `x` (en radianes) puede calcularse aproximadamente sumando los `N` primeros términos de la serie:
+
+$$
+\mathrm{sen}(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots
+$$
+
+| `x` | `N` | Resultado |
+|---|---|---|
+| `0.5236` ($\approx \pi/6$) | `3` | `0.500003` |
+| `1` | `4` | `0.841468` |
+| `3` | `3` | `0.525000` |
+| `3` | `8` | `0.141120` |
+
+*Pregunta para pensar:* el seno de 3 radianes es aproximadamente `0.141120`. ¿Por qué con `x = 3` y `N = 3` el resultado está tan lejos, mientras que con `x = 1` y `N = 4` ya está tan cerca?
+
+```{pyodide}
+# Espacio libre de práctica en Python para las Secciones 3, 4 y 5 (Ciclos y series)
+
+```
+
+---
+
+## Fuentes de los ejercicios
+
+| Ejercicio(s) | Fuente |
+|---|---|
+| 1.1, 1.3 y 1.4 (códigos 1–3 y 10–19) | Agregados para este taller |
+| 1.2 (códigos 4–9) | Taller de ciclos previo del docente del curso |
+| 2.1 – 2.9, 2.11 | Oviedo, cap. 4, ejercicios propuestos 32, 34, 25, 26, 29, 30, 31, 36, 37 y 35 |
+| 2.10 | Oviedo, cap. 4, ejercicio propuesto 33 (adaptado al curso) |
+| 2 — Para explorar | Oviedo, cap. 4, ejercicio resuelto N.º 15 |
+| 3.1 – 3.5 | Oviedo, cap. 5 (ejercicios 61, 69, 79, resuelto 26) y cap. 6 (103 adaptado) |
+| 4.1, 4.2 y 4 — Para explorar | Farrell, cap. 5 «Creación de ciclos», ejercicios 9 y 13 (a y b) |
+| 4.3 – 4.6 | Oviedo, cap. 5, ejercicios propuestos 78, 60, 47 y 59 |
+| 4.7, 5.1, 5.2 | Taller de ciclos previo del docente del curso |
+| 5.3, 5.4, 5.5 | Oviedo, cap. 5 (ejercicios 74 y 56) y cap. 6 (ejercicio 110) |
+
+---
+
+## Anexo: Referencia rápida (pseudocódigo y Python)
+
+Para la evaluación parcial puede consultar la hoja de referencia [Real Python Pocket Reference (PDF)](../semanas/semana-08/recursos/python-cheatsheet.pdf){target="_blank"} junto con las tablas de equivalencias del [Anexo del Laboratorio 3](../semanas/semana-08/laboratorio.qmd#anexo-equivalencias-entre-pseudocódigo-y-python) y el [Anexo del Taller 1](taller-01-secuenciales.qmd).
+
+### A.4 Estructuras repetitivas y A.5 Patrones frecuentes
+
+| Patrón | Pseudocódigo | Python |
+|---|---|---|
+| **Contador y acumulador** con `N` datos | `cnt = 0; suma = 0`<br>`Para (i = 1, N, 1) Haga`<br>&nbsp;&nbsp;`Leer(nota)`<br>&nbsp;&nbsp;`suma = suma + nota`<br>&nbsp;&nbsp;`Si (nota >= 3.0) Entonces cnt = cnt + 1 Fin_Si`<br>`Fin_Para` | `cnt = 0; suma = 0`<br>`for i in range(1, N + 1):`<br>&nbsp;&nbsp;&nbsp;&nbsp;`nota = float(input("Nota: "))`<br>&nbsp;&nbsp;&nbsp;&nbsp;`suma += nota`<br>&nbsp;&nbsp;&nbsp;&nbsp;`if nota >= 3.0: cnt += 1` |
+| **Centinela** | `Leer(nota)`<br>`Mientras (nota != -1) Haga`<br>&nbsp;&nbsp;`...`<br>&nbsp;&nbsp;`Leer(nota)`<br>`Fin_Mientras` | `nota = float(input("Nota (-1 salir): "))`<br>`while nota != -1:`<br>&nbsp;&nbsp;&nbsp;&nbsp;`...`<br>&nbsp;&nbsp;&nbsp;&nbsp;`nota = float(input("Nota (-1 salir): "))` |
+| **Validación** | `Leer(nota)`<br>`Mientras (nota < 0 o nota > 5) Haga`<br>&nbsp;&nbsp;`Leer(nota)`<br>`Fin_Mientras` | `nota = float(input("Nota: "))`<br>`while nota < 0 or nota > 5:`<br>&nbsp;&nbsp;&nbsp;&nbsp;`nota = float(input("Nota: "))` |
+| **Bandera / Ruptura** | `encontrado = Falso`<br>`Para (i = 1, N, 1) Haga`<br>&nbsp;&nbsp;`Leer(num)`<br>&nbsp;&nbsp;`Si (num == 0) Entonces encontrado = Verdadero; Romper Fin_Si`<br>`Fin_Para` | `encontrado = False`<br>`for i in range(1, N + 1):`<br>&nbsp;&nbsp;&nbsp;&nbsp;`num = int(input("Número: "))`<br>&nbsp;&nbsp;&nbsp;&nbsp;`if num == 0:`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`encontrado = True`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`break` |
+| **Búsqueda de extremos** | `Leer(nota); mayor = nota; menor = nota`<br>`Para (i = 2, N, 1) Haga`<br>&nbsp;&nbsp;`Leer(nota)`<br>&nbsp;&nbsp;`Si (nota > mayor) Entonces mayor = nota Fin_Si`<br>&nbsp;&nbsp;`Si (nota < menor) Entonces menor = nota Fin_Si`<br>`Fin_Para` | `nota = float(input("Nota: "))`<br>`mayor = menor = nota`<br>`for i in range(2, N + 1):`<br>&nbsp;&nbsp;&nbsp;&nbsp;`nota = float(input("Nota: "))`<br>&nbsp;&nbsp;&nbsp;&nbsp;`if nota > mayor: mayor = nota`<br>&nbsp;&nbsp;&nbsp;&nbsp;`if nota < menor: menor = nota` |
+
+### A.6 ¿Qué estrategia de ciclo usar?
+
+| Situación | Estrategia | Condición típica |
+|---|---|---|
+| Se conoce de antemano el número de datos (`N`) | Contador | `for i in range(1, N + 1):` o `while i <= N:` |
+| No se conoce cuántos datos llegarán | Centinela | `while dato != -1:` |
+| Se repite hasta que ocurra un evento | Bandera o `break` | `while not encontrado:` o `break` |
+| Se solicita un dato hasta que sea válido | Validación | `while dato < min or dato > max:` |
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para adaptar y estructurar este taller en formato web interactivo a partir del material base del curso bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::
