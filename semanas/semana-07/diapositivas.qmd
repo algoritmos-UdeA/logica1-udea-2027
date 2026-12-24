@@ -1,0 +1,39 @@
+---
+title: "Diapositivas · Semana 7"
+subtitle: "Ciclo Para (for), secuencias, series, extremos y continue"
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+En esta página puede visualizar la presentación del tema de **ciclo `Para` (`for`)** y descargar los scripts completos con `input()` correspondientes a esta semana.
+
+::: {.callout-note title="Alcance de esta presentación (Semanas 7 y 8)"}
+Esta presentación abarca el cierre de las estructuras repetitivas:
+
+- **Semana 7 (esta semana):** estructura `Para` / `for`, función `range()`, secuencias, Ejemplos 1 a 9 (alternancia de signos, notas, divisores, primalidad, Fibonacci, búsqueda de extremos y `continue`).
+- **Semana 8:** **ciclos anidados** (patrones geométricos, series con factorial, conteo de primos hasta un límite y ejercicios integradores).
+:::
+
+## Presentación: Ciclo `Para` (`for`)
+
+```{=html}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe class="slide-frame" src="diapositivas/clase-08.pdf" title="Diapositivas: Ciclo Para (for)"></iframe>
+</div>
+```
+
+[Abrir PDF en pantalla completa](diapositivas/clase-08.pdf){.btn .btn-primary .btn-sm target="_blank"}
+[Descargar PDF](diapositivas/clase-08.pdf){.btn .btn-outline-secondary .btn-sm download=""}
+
+## Código de ejemplo descargable (con `input()`)
+
+- [alternante_para.py](codigo/alternante_para.py){download=""} — Secuencia descendente con signo alternante usando `range(n, 0, -1)`.
+- [serie_matematica.py](codigo/serie_matematica.py){download=""} — Suma de los primeros `N` términos de $s = \sum_{i=0}^{N-1} (i + 1) x^i$.
+- [divisores.py](codigo/divisores.py){download=""} — Listado y conteo completo de divisores de un entero positivo optimizado hasta `num // 2`.
+- [primalidad.py](codigo/primalidad.py){download=""} — Verificación de primalidad con bandera booleana y ruptura anticipada (`break`).
+- [fibonacci.py](codigo/fibonacci.py){download=""} — Primeros `N` términos de la sucesión de Fibonacci con validación `N <= 0`.
+- [notas_extremos_continue.py](codigo/notas_extremos_continue.py){download=""} — Estadísticas de notas con descarte de valores fuera de rango (`continue`) y búsqueda de nota mínima y máxima.
+
+::: {.callout-tip title="Visualización en dispositivos móviles"}
+Si su navegador móvil no incrusta documentos PDF en la página, utilice los botones **Abrir PDF en pantalla completa** o **Descargar PDF**.
+:::

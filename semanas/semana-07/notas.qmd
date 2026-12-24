@@ -1,11 +1,911 @@
 ---
-title: "Notas de clase: Ciclo Para (for), series, divisores, primos y extremos"
-subtitle: "Semana 7 · Bloque 2 · Control de flujo"
+title: "Notas de clase: Ciclo Para (for), series, extremos y continue"
+subtitle: "Semana 7 · Bloque 2: Control de flujo"
 format: live-html
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-warning title="En preparación"}
-Este capítulo del texto guía correspondiente a la **Semana 7** se encuentra en proceso de migración. Próximamente incluirá explicaciones paso a paso, diagramas, ejemplos ejecutables en Python y ejercicios de comprobación.
+::: {.callout-warning title="En revisión"}
+Este capítulo del texto guía consolida las diapositivas, diagramas de flujo y ejemplos sobre el ciclo `Para` / `for`, series matemáticas, divisores, primalidad, Fibonacci, búsqueda de extremos y `continue` con apoyo de inteligencia artificial; se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-note title="Cómo estudiar estas notas"}
+En cada ejemplo observará primero el **diagrama de flujo** completo (haga clic sobre cualquier figura para ampliarla) y, a continuación, pestañas con la comparación **Pseudocódigo ↔ Python completo (con `input()`)** lado a lado y un editor `{pyodide}` para experimentar en el navegador (ambos con acceso directo a **🔎 Ver paso a paso en Python Tutor**).
+:::
+
+## Objetivos de aprendizaje
+
+Al finalizar el estudio de este capítulo, usted estará en capacidad de:
+
+- Utilizar el ciclo **`Para` / `for`** junto con `range()` en recorridos crecientes y decrecientes, evitando errores por límite excluido.
+- Derivar el **término general** de una serie matemática e implementarlo mediante un acumulador.
+- Construir algoritmos eficientes de **divisores** y **primalidad** combinando `for`, contadores, banderas y `break`.
+- Actualizar correctamente **múltiples variables de estado** en sucesiones recurrentes como **Fibonacci**.
+- Implementar la **búsqueda de extremos (máximo y mínimo)** y filtrar entradas inválidas mediante **`Continuar` / `continue`**.
+
+---
+
+## 1. El ciclo `Para` / `for` y la función `range()`
+
+En la Semana 5 todos los ciclos con número de iteraciones conocido repetían tres líneas idénticas: inicializar una variable de control antes del `while`, verificarla en la condición y actualizarla al final del cuerpo. El ciclo **`Para` / `for`** agrupa esas tres responsabilidades en una **única cabecera automática**, reduciendo el riesgo de olvidar la actualización y provocar ciclos infinitos.
+
+![Símbolo hexagonal del ciclo Para en diagramas de flujo: variable de control, valor inicial, límite final y paso.](img/ciclo_para.png){.diagrama width="44%" fig-align="center"}
+
+Observe la equivalencia entre las tres representaciones del curso:
+
+| Representación | Sintaxis general | Ejemplo (del `1` al `10` de `1` en `1`) |
+|---|---|---|
+| **Diagrama de flujo** | Hexágono `vc = inicio, fin, paso` | `i = 1, 10, 1` |
+| **Pseudocódigo** | `Para (vc = inicio, fin, paso) Haga ... Fin_Para` | `Para (i = 1, 10, 1) Haga ... Fin_Para` |
+| **Python** | `for vc in range(inicio, limite, paso):` | `for i in range(1, 11, 1):` |
+
+::: {.callout-important title="📏 Convención del curso y detalle crítico de `range()`"}
+1. **En pseudocódigo**, `Para (vc = inicio, fin, paso)` **incluye** el extremo `fin`.
+2. **En Python**, `range(inicio, limite, paso)` **excluye** el segundo argumento (`limite`):
+   - Con **paso positivo**, para llegar hasta `fin` inclusive se escribe `range(inicio, fin + 1, paso)` (si `paso` es `1`, puede omitirse; si `inicio` es `0`, basta `range(N)` para generar `0, 1, ..., N - 1`).
+   - Con **paso negativo**, para bajar desde `N` hasta `1` inclusive se escribe **`range(N, 0, -1)`** (es decir, `fin - 1 = 1 - 1 = 0`), **no** `range(N, 1, -1)` (que se detendría en `2`).
+:::
+
+::: {.callout-tip title="🐍 Propio de Python: `for` recorre secuencias"}
+A diferencia de lenguajes como C o Java, el `for` de Python recorre elemento por elemento cualquier **secuencia** (una colección ordenada). En esta etapa del curso se trabaja principalmente con secuencias numéricas generadas por `range()`, aunque la misma sintaxis también recorre cadenas de caracteres (`for letra in "UdeA":`). Más adelante (Semana 11) se aplicará también sobre arreglos.
+:::
+
+### Ejemplo 1: Secuencia alternante descendente con `range()` negativo
+
+Retomando el problema de la Semana 5 (*imprimir desde `n` hasta `1` alternando el signo, p. ej. `6 -5 4 -3 2 -1`*), el ciclo `Para` con paso `-1` elimina la actualización manual `num = num - 1`.
+
+#### Diagrama de flujo
+
+![Secuencia alternante descendente con ciclo Para (num = N, 1, -1) y fórmula (-1)**i.](img/alternante_para.png){.diagrama width="40%" fig-align="center"}
+
+#### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Pseudocódigo ↔ Python completo (con `input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    i = 0
+    Leer(n)
+    Para (num = n, 1, -1) Haga
+        Escribir(((-1) ** i) * num)
+        i = i + 1
+    Fin_Para
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+n = int(input("Ingrese un número entero positivo: "))
+i = 0
+
+for num in range(n, 0, -1):
+    print(((-1) ** i) * num, end=" ")
+    i += 1
+print()
+```
+:::
+
+::::
+
+Descargue el script local: [alternante_para.py](codigo/alternante_para.py){download=""}.
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+# Equivalente a: n = int(input("Ingrese un número entero positivo: "))
+n = 6
+i = 0
+
+for num in range(n, 0, -1):
+    print(((-1) ** i) * num, end=" ")
+    i += 1
+print()
+```
+
+:::
+
+---
+
+## 2. Series matemáticas: del término general al ciclo `for`
+
+Una de las aplicaciones más frecuentes del ciclo `Para` en ingeniería es evaluar la suma de los primeros `N` términos de una **serie matemática**. La clave no está en el ciclo en sí, sino en identificar primero el **término general** en función de la posición `i`.
+
+> **Enunciado:** escriba un programa que lea la cantidad de términos `N` y un número real `x`, y calcule la suma de los primeros `N` términos de la serie:
+
+$$
+s = 1 + 2x + 3x^2 + 4x^3 + \cdots + N x^{N-1}
+$$
+
+Además de la suma final `s`, muestre para cada término su posición `i`, la potencia $x^i$, el coeficiente y el valor del término.
+
+### Paso 1: Descomponer la serie para hallar el término general
+
+Numerando las posiciones desde `i = 0` hasta `N - 1` (exactamente los valores que genera `range(N)`):
+
+| Término | Posición `i` | Coeficiente (`i + 1`) | Potencia de `x` | Término $t_i$ |
+|---|---:|---:|---|---|
+| $1$ | `0` | `1` | $x^0 = 1$ | $1 \cdot x^0 = 1$ |
+| $2x$ | `1` | `2` | $x^1$ | $2 \cdot x^1$ |
+| $3x^2$ | `2` | `3` | $x^2$ | $3 \cdot x^2$ |
+| $4x^3$ | `3` | `4` | $x^3$ | $4 \cdot x^3$ |
+| $N x^{N-1}$ | `N - 1` | `N` | $x^{N-1}$ | $(i + 1) x^i$ |
+
+Así, la serie completa queda expresada en forma cerrada como:
+
+$$
+s = \sum_{i=0}^{N-1} (i + 1)x^i
+$$
+
+Note que el primer término (`1`) no requiere ningún caso especial: cuando `i = 0`, $(0 + 1) x^0 = 1 \cdot 1 = 1$.
+
+### Diagrama de flujo
+
+```{mermaid}
+flowchart TD
+    Start(["Inicio"]) --> Init["s = 0<br/>coef = 1<br/>Leer(N), Leer(x)"]
+    Init --> Loop{{"Para i = 0, N - 1, 1"}}
+    Loop -- "Sí" --> Term["term = coef * (x ** i)<br/>Escribir(i, x**i, coef, term)<br/>s = s + term<br/>coef = coef + 1"]
+    Term --> Loop
+    Loop -- "No" --> Out["Escribir(s)"]
+    Out --> End(["Fin"])
+```
+
+### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Pseudocódigo ↔ Python completo (con `input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    s = 0
+    coef = 1
+    Leer(N)
+    Leer(x)
+    Para (i = 0, N - 1, 1) Haga
+        term = coef * (x ** i)
+        Escribir(i, x ** i, coef, term)
+        s = s + term
+        coef = coef + 1
+    Fin_Para
+    Escribir("s =", s)
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+s = 0.0
+coef = 1
+
+N = int(input("Digite la cantidad de términos N: "))
+x = float(input("Digite el valor real de x: "))
+
+for i in range(N):
+    term = coef * (x ** i)
+    print(f"i = {i}; x**i = {x ** i:.4f}, coef = {coef}, term = {term:.4f}")
+    s += term
+    coef += 1
+
+print(f"s = {s:.4f}")
+```
+:::
+
+::::
+
+*Observación:* como `coef` siempre vale `i + 1`, también es completamente equivalente prescindir del contador `coef` y calcular directamente `term = (i + 1) * (x ** i)`. Descargar: [serie_matematica.py](codigo/serie_matematica.py){download=""}.
+
+#### Probar aquí en el navegador
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Pruebe primero con `N = 4, x = 2.0` (debe dar `49.0`). Luego pruebe `N = 4, x = 1.0` (se convierte en la suma `1 + 2 + 3 + 4 = 10.0`), `N = 4, x = -1.0` (`1 - 2 + 3 - 4 = -2.0`), `N = 5, x = 0.5` (`3.5625`) y `N = 0, x = 3.0` (`0.0`).
+:::
+
+```{pyodide}
+s = 0.0
+coef = 1
+
+# Equivalente a leer N y x con input()
+N = 4
+x = 2.0
+
+for i in range(N):
+    term = coef * (x ** i)
+    print(f"i = {i}; x**i = {x ** i:.4f}, coef = {coef}, term = {term:.4f}")
+    s += term
+    coef += 1
+
+print(f"s = {s:.4f}")
+```
+
+:::
+
+#### Prueba de escritorio para `N = 4`, `x = 2`
+
+| `i` | `coef` (usado) | `x ** i` | `term` | `s` acumulada |
+|---:|---:|---:|---:|---:|
+| Inicio | `1` | — | — | `0.0` |
+| `0` | `1` | `1.0` | `1.0` | `1.0` |
+| `1` | `2` | `2.0` | `4.0` | `5.0` |
+| `2` | `3` | `4.0` | `12.0` | `17.0` |
+| `3` | `4` | `8.0` | `32.0` | **`49.0`** |
+
+---
+
+## 3. Conteo condicional y ruptura: divisores y primalidad
+
+### Ejemplo 3: Divisores de un entero positivo
+
+> **Enunciado:** dado un entero positivo `num`, muestre todos sus divisores positivos e indique cuántos tiene en total.
+
+Un número entero `i` divide exactamente a `num` cuando el residuo es cero (`num % i == 0`). Además, ningún divisor propio de `num` puede superar su mitad (`num // 2`): por eso basta recorrer `1` hasta `num // 2` y agregar finalmente al propio `num` (que siempre es divisor de sí mismo), ahorrando la mitad de las iteraciones.
+
+#### Diagrama de flujo
+
+![Recorrido optimizado hasta num // 2 para detectar divisores propios mediante el operador módulo.](img/divisores_para.png){.diagrama width="54%" fig-align="center"}
+
+::: {.callout-note title="Aclaración sobre el diagrama"}
+El diagrama muestra el ciclo optimizado `i = 1, num // 2, 1`, que enumera todos los **divisores propios** de `num`. Para reportar el conjunto completo de divisores positivos (incluyendo a `num` mismo, por ejemplo `12` como divisor de `12`), en el código inferior se suma y se imprime `num` justo al salir del ciclo.
+:::
+
+#### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Pseudocódigo ↔ Python completo (con `input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    Leer(num)
+    num_divisores = 0
+    Para (i = 1, num // 2, 1) Haga
+        Si (num % i == 0) Entonces
+            num_divisores = num_divisores + 1
+            Escribir(i)
+        Fin_Si
+    Fin_Para
+    num_divisores = num_divisores + 1
+    Escribir(num)
+    Escribir("Total:", num_divisores)
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+num = int(input("Ingrese un número entero positivo: "))
+
+if num <= 0:
+    print("Debe ingresar un entero positivo.")
+else:
+    num_divisores = 0
+    for i in range(1, num // 2 + 1):
+        if num % i == 0:
+            num_divisores += 1
+            print(f"{i} es divisor de {num}")
+    num_divisores += 1
+    print(f"{num} es divisor de {num}")
+    print(f"Total de divisores de {num}: {num_divisores}")
+```
+:::
+
+::::
+
+Descargue el script local: [divisores.py](codigo/divisores.py){download=""}.
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+# Equivalente a: num = int(input("Ingrese un número entero positivo: "))
+num = 12
+
+num_divisores = 0
+for i in range(1, num // 2 + 1):
+    if num % i == 0:
+        num_divisores += 1
+        print(f"{i} es divisor de {num}")
+
+num_divisores += 1
+print(f"{num} es divisor de {num}")
+print(f"Total de divisores de {num}: {num_divisores}")
+```
+
+:::
+
+---
+
+### Ejemplo 4: ¿Es primo? Conteo de divisores frente a bandera + `break`
+
+> **Enunciado:** determine si un número entero `num` es primo (un entero mayor o igual que `2` que únicamente es divisible por `1` y por sí mismo).
+
+Existen dos estrategias clásicas:
+
+1. **Contando divisores:** recorrer de `1` a `num` contando divisores y verificar `num_divisores == 2`. Funciona, pero siempre hace las `num` vueltas completas, incluso cuando `num` es par como `1.000.000`.
+2. **Bandera + ruptura anticipada (`break`):** asumir `es_primo = True` (para `num >= 2`), probar posibles divisores desde `2` hasta `num // 2`, y **en el primer divisor que aparezca** marcar `es_primo = False` y ejecutar `break`.
+
+::: {.callout-warning title="⚠️ Error frecuente en primalidad"}
+Al optimizar el recorrido hasta `num // 2`, existen dos trampas habituales:
+
+1. **Olvidar que `0` y `1` no son primos:** si no se verifica `num < 2` antes del ciclo, `range(2, num // 2 + 1)` queda vacío y `es_primo` permanece erróneamente en `True`.
+2. **Confundir el umbral de conteo:** si se cuenta en `1 .. num // 2` (sin incluir a `num`), un número primo tiene exactamente **`1`** divisor en ese intervalo (el `1`), no `2`. Comparar `num_divisores > 2` sobre `1 .. num // 2` clasificaría erróneamente a `4` (divisores `1, 2`) y a `9` (divisores `1, 3`) como primos.
+:::
+
+#### Diagrama de flujo (bandera + `Romper`)
+
+![Verificación de primalidad con bandera es_primo y ruptura anticipada al encontrar el primer divisor.](img/primo_bandera.png){.diagrama width="54%" fig-align="center"}
+
+#### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Pseudocódigo ↔ Python completo (con `input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo (bandera + `Romper`)**
+
+```text
+Inicio
+    Leer(num)
+    Si (num < 2) Entonces
+        es_primo = Falso
+    Sino
+        es_primo = Verdadero
+        Para (i = 2, num // 2, 1) Haga
+            Si (num % i == 0) Entonces
+                es_primo = Falso
+                Romper
+            Fin_Si
+        Fin_Para
+    Fin_Si
+    Si (es_primo) Entonces
+        Escribir(num, "es primo")
+    Sino
+        Escribir(num, "no es primo")
+    Fin_Si
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+num = int(input("Ingrese un número entero: "))
+
+if num < 2:
+    es_primo = False
+else:
+    es_primo = True
+    for i in range(2, num // 2 + 1):
+        if num % i == 0:
+            es_primo = False
+            break
+
+if es_primo:
+    print(f"{num} es primo")
+else:
+    print(f"{num} no es primo")
+```
+:::
+
+::::
+
+Descargue el script local: [primalidad.py](codigo/primalidad.py){download=""}.
+
+#### Probar aquí en el navegador (midiendo iteraciones)
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Pruebe con `num = 1000`, `num = 97`, `num = 9`, `num = 4`, `num = 2` y `num = 1`. Compare cuántas vueltas realiza el conteo completo frente a la versión con bandera y `break`.
+:::
+
+```{pyodide}
+# Equivalente a: num = int(input("Ingrese un número entero: "))
+num = 1000
+
+# Estrategia 1: contar todos los divisores de 1 a num
+vueltas_conteo = 0
+num_divisores = 0
+for i in range(1, num + 1):
+    vueltas_conteo += 1
+    if num % i == 0:
+        num_divisores += 1
+primo_v1 = (num_divisores == 2)
+
+# Estrategia 2: bandera + break en [2, num // 2]
+vueltas_break = 0
+if num < 2:
+    primo_v2 = False
+else:
+    primo_v2 = True
+    for i in range(2, num // 2 + 1):
+        vueltas_break += 1
+        if num % i == 0:
+            primo_v2 = False
+            break
+
+print(f"Número {num}: ¿es primo? -> {primo_v2}")
+print(f"Vueltas contando 1..num: {vueltas_conteo}")
+print(f"Vueltas con bandera+break: {vueltas_break}")
+```
+
+:::
+
+---
+
+## 4. Múltiples variables de estado: sucesión de Fibonacci
+
+> **Enunciado:** lea un entero positivo `N` e imprima los primeros `N` términos de la sucesión de Fibonacci: $0, 1, 1, 2, 3, 5, 8, 13, \dots$, donde cada término a partir del tercero es la suma de los dos anteriores.
+
+A diferencia de una suma acumulada, aquí el ciclo necesita **recordar los dos últimos valores** (`n0` y `n1`), calcular el siguiente (`n2 = n0 + n1`) y luego **rotar** ambos estados para la siguiente iteración:
+
+1. `n0 = n1` *(el segundo pasa a ser el primero)*.
+2. `n1 = n2` *(el nuevo pasa a ser el segundo)*.
+
+::: {.callout-warning title="⚠️ Error frecuente: invertir el orden de rotación"}
+Si se escribe `n1 = n2` **antes** que `n0 = n1`, el valor previo de `n1` se sobrescribe y se pierde; entonces `n0` y `n1` terminan iguales a `n2`, produciendo potencias de `2` en lugar de Fibonacci.
+:::
+
+### Diagrama de flujo
+
+![Generación de los primeros N términos de la sucesión de Fibonacci con validación de N <= 0.](img/fibonacci.png){.diagrama width="78%" fig-align="center"}
+
+### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Pseudocódigo ↔ Python completo (con `input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    n0 = 0
+    n1 = 1
+    Leer(N)
+    Si (N <= 0) Entonces
+        Escribir("Error: N debe ser positivo")
+    Sino
+        Si (N == 1) Entonces
+            Escribir(n0)
+        Sino
+            Escribir(n0, n1)
+            Para (i = 3, N, 1) Haga
+                n2 = n0 + n1
+                Escribir(n2)
+                n0 = n1
+                n1 = n2
+            Fin_Para
+        Fin_Si
+    Fin_Si
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+n0 = 0
+n1 = 1
+
+N = int(input("Ingrese la cantidad de términos (positivo): "))
+
+if N <= 0:
+    print("Error: el número de términos debe ser positivo.")
+elif N == 1:
+    print(n0)
+else:
+    print(n0, end=" ")
+    print(n1, end=" ")
+    for i in range(3, N + 1):
+        n2 = n0 + n1
+        print(n2, end=" ")
+        n0 = n1
+        n1 = n2
+    print()
+```
+:::
+
+::::
+
+Descargue el script local: [fibonacci.py](codigo/fibonacci.py){download=""}.
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+n0 = 0
+n1 = 1
+
+# Equivalente a: N = int(input("Ingrese la cantidad de términos (positivo): "))
+N = 8
+
+if N <= 0:
+    print("Error: el número de términos debe ser positivo.")
+elif N == 1:
+    print(n0)
+else:
+    print(n0, end=" ")
+    print(n1, end=" ")
+    for i in range(3, N + 1):
+        n2 = n0 + n1
+        print(n2, end=" ")
+        n0 = n1
+        n1 = n2
+    print()
+```
+
+:::
+
+#### Prueba de escritorio para `N = 6`
+
+Antes del ciclo se imprimen `0` y `1` (`n0 = 0`, `n1 = 1`). El ciclo recorre `i = 3, 4, 5, 6`:
+
+| `i` | `n0` (antes) | `n1` (antes) | `n2 = n0 + n1` (impreso) | `n0` (después) | `n1` (después) |
+|---:|---:|---:|---:|---:|---:|
+| `3` | `0` | `1` | **`1`** | `1` | `1` |
+| `4` | `1` | `1` | **`2`** | `1` | `2` |
+| `5` | `1` | `2` | **`3`** | `2` | `3` |
+| `6` | `2` | `3` | **`5`** | `3` | `5` |
+
+Salida completa: `0 1 1 2 3 5`.
+
+---
+
+## 5. Búsqueda de extremos y la instrucción `continue`
+
+### Patrón de búsqueda de extremos (máximo y mínimo)
+
+A diferencia de un acumulador (que combina todos los valores leídos en una suma o producto), una variable de **extremo** (`maximo` o `minimo`) retiene únicamente el **mejor candidato visto hasta el momento**, actualizándose solo cuando llega un dato que lo supera (para máximo) o que es menor (para mínimo).
+
+Existen dos formas de inicializar `maximo` y `minimo`:
+
+| Estrategia | Cómo se inicializa | Ventaja y limitación |
+|---|---|---|
+| **Opción 1: extremos del dominio** | `minimo = MAXIMO_VALIDO` (`5.0`), `maximo = MINIMO_VALIDO` (`0.0`) | Muy breve, pero **solo sirve si el rango de los datos se conoce con certeza**. |
+| **Opción 2: primer dato válido** | En el primer dato válido (`validos == 0`), `minimo = dato` y `maximo = dato` | **Totalmente general:** funciona con cualquier rango (incluidos números negativos o sin cota conocida). |
+
+### La instrucción `Continuar` / `continue`
+
+Mientras `break` **termina por completo el ciclo**, la instrucción **`continue`** únicamente **descarta el resto de las instrucciones de la iteración actual** y salta inmediatamente a la siguiente vuelta del ciclo.
+
+| Instrucción | Pseudocódigo | Efecto sobre el ciclo |
+|---|---|---|
+| `break` | `Romper` | Abandona el ciclo inmediatamente; continúa después de `Fin_Para` / `Fin_Mientras`. |
+| `continue` | `Continuar` | Salta las líneas restantes de la vuelta actual y pasa al siguiente elemento del ciclo. |
+
+### Ejemplo 5: Notas de un curso con validación (`continue`) y búsqueda de extremos
+
+> **Enunciado:** lea las notas de `N` estudiantes. Si una nota está fuera del rango válido `[0.0, 5.0]`, muéstrele un mensaje de error y **descártela con `continue`** (sin contarla en promedios ni en extremos). Al final, informe los porcentajes de aprobación/reprobación, los promedios y la **nota mínima** y **máxima** entre las notas válidas.
+
+#### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Pseudocódigo ↔ Python completo (con `input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo (Opción 2 + `Continuar`)**
+
+```text
+Inicio
+    NOTA_MINIMA = 3.0
+    MIN_VAL = 0.0
+    MAX_VAL = 5.0
+    aprobadas = 0
+    reprobadas = 0
+    suma_aprob = 0
+    suma_reprob = 0
+    validas = 0
+    Leer(N)
+    Para (i = 1, N, 1) Haga
+        Leer(nota)
+        Si ((nota < MIN_VAL) o (nota > MAX_VAL)) Entonces
+            Escribir("Nota fuera de rango, se descarta")
+            Continuar
+        Fin_Si
+        Si (validas == 0) Entonces
+            nota_max = nota
+            nota_min = nota
+        Sino
+            Si (nota > nota_max) Entonces
+                nota_max = nota
+            Fin_Si
+            Si (nota < nota_min) Entonces
+                nota_min = nota
+            Fin_Si
+        Fin_Si
+        validas = validas + 1
+        Si (nota >= NOTA_MINIMA) Entonces
+            aprobadas = aprobadas + 1
+            suma_aprob = suma_aprob + nota
+        Sino
+            reprobadas = reprobadas + 1
+            suma_reprob = suma_reprob + nota
+        Fin_Si
+    Fin_Para
+    ...
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+NOTA_MINIMA = 3.0
+MINIMO_VALIDO = 0.0
+MAXIMO_VALIDO = 5.0
+
+notas_aprobadas = 0
+notas_reprobadas = 0
+suma_aprobadas = 0.0
+suma_reprobadas = 0.0
+notas_validas = 0
+
+N = int(input("Ingrese el número de estudiantes: "))
+
+for i in range(N):
+    nota = float(input(f"Ingrese la nota del estudiante {i + 1}: "))
+
+    if nota < MINIMO_VALIDO or nota > MAXIMO_VALIDO:
+        print(f"Error: la nota {nota} está fuera de rango; se descarta.")
+        continue
+
+    if notas_validas == 0:
+        nota_maxima = nota
+        nota_minima = nota
+    else:
+        if nota > nota_maxima:
+            nota_maxima = nota
+        if nota < nota_minima:
+            nota_minima = nota
+    notas_validas += 1
+
+    if nota >= NOTA_MINIMA:
+        notas_aprobadas += 1
+        suma_aprobadas += nota
+    else:
+        notas_reprobadas += 1
+        suma_reprobadas += nota
+
+if notas_validas == 0:
+    print("No se registraron notas válidas.")
+else:
+    suma_notas = suma_aprobadas + suma_reprobadas
+    print(f"Aprobaron: {(notas_aprobadas / notas_validas) * 100:.2f}% | "
+          f"Reprobaron: {(notas_reprobadas / notas_validas) * 100:.2f}%")
+    print(f"Promedio general: {suma_notas / notas_validas:.2f}")
+    if notas_aprobadas > 0:
+        print(f"Promedio aprobadas: {suma_aprobadas / notas_aprobadas:.2f}")
+    if notas_reprobadas > 0:
+        print(f"Promedio reprobadas: {suma_reprobadas / notas_reprobadas:.2f}")
+    print(f"Nota mínima: {nota_minima:.2f} | Nota máxima: {nota_maxima:.2f}")
+```
+:::
+
+::::
+
+Descargue el script local: [notas_extremos_continue.py](codigo/notas_extremos_continue.py){download=""}.
+
+#### Probar aquí en el navegador
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Observe las 5 notas simuladas (`-1.0, 4.2, 6.0, 2.8, 4.9`). Como la primera nota (`-1.0`) es inválida y se descarta con `continue`, note por qué usamos `if notas_validas == 0:` en lugar de `if i == 0:` para inicializar `nota_maxima` y `nota_minima`. ¿Qué habría fallado si se hubiera usado `i == 0`?
+:::
+
+```{pyodide}
+NOTA_MINIMA = 3.0
+MINIMO_VALIDO = 0.0
+MAXIMO_VALIDO = 5.0
+
+notas_aprobadas = 0
+notas_reprobadas = 0
+suma_aprobadas = 0.0
+suma_reprobadas = 0.0
+notas_validas = 0
+
+# Simulación de 5 lecturas (con dos notas inválidas: -1.0 y 6.0)
+N = 5
+g1, g2, g3, g4, g5 = -1.0, 4.2, 6.0, 2.8, 4.9
+
+for i in range(N):
+    if i == 0:
+        nota = g1
+    elif i == 1:
+        nota = g2
+    elif i == 2:
+        nota = g3
+    elif i == 3:
+        nota = g4
+    else:
+        nota = g5
+
+    if nota < MINIMO_VALIDO or nota > MAXIMO_VALIDO:
+        print(f"Error: la nota {nota} está fuera de rango; se descarta.")
+        continue
+
+    if notas_validas == 0:
+        nota_maxima = nota
+        nota_minima = nota
+    else:
+        if nota > nota_maxima:
+            nota_maxima = nota
+        if nota < nota_minima:
+            nota_minima = nota
+    notas_validas += 1
+
+    if nota >= NOTA_MINIMA:
+        notas_aprobadas += 1
+        suma_aprobadas += nota
+    else:
+        notas_reprobadas += 1
+        suma_reprobadas += nota
+
+if notas_validas == 0:
+    print("No se registraron notas válidas.")
+else:
+    suma_notas = suma_aprobadas + suma_reprobadas
+    print(f"Notas válidas: {notas_validas}")
+    print(f"Promedio general: {suma_notas / notas_validas:.2f}")
+    print(f"Nota mínima: {nota_minima:.2f} | Nota máxima: {nota_maxima:.2f}")
+```
+
+:::
+
+---
+
+## Verifique su comprensión
+
+Dedique de 3 a 5 minutos a resolver estos tres ejercicios cortos para comprobar si asimiló el ciclo `for`, `range()`, la búsqueda de extremos y `continue`.
+
+### 1. Recorrido con `range()` descendente y `continue` (predicción)
+
+Sin ejecutar código, determine **qué imprime exactamente** el siguiente fragmento:
+
+```python
+for k in range(10, 0, -3):
+    if k == 4:
+        continue
+    print(k, end=" ")
+```
+
+::: {.callout-tip title="Ver respuesta" collapse="true"}
+El programa imprime **`10 7 1`**.
+
+- `range(10, 0, -3)` genera la secuencia `10, 7, 4, 1` (el siguiente valor sería `-2`, que ya no cumple la condición del rango).
+- Cuando `k` vale `4`, la instrucción `continue` salta el `print(k)` de esa iteración y continúa con `k = 1` (a diferencia de `break`, que habría omitido también el `1`).
+:::
+
+### 2. Error clásico al inicializar el mínimo (detecte el error)
+
+Un estudiante escribió este código para encontrar la edad mínima entre las edades positivas `22, 18, 35, 19`, pero el programa siempre imprime `0`. Explique el error y cómo corregirlo:
+
+```python
+minimo = 0
+for i in range(4):
+    if i == 0:
+        edad = 22
+    elif i == 1:
+        edad = 18
+    elif i == 2:
+        edad = 35
+    else:
+        edad = 19
+    if edad < minimo:
+        minimo = edad
+print("Edad mínima:", minimo)
+```
+
+::: {.callout-tip title="Ver explicación" collapse="true"}
+**Error:** `minimo` se inicializó en `0`, un valor más pequeño que todas las edades reales positivas. Como ninguna edad cumple `edad < 0`, la variable nunca se actualiza y permanece en `0`.
+
+**Corrección (Opción 2 — primer dato válido):** inicializar `minimo` con el primer dato leído (`if i == 0: minimo = edad`, y solo comparar `elif edad < minimo:` a partir de la segunda iteración). Así el programa obtiene correctamente `18` sin depender de ninguna cota artificial.
+:::
+
+### 3. Suma filtrada con `for` y `continue` (micro-ejercicio)
+
+Complete el ciclo `for` para recorrer los enteros de `1` hasta `N` (**inclusive**, con `N = 10`), **saltando con `continue` todos los múltiplos de `3`**, y acumular en `suma` los números restantes y en `cont` cuántos se sumaron.
+
+Para `N = 10`, los números sumados son `1, 2, 4, 5, 7, 8, 10`, por lo que `cont = 7` y `suma = 37`.
+
+```{pyodide}
+#| exercise: sem07_filtro_continue
+N = 10
+suma = 0
+cont = 0
+
+for i in range(______):
+    if ______:
+        ______
+    suma += i
+    cont += 1
+
+print(f"Conteo: {cont} | Suma: {suma}")
+```
+
+::: {.hint exercise="sem07_filtro_continue"}
+Para incluir tanto `1` como `N`, utilice `range(1, N + 1)`. Si `i % 3 == 0`, ejecute `continue` para saltar la suma y el conteo en esa vuelta.
+:::
+
+::: {.solution exercise="sem07_filtro_continue"}
+::: {.callout-tip title="Solución de referencia" collapse="true"}
+```{.python .tutor}
+N = 10
+suma = 0
+cont = 0
+
+for i in range(1, N + 1):
+    if i % 3 == 0:
+        continue
+    suma += i
+    cont += 1
+
+print(f"Conteo: {cont} | Suma: {suma}")
+```
+:::
+:::
+
+```{pyodide}
+#| exercise: sem07_filtro_continue
+#| check: true
+try:
+    assert "suma" in globals() and "cont" in globals(), (
+        "Conserve los nombres de variables `suma` y `cont`."
+    )
+    esp_suma = sum(k for k in range(1, N + 1) if k % 3 != 0)
+    esp_cont = sum(1 for k in range(1, N + 1) if k % 3 != 0)
+    assert cont == esp_cont, (
+        f"Para N = {N} se esperaban {esp_cont} números no múltiplos de 3, pero `cont` vale {cont}."
+    )
+    assert suma == esp_suma, (
+        f"Para N = {N} se esperaba `suma = {esp_suma}`, pero se obtuvo {suma}."
+    )
+    feedback = {
+        "correct": True,
+        "message": f"Correcto. Entre 1 y {N} hay {cont} números no múltiplos de 3 y suman {suma}. Pruebe también con N = 15."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para consolidar, corregir y redactar estas notas de clase a partir de las diapositivas y ejemplos base del curso bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
 :::

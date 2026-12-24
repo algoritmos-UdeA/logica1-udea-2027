@@ -89,6 +89,7 @@ website:
               href: semanas/semana-07/index.qmd
               contents:
                 - semanas/semana-07/notas.qmd
+                - semanas/semana-07/diapositivas.qmd
             - section: "Semana 8 · Ciclos anidados"
               href: semanas/semana-08/index.qmd
               contents:

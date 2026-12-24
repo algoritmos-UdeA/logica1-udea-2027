@@ -1,14 +1,63 @@
 ---
-title: "Semana 7 · Ciclo Para (for), series, divisores, primos y extremos"
+title: "Semana 7 · Ciclo Para (for), series, extremos y continue"
 subtitle: "Bloque 2 · Control de flujo"
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-note title="Contenido en migración"}
-El material interactivo de la **Semana 7** se encuentra en proceso de migración y estructuración a formato de texto guía con bloques ejecutables en Pyodide.
+::: {.callout-warning title="En revisión"}
+El contenido de esta semana ha sido consolidado con apoyo de inteligencia artificial a partir del material base del curso y se encuentra pendiente de revisión final por parte del docente.
 :::
+
+## Propósito de la semana
+
+Cuando se conoce de antemano cuántas iteraciones debe realizar un ciclo, la estructura **`Para` / `for`** concentra la inicialización, la condición de parada y la actualización en una sola cabecera, evitando olvidos de actualización y haciendo más legible el código. Esta semana se introduce `for` con `range()`, se trabajan **series matemáticas** a partir de su término general, **divisores**, **números primos**, **sucesión de Fibonacci**, **búsqueda de extremos (máximo y mínimo)** y la instrucción de salto de iteración **`Continuar` / `continue`**.
+
+## Objetivos de aprendizaje
+
+Al finalizar esta semana, usted estará en capacidad de:
+
+- Traducir ciclos con número de iteraciones conocido entre diagramas de flujo, pseudocódigo (`Para (vc = inicio, fin, paso) Haga ... Fin_Para`) y Python (`for vc in range(...):`), manejando correctamente el límite excluido de `range()` tanto en recorridos crecientes como decrecientes.
+- Derivar el **término general** de una serie matemática y calcular su suma acumulada con `for`.
+- Resolver problemas de **divisores** y **primalidad**, optimizando el recorrido hasta `num // 2` y aplicando ruptura anticipada (`break`).
+- Mantener **múltiples variables de estado** dentro de un ciclo (como la rotación de términos en Fibonacci) respetando el orden de asignación.
+- Implementar la **búsqueda de máximo y mínimo** (tanto por extremos del dominio como por el primer dato válido) y descartar entradas inválidas con **`continue`**.
 
 ## Materiales de la semana
 
-- [Notas de clase](notas.qmd) *(en preparación)*
+::: {.week-card-grid}
+
+::: {.week-card}
+### 📖 Notas de clase
+Texto guía completo sobre `Para` / `for`, `range()`, series matemáticas, divisores, primos, Fibonacci, búsqueda de extremos, `continue` y cierre *Verifique su comprensión*.
+
+[Ir a las notas de clase](notas.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 📊 Diapositivas
+Visor embebido de la presentación de ciclo `Para` (`clase-08.pdf`, Parte 1) y 6 scripts descargables listos para ejecutar en local.
+
+[Ver diapositivas](diapositivas.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 🧭 Avance del Bloque 2
+En la siguiente semana se cerrarán las estructuras repetitivas con **ciclos anidados**, el **Laboratorio 3** y el **Taller 2**.
+
+[Ir a Semana 8](../semana-08/index.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+:::
+
+## Ruta de estudio sugerida (aula invertida)
+
+1. **Antes de clase:** lea las secciones 1 y 2 de las [Notas de clase](notas.qmd) para dominar el comportamiento de `range()` (creciente y decreciente) y el planteamiento del término general de una serie.
+2. **Durante la sesión:** analice junto con el docente divisores, primalidad, Fibonacci y la búsqueda de extremos con `continue` apoyándose en las [Diapositivas](diapositivas.qmd).
+3. **Después de clase:** complete *Verifique su comprensión* al final de las notas y utilice **Python Tutor** para observar cómo cambian `n0`, `n1`, `n2` en Fibonacci y cómo `continue` salta a la siguiente vuelta del `for`.
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para organizar esta guía semanal bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::
