@@ -98,6 +98,12 @@ El laboratorio se realiza mediante una dinámica inspirada en *pair programming*
 Ambos integrantes son responsables de comprender tanto el algoritmo como el código, y deben poder sustentar cualquier parte del trabajo ante el docente. Los roles deben **alternarse entre los problemas**, de manera que ambos tengan la oportunidad de ejercer los dos roles durante la sesión.
 :::
 
+::: {.callout-tip title="Video de referencia: ¿Cómo funciona el pair programming?"}
+Antes de comenzar a programar con su pareja, observe este breve video sobre la dinámica de **conductor** y **navegante** (puede activar los subtítulos en español desde la configuración del reproductor).
+:::
+
+{{< video https://www.youtube.com/watch?v=q7d_JtyCq1A title="¿Qué es Pair Programming?" >}}
+
 ---
 
 # Problemas
