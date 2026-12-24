@@ -1,11 +1,955 @@
 ---
-title: "Notas de clase: Control de ciclos: contador, acumulador, bandera, centinela y break"
-subtitle: "Semana 6 · Bloque 2 · Control de flujo"
+title: "Notas de clase: Bandera, centinela, ciclos infinitos y break"
+subtitle: "Semana 6 · Bloque 2: Control de flujo"
 format: live-html
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-warning title="En preparación"}
-Este capítulo del texto guía correspondiente a la **Semana 6** se encuentra en proceso de migración. Próximamente incluirá explicaciones paso a paso, diagramas, ejemplos ejecutables en Python y ejercicios de comprobación.
+::: {.callout-warning title="En revisión"}
+Este capítulo del texto guía consolida las diapositivas, diagramas de flujo y ejemplos sobre control de ciclos con número de iteraciones desconocido, ciclos infinitos y ruptura anticipada (`Romper` / `break`) con apoyo de inteligencia artificial; se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-note title="Cómo estudiar estas notas"}
+En cada tema observará primero los **diagramas de flujo** (haga clic sobre cualquier figura para ampliarla) y, a continuación, pestañas para comparar lado a lado el **pseudocódigo ↔ Python completo (con `input()`)** y **probar la lógica aquí en el navegador** (con el botón **🔎 Ver paso a paso en Python Tutor** disponible debajo de cada bloque).
+:::
+
+## Objetivos de aprendizaje
+
+Al finalizar el estudio de este capítulo, usted estará en capacidad de:
+
+- Decidir si un ciclo debe controlarse mediante un **contador acotado**, una **bandera** o un **centinela**.
+- Elegir un **valor centinela** seguro (fuera del dominio de los datos válidos) y estructurar la lectura antes y al final del ciclo para no procesarlo como un dato real.
+- Distinguir un **ciclo infinito por error** de un **ciclo infinito intencional** (`while True`) detenido desde adentro mediante `break`.
+- Comparar la **ruptura estructurada con bandera** frente a la **ruptura directa con `Romper` / `break`**.
+- Aplicar los patrones más frecuentes de `while True` + `break`: validación de entradas, menús interactivos, centinela sin doble lectura, corte por error y límite de intentos.
+
+---
+
+## 1. Iteraciones conocidas frente a desconocidas
+
+En la [Semana 5](../semana-05/notas.qmd) todos los ciclos conocían de antemano cuántas repeticiones debían ejecutar (por ejemplo, `N` conocido antes de iniciar). Sin embargo, en muchos problemas reales **no se sabe cuántos datos llegarán**: una taquilla que vende boletas hasta que el cajero decide cerrar, o un docente que ingresa calificaciones sin haber contado antes los exámenes.
+
+El siguiente esquema resume cómo elegir la estrategia de control según la información disponible antes de entrar al ciclo:
+
+```{mermaid}
+flowchart TD
+    Q{"¿Se conoce el número de<br/>iteraciones antes de empezar?"}
+    Q -- "Sí" --> K["Iteraciones conocidas"]
+    Q -- "No" --> U["Iteraciones desconocidas"]
+    K --> K1["Contador acotado<br/>Mientras (i < N) Haga"]
+    U --> U1["Bandera<br/>Pregunta explícita: ¿hay más datos? (s/n)"]
+    U --> U2["Centinela<br/>Valor especial fuera del rango válido (ej. -1)"]
+```
+
+### Comparación directa de las tres estrategias
+
+Tomando como referencia el mismo problema de leer enteros no negativos (`>= 0`) para calcular promedios de pares e impares (Semana 5), observe que el **cuerpo de cálculo y el reporte final no cambian**: únicamente cambia el encabezado que decide cuándo detener la lectura.
+
+| Estrategia | Cuándo usarla | Variable de control | Condición típica | Lectura dentro del ciclo |
+|---|---|---|---|---|
+| **Contador** | Se conoce `N` de antemano. | `i` | `i < N` | Una sola lectura (`Leer(num)`) + `i += 1`. |
+| **Bandera** | El usuario indica explícitamente si desea continuar. | `hay_mas` (`'s'`/`'n'`) | `hay_mas == 's'` | Se pregunta antes del ciclo y al final de cada vuelta. |
+| **Centinela** | Un valor especial dentro del mismo dato marca el fin. | `num` | `num != -1` | Se lee el primer dato antes del ciclo y el siguiente al final. |
+
+::: {.callout-important title="📏 Regla de oro para elegir un valor centinela"}
+Un centinela solo es válido si **está estrictamente fuera del rango de los datos reales**. Por ejemplo:
+
+- Si se leen calificaciones entre `0.0` y `5.0`, `-1` es un centinela seguro (ninguna nota real vale `-1`).
+- Si se leen temperaturas en grados Celsius que pueden ser negativas, `-1` **no** sirve como centinela porque se confundiría con una temperatura real; en ese caso conviene usar una **bandera** o un valor físicamente imposible (como `-999`).
+:::
+
+---
+
+## 2. Bandera frente a centinela — Ejemplo: notas de un curso
+
+> **Enunciado:** escriba un algoritmo que lea las calificaciones (`0.0` a `5.0`) de un grupo de estudiantes (sin conocer previamente cuántos son) y calcule el porcentaje de estudiantes que aprobaron (`nota >= 3.0`), el porcentaje que reprobaron, el promedio general y los promedios por separado de aprobadas y reprobadas. Si no se ingresa ningún estudiante, debe indicarlo con un mensaje.
+
+### Diagramas de flujo: bandera frente a centinela (y contraste con contador)
+
+Compare primero los dos diagramas de flujo para **iteraciones desconocidas**: note que la estructura de cálculo es idéntica, y la única diferencia está en la variable evaluada por el rombo del ciclo (`hay_estudiante == 's'` frente a `nota != -1`).
+
+:::: {.columns}
+
+::: {.column width="49%"}
+![Control con bandera: se lee hay_estudiante antes del ciclo y al final del cuerpo.](img/notas_bandera.png){.diagrama width="98%" fig-align="center"}
+:::
+
+::: {.column width="2%"}
+:::
+
+::: {.column width="49%"}
+![Control con centinela: el mismo dato nota controla el ciclo sin variable extra.](img/notas_centinela.png){.diagrama width="98%" fig-align="center"}
+:::
+
+::::
+
+::: {.callout-note title="Contraste con iteraciones conocidas (contador)" collapse="true"}
+Si el número de estudiantes `N` sí se conociera de antemano, el mismo algoritmo se controlaría con un contador `i < N`:
+
+![Variante con contador cuando la cantidad de estudiantes N es conocida.](img/notas_contador.png){.diagrama width="56%" fig-align="center"}
+:::
+
+::: {.callout-warning title="⚠️ Error pedagógico intencional en los diagramas: división por cero"}
+Observe cuidadosamente el bloque final de los tres diagramas anteriores: solo validan `num_notas == 0` (ningún estudiante), pero **no validan si todos aprobaron (`notas_reprobadas == 0`) o si todos reprobaron (`notas_aprobadas == 0`)**. En cualquiera de esos dos casos, el programa fallaría con `ZeroDivisionError`.
+
+En el código Python de abajo se incluye la **corrección completa**, verificando por separado `notas_aprobadas > 0` y `notas_reprobadas > 0` antes de calcular cada promedio (el mismo principio aprendido en la Semana 5).
+:::
+
+### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Bandera: Pseudocódigo ↔ Python (`input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo (control por bandera)**
+
+```text
+Inicio
+    NOTA_MINIMA = 3.0
+    notas_aprobadas = 0
+    notas_reprobadas = 0
+    suma_aprobadas = 0
+    suma_reprobadas = 0
+    Leer(hay_estudiante)
+    Mientras (hay_estudiante == 's') Haga
+        Leer(nota)
+        Si (nota >= NOTA_MINIMA) Entonces
+            notas_aprobadas = notas_aprobadas + 1
+            suma_aprobadas = suma_aprobadas + nota
+        Sino
+            notas_reprobadas = notas_reprobadas + 1
+            suma_reprobadas = suma_reprobadas + nota
+        Fin_Si
+        Leer(hay_estudiante)
+    Fin_Mientras
+
+    num_notas = notas_aprobadas + notas_reprobadas
+    suma_notas = suma_aprobadas + suma_reprobadas
+    Si (num_notas == 0) Entonces
+        Escribir("No se ingresaron estudiantes.")
+    Sino
+        p_aprobaron = (notas_aprobadas / num_notas) * 100
+        p_reprobaron = (notas_reprobadas / num_notas) * 100
+        prom_general = suma_notas / num_notas
+        Escribir(p_aprobaron, p_reprobaron, prom_general)
+        Si (notas_aprobadas > 0) Entonces
+            Escribir(suma_aprobadas / notas_aprobadas)
+        Fin_Si
+        Si (notas_reprobadas > 0) Entonces
+            Escribir(suma_reprobadas / notas_reprobadas)
+        Fin_Si
+    Fin_Si
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+NOTA_MINIMA = 3.0
+notas_aprobadas = 0
+notas_reprobadas = 0
+suma_aprobadas = 0.0
+suma_reprobadas = 0.0
+
+hay_estudiante = input("¿Hay estudiante? (s/n): ")
+
+while hay_estudiante == "s" or hay_estudiante == "S":
+    nota = float(input("Digite la nota (0.0 a 5.0): "))
+    if nota >= NOTA_MINIMA:
+        notas_aprobadas += 1
+        suma_aprobadas += nota
+    else:
+        notas_reprobadas += 1
+        suma_reprobadas += nota
+    hay_estudiante = input("¿Hay otro estudiante? (s/n): ")
+
+num_notas = notas_aprobadas + notas_reprobadas
+suma_notas = suma_aprobadas + suma_reprobadas
+
+if num_notas == 0:
+    print("No se ingresaron estudiantes.")
+else:
+    p_aprobaron = (notas_aprobadas / num_notas) * 100
+    p_reprobaron = (notas_reprobadas / num_notas) * 100
+    prom_general = suma_notas / num_notas
+    print(f"Aprobaron: {p_aprobaron:.2f}% | Reprobaron: {p_reprobaron:.2f}%")
+    print(f"Promedio general: {prom_general:.2f}")
+    if notas_aprobadas > 0:
+        print(f"Promedio aprobadas: {suma_aprobadas / notas_aprobadas:.2f}")
+    else:
+        print("No hubo notas aprobadas.")
+    if notas_reprobadas > 0:
+        print(f"Promedio reprobadas: {suma_reprobadas / notas_reprobadas:.2f}")
+    else:
+        print("No hubo notas reprobadas.")
+```
+:::
+
+::::
+
+Descargue el script local: [notas_bandera.py](codigo/notas_bandera.py){download=""}.
+
+#### Centinela: Pseudocódigo ↔ Python (`input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo (control por centinela `-1`)**
+
+```text
+Inicio
+    NOTA_MINIMA = 3.0
+    notas_aprobadas = 0
+    notas_reprobadas = 0
+    suma_aprobadas = 0
+    suma_reprobadas = 0
+    Leer(nota)
+    Mientras (nota != -1) Haga
+        Si (nota >= NOTA_MINIMA) Entonces
+            notas_aprobadas = notas_aprobadas + 1
+            suma_aprobadas = suma_aprobadas + nota
+        Sino
+            notas_reprobadas = notas_reprobadas + 1
+            suma_reprobadas = suma_reprobadas + nota
+        Fin_Si
+        Leer(nota)
+    Fin_Mientras
+
+    num_notas = notas_aprobadas + notas_reprobadas
+    suma_notas = suma_aprobadas + suma_reprobadas
+    Si (num_notas == 0) Entonces
+        Escribir("No se ingresaron estudiantes.")
+    Sino
+        p_aprobaron = (notas_aprobadas / num_notas) * 100
+        p_reprobaron = (notas_reprobadas / num_notas) * 100
+        prom_general = suma_notas / num_notas
+        Escribir(p_aprobaron, p_reprobaron, prom_general)
+        Si (notas_aprobadas > 0) Entonces
+            Escribir(suma_aprobadas / notas_aprobadas)
+        Fin_Si
+        Si (notas_reprobadas > 0) Entonces
+            Escribir(suma_reprobadas / notas_reprobadas)
+        Fin_Si
+    Fin_Si
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+NOTA_MINIMA = 3.0
+notas_aprobadas = 0
+notas_reprobadas = 0
+suma_aprobadas = 0.0
+suma_reprobadas = 0.0
+
+nota = float(input("Digite la nota (-1 para terminar): "))
+
+while nota != -1:
+    if nota >= NOTA_MINIMA:
+        notas_aprobadas += 1
+        suma_aprobadas += nota
+    else:
+        notas_reprobadas += 1
+        suma_reprobadas += nota
+    nota = float(input("Digite la nota (-1 para terminar): "))
+
+num_notas = notas_aprobadas + notas_reprobadas
+suma_notas = suma_aprobadas + suma_reprobadas
+
+if num_notas == 0:
+    print("No se ingresaron estudiantes.")
+else:
+    p_aprobaron = (notas_aprobadas / num_notas) * 100
+    p_reprobaron = (notas_reprobadas / num_notas) * 100
+    prom_general = suma_notas / num_notas
+    print(f"Aprobaron: {p_aprobaron:.2f}% | Reprobaron: {p_reprobaron:.2f}%")
+    print(f"Promedio general: {prom_general:.2f}")
+    if notas_aprobadas > 0:
+        print(f"Promedio aprobadas: {suma_aprobadas / notas_aprobadas:.2f}")
+    else:
+        print("No hubo notas aprobadas.")
+    if notas_reprobadas > 0:
+        print(f"Promedio reprobadas: {suma_reprobadas / notas_reprobadas:.2f}")
+    else:
+        print("No hubo notas reprobadas.")
+```
+:::
+
+::::
+
+Descargue el script local: [notas_centinela.py](codigo/notas_centinela.py){download=""}.
+
+#### Probar aquí en el navegador
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+El bloque siguiente simula la lectura con centinela `-1` usando cinco entradas editables (`g1` a `g5`). Pruebe primero con `4.5, 2.5, 3.8, -1, 5.0` (observe que `5.0` **nunca** se lee porque el centinela `-1` detiene el ciclo antes). Luego pruebe con todas aprobadas (`4.0, 3.5, -1, 0, 0`) y con `g1 = -1` (ningún estudiante).
+:::
+
+```{pyodide}
+NOTA_MINIMA = 3.0
+notas_aprobadas = 0
+notas_reprobadas = 0
+suma_aprobadas = 0.0
+suma_reprobadas = 0.0
+
+# Simulación de lecturas consecutivas con centinela -1
+g1, g2, g3, g4, g5 = 4.5, 2.5, 3.8, -1.0, 5.0
+paso = 1
+nota = g1  # Primera lectura antes del ciclo
+
+while nota != -1:
+    if nota >= NOTA_MINIMA:
+        notas_aprobadas += 1
+        suma_aprobadas += nota
+    else:
+        notas_reprobadas += 1
+        suma_reprobadas += nota
+
+    paso += 1
+    if paso == 2:
+        nota = g2
+    elif paso == 3:
+        nota = g3
+    elif paso == 4:
+        nota = g4
+    elif paso == 5:
+        nota = g5
+    else:
+        nota = -1  # Fin de la simulación
+
+num_notas = notas_aprobadas + notas_reprobadas
+suma_notas = suma_aprobadas + suma_reprobadas
+
+if num_notas == 0:
+    print("No se ingresaron estudiantes.")
+else:
+    print(f"Aprobaron: {(notas_aprobadas / num_notas) * 100:.2f}% | "
+          f"Reprobaron: {(notas_reprobadas / num_notas) * 100:.2f}%")
+    print(f"Promedio general: {suma_notas / num_notas:.2f}")
+    if notas_aprobadas > 0:
+        print(f"Promedio aprobadas: {suma_aprobadas / notas_aprobadas:.2f}")
+    else:
+        print("No hubo notas aprobadas.")
+    if notas_reprobadas > 0:
+        print(f"Promedio reprobadas: {suma_reprobadas / notas_reprobadas:.2f}")
+    else:
+        print("No hubo notas reprobadas.")
+```
+
+:::
+
+Observe el detalle clave de la versión con centinela: **la lectura aparece en dos lugares** —una vez *antes* del `while` (para evaluar la primera condición) y otra vez *al final del cuerpo* (para que el `-1` detenga el ciclo antes de volver a acumularse)—. En la [sección 5](#patrones-prácticos-con-while-true-y-break) se verá cómo `while True` + `break` permite evitar esa doble lectura.
+
+---
+
+## 3. Orden de instrucciones y ciclos infinitos
+
+### Recordatorio clave: el orden dentro del cuerpo decide el resultado
+
+Cuando dos instrucciones dentro del cuerpo comparten la misma variable, cambiar su orden altera el resultado aunque el ciclo se ejecute exactamente el mismo número de veces:
+
+:::: {.columns}
+
+::: {.column width="48%"}
+**Orden A: actualizar `i` antes de acumular**
+
+```python
+i = 1
+suma = 0
+while i <= 3:
+    i += 1
+    suma += i
+# Acumula 2 + 3 + 4 -> suma = 9
+```
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+**Orden B: acumular antes de actualizar `i`**
+
+```python
+i = 1
+suma = 0
+while i <= 3:
+    suma += i
+    i += 1
+# Acumula 1 + 2 + 3 -> suma = 6
+```
+:::
+
+::::
+
+### ¿Qué es un ciclo infinito?
+
+Un **ciclo infinito** es un ciclo cuya condición nunca se vuelve falsa por sí sola. Se presenta en dos contextos muy distintos:
+
+1. **Por error de programación:** se olvidó actualizar la variable de control (o se actualizó en la dirección incorrecta), como en `i = 0; while i <= 0: print("Hola")`. En una terminal local el programa queda bloqueado hasta interrumpirlo con `Ctrl + C`.
+2. **De forma intencional:** cuando la condición natural de salida ocurre **en medio del cuerpo** (después de leer un dato o mostrar un menú). En Python, la forma clara e idiomática de escribir un ciclo infinito intencional es **`while True:`** (aunque cualquier entero distinto de cero como `while 1:` o `while 5:` también evalúa a verdadero, no se recomienda por legibilidad).
+
+```{mermaid}
+flowchart TD
+    Start(["Inicio"]) --> Cond{"Condición<br/>(siempre Verdadera)"}
+    Cond -- "Sí" --> Body["Cuerpo del ciclo"]
+    Body --> Cond
+    Cond -. "No (nunca se alcanza<br/>sin ruptura interna)" .-> End(["Fin"])
+```
+
+Un ciclo infinito intencional **solo es útil** si incluye dentro de su cuerpo una salida controlada mediante **ruptura de ciclos**.
+
+---
+
+## 4. Ruptura de ciclos: sin ruptura, con bandera y con `Romper` / `break`
+
+> **Enunciado:** lea `N` números enteros e informe si el valor buscado (`VALOR_BUSCADO = 0`) aparece entre ellos y en qué posición (contando desde `1`). Si aparece, el programa debe **detenerse de inmediato** sin pedir los números restantes.
+
+Analice el caso de prueba `N = 4` con la secuencia `0, 13, 1, 8`, donde el `0` aparece desde la **primera posición**. Existen tres formas de escribir el algoritmo —una incorrecta y dos correctas— que ilustran exactamente por qué existe la ruptura de ciclos:
+
+- **Caso 1 — Sin ruptura (⚠️ incorrecto):** la condición del `while` solo revisa `i < N`. Aunque `encontrado` pase a `True` en la iteración 1, el programa sigue pidiendo los 3 números restantes y al final reporta erróneamente `posición 4`.
+- **Caso 2 — Ruptura estructurada con bandera:** se añade `and (not encontrado)` al encabezado del `while`. Apenas aparece `0`, la condición del ciclo se vuelve falsa al iniciar la siguiente evaluación y se detiene con `i = 1`.
+- **Caso 3 — Ruptura directa con `Romper` / `break`:** el encabezado conserva únicamente `i < N`, y dentro del `if` se ejecuta `break`, que salta de inmediato fuera del ciclo sin volver a evaluar la condición.
+
+### Diagramas de flujo: ruptura con bandera frente a ruptura con `Romper`
+
+:::: {.columns}
+
+::: {.column width="49%"}
+![Caso 2 (bandera estructurada): el rombo del ciclo verifica (i < N) y (encontrado == Falso).](img/busqueda_bandera.png){.diagrama width="92%" fig-align="center"}
+:::
+
+::: {.column width="2%"}
+:::
+
+::: {.column width="49%"}
+```{mermaid}
+flowchart TD
+    Start(["Inicio"]) --> Init["VALOR_BUSCADO = 0<br/>encontrado = Falso<br/>i = 0<br/>Leer(N)"]
+    Init --> Cond{"i < N?"}
+    Cond -- "Sí" --> Read["i = i + 1<br/>Leer(num)"]
+    Read --> Check{"num ==<br/>VALOR_BUSCADO?"}
+    Check -- "Sí" --> Set["encontrado = Verdadero"]
+    Set -- "Romper (break)" --> Out{"encontrado?"}
+    Check -- "No" --> Cond
+    Cond -- "No" --> Out
+    Out -- "Sí" --> E1["Escribir(VALOR_BUSCADO,<br/>'en posición', i)"]
+    Out -- "No" --> E2["Escribir(VALOR_BUSCADO,<br/>'no encontrado')"]
+    E1 --> Fin(["Fin"])
+    E2 --> Fin
+```
+
+*Caso 3 (`Romper` / `break`): la flecha de salida corta el ciclo desde adentro sin regresar al rombo `i < N?`.*
+:::
+
+::::
+
+### Comparación Pseudocódigo ↔ Python y prueba interactiva
+
+::: {.panel-tabset}
+
+#### Caso 2 (bandera): Pseudocódigo ↔ Python (`input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo (ruptura estructurada)**
+
+```text
+Inicio
+    VALOR_BUSCADO = 0
+    encontrado = Falso
+    i = 0
+    Leer(N)
+    Mientras ((i < N) y (encontrado == Falso)) Haga
+        i = i + 1
+        Leer(num)
+        Si (num == VALOR_BUSCADO) Entonces
+            encontrado = Verdadero
+        Fin_Si
+    Fin_Mientras
+    Si (encontrado) Entonces
+        Escribir(VALOR_BUSCADO, "encontrado en la posición", i)
+    Sino
+        Escribir(VALOR_BUSCADO, "no encontrado")
+    Fin_Si
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+VALOR_BUSCADO = 0
+encontrado = False
+i = 0
+
+N = int(input("Ingrese la cantidad de números: "))
+
+while (i < N) and (not encontrado):
+    i += 1
+    num = int(input(f"Ingrese el número {i}: "))
+    if num == VALOR_BUSCADO:
+        encontrado = True
+
+if encontrado:
+    print(f"{VALOR_BUSCADO} encontrado en la posición {i}")
+else:
+    print(f"{VALOR_BUSCADO} no encontrado")
+```
+:::
+
+::::
+
+Descargue el script local: [busqueda_bandera.py](codigo/busqueda_bandera.py){download=""}.
+
+#### Caso 3 (`break`): Pseudocódigo ↔ Python (`input()`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+**Pseudocódigo (ruptura con `Romper`)**
+
+```text
+Inicio
+    VALOR_BUSCADO = 0
+    encontrado = Falso
+    i = 0
+    Leer(N)
+    Mientras (i < N) Haga
+        i = i + 1
+        Leer(num)
+        Si (num == VALOR_BUSCADO) Entonces
+            encontrado = Verdadero
+            Romper
+        Fin_Si
+    Fin_Mientras
+    Si (encontrado) Entonces
+        Escribir(VALOR_BUSCADO, "encontrado en la posición", i)
+    Sino
+        Escribir(VALOR_BUSCADO, "no encontrado")
+    Fin_Si
+Fin
+```
+:::
+
+::: {.column width="53%"}
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+VALOR_BUSCADO = 0
+encontrado = False
+i = 0
+
+N = int(input("Ingrese la cantidad de números: "))
+
+while i < N:
+    i += 1
+    num = int(input(f"Ingrese el número {i}: "))
+    if num == VALOR_BUSCADO:
+        encontrado = True
+        break
+
+if encontrado:
+    print(f"{VALOR_BUSCADO} encontrado en la posición {i}")
+else:
+    print(f"{VALOR_BUSCADO} no encontrado")
+```
+:::
+
+::::
+
+Descargue el script local: [busqueda_break.py](codigo/busqueda_break.py){download=""}.
+
+#### Probar aquí en el navegador (comparando los 3 casos)
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Ejecute el bloque con `n1, n2, n3, n4 = 0, 13, 1, 8`. Compare cuántas lecturas realiza cada versión y qué posición reporta el Caso 1 (sin ruptura) frente a los Casos 2 y 3. Luego mueva el `0` a `n3` o elimínelo (`5, 13, 1, 8`) y vuelva a probar.
+:::
+
+```{pyodide}
+VALOR_BUSCADO = 0
+N = 4
+n1, n2, n3, n4 = 0, 13, 1, 8
+
+# --- Caso 1: SIN ruptura (problema: sigue leyendo y reporta posición incorrecta) ---
+encontrado = False
+i = 0
+while i < N:
+    i += 1
+    if i == 1:
+        num = n1
+    elif i == 2:
+        num = n2
+    elif i == 3:
+        num = n3
+    else:
+        num = n4
+    if num == VALOR_BUSCADO:
+        encontrado = True
+print(f"Caso 1 (sin ruptura): encontrado={encontrado}, posición reportada={i}")
+
+# --- Caso 2: ruptura estructurada con BANDERA ---
+encontrado = False
+i = 0
+while (i < N) and (not encontrado):
+    i += 1
+    if i == 1:
+        num = n1
+    elif i == 2:
+        num = n2
+    elif i == 3:
+        num = n3
+    else:
+        num = n4
+    if num == VALOR_BUSCADO:
+        encontrado = True
+print(f"Caso 2 (bandera):     encontrado={encontrado}, posición reportada={i}")
+
+# --- Caso 3: ruptura directa con break ---
+encontrado = False
+i = 0
+while i < N:
+    i += 1
+    if i == 1:
+        num = n1
+    elif i == 2:
+        num = n2
+    elif i == 3:
+        num = n3
+    else:
+        num = n4
+    if num == VALOR_BUSCADO:
+        encontrado = True
+        break
+print(f"Caso 3 (break):       encontrado={encontrado}, posición reportada={i}")
+```
+
+:::
+
+### Resumen comparativo de los tres casos (`0, 13, 1, 8`)
+
+| Enfoque | Dónde vive la condición de parada anticipada | Lecturas realizadas | Posición reportada |
+|---|---|---:|---|
+| **Caso 1 (sin ruptura)** | No existe (solo `i < N`) | `4` | `4` (**incorrecta**) |
+| **Caso 2 (bandera)** | En el encabezado del `while` (`and not encontrado`) | `1` | `1` (correcta) |
+| **Caso 3 (`break`)** | En el cuerpo, justo donde ocurre el hallazgo | `1` | `1` (correcta) |
+
+Como síntesis fundamental: al usar `break`, **la condición de parada no desaparece, sino que se traslada** desde el encabezado hacia el punto exacto del cuerpo donde se detecta el evento que termina el ciclo.
+
+---
+
+## 5. Patrones prácticos con `while True` y `break`
+
+Combinar un ciclo infinito intencional (`while True:`) con `break` permite expresar de forma muy limpia cinco patrones recurrentes en programación.
+
+::: {.panel-tabset}
+
+#### 1. Validación de entrada
+
+Repite la solicitud hasta que el dato esté dentro del rango permitido (`0` a `120`). Descargar: [validar_edad.py](codigo/validar_edad.py){download=""}.
+
+```{.python .tutor}
+while True:
+    edad = int(input("Ingrese su edad (0 a 120): "))
+    if 0 <= edad <= 120:
+        break
+    else:
+        print("Edad inválida, intente de nuevo.")
+
+print(f"Edad registrada: {edad}")
+```
+
+#### 2. Menú interactivo
+
+Muestra opciones repetidamente hasta que el usuario selecciona salir (`3`).
+
+```{.python .tutor}
+while True:
+    print("1. Agregar")
+    print("2. Consultar")
+    print("3. Salir")
+    opcion = int(input("Elija una opción: "))
+
+    if opcion == 3:
+        break
+    elif opcion == 1:
+        print("Agregando...")
+    elif opcion == 2:
+        print("Consultando...")
+    else:
+        print("Opción inválida.")
+
+print("Programa finalizado.")
+```
+
+#### 3. Centinela sin doble lectura
+
+A diferencia de la sección 2, el `input()` aparece una **sola vez** dentro del ciclo; si llega el centinela `-1`, `break` corta **antes** de sumarlo.
+
+```{.python .tutor}
+suma = 0
+while True:
+    numero = int(input("Ingrese un número (-1 para terminar): "))
+    if numero == -1:
+        break
+    suma = suma + numero
+
+print(f"Suma total: {suma}")
+```
+
+#### 4. Corte por dato inválido
+
+Procesa `N` datos positivos, pero interrumpe de inmediato si detecta un valor negativo.
+
+```{.python .tutor}
+N = int(input("Cantidad de datos: "))
+i = 0
+hubo_error = False
+
+while i < N:
+    dato = int(input(f"Ingrese el dato {i + 1}: "))
+    if dato < 0:
+        print(f"Dato inválido en la posición {i + 1}")
+        hubo_error = True
+        break
+    i += 1
+
+if not hubo_error:
+    print("Todos los datos se procesaron correctamente.")
+```
+
+#### 5. Límite de intentos (clave)
+
+Combina **dos motivos de parada**: `break` al acertar la clave y la condición `intentos < 3` al agotar los intentos. Descargar: [validar_clave.py](codigo/validar_clave.py){download=""}.
+
+```{.python .tutor}
+CLAVE_REAL = "1234"
+MAX_INTENTOS = 3
+intentos = 0
+correcta = False
+
+while intentos < MAX_INTENTOS:
+    clave = input("Ingrese su clave: ")
+    if clave == CLAVE_REAL:
+        correcta = True
+        break
+    intentos += 1
+    print(f"Clave incorrecta (intento {intentos} de {MAX_INTENTOS}).")
+
+if correcta:
+    print("Acceso concedido.")
+else:
+    print("Acceso bloqueado.")
+```
+
+:::
+
+### Simulación interactiva del patrón de límite de intentos
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+En el bloque siguiente se simulan los tres intentos del usuario (`c1`, `c2`, `c3`). Pruebe primero acertando en el segundo intento (`c2 = "1234"`) y observe en **Python Tutor** que el tercer intento nunca se evalúa gracias a `break`. Luego cambie `c2 = "0000"` para observar el bloqueo al agotarse `intentos < 3`.
+:::
+
+```{pyodide}
+CLAVE_REAL = "1234"
+MAX_INTENTOS = 3
+intentos = 0
+correcta = False
+
+# Simulación de hasta 3 claves ingresadas por el usuario
+c1, c2, c3 = "9999", "1234", "0000"
+
+while intentos < MAX_INTENTOS:
+    if intentos == 0:
+        clave = c1
+    elif intentos == 1:
+        clave = c2
+    else:
+        clave = c3
+
+    if clave == CLAVE_REAL:
+        correcta = True
+        break
+    intentos += 1
+    print(f"Clave incorrecta (intento {intentos} de {MAX_INTENTOS}).")
+
+if correcta:
+    print(f"Acceso concedido en el intento {intentos + 1}.")
+else:
+    print("Acceso bloqueado tras agotar los intentos.")
+```
+
+::: {.callout-tip title="💡 Nota sobre ciclos anidados y `break`"}
+Cuando un ciclo está dentro de otro (tema que se profundizará en la [Semana 8](../semana-08/notas.qmd)), la instrucción `break` **solo interrumpe el ciclo más interno que la contiene**, dejando intacto el ciclo exterior.
+:::
+
+---
+
+## Verifique su comprensión
+
+Dedique de 3 a 5 minutos a resolver estos tres ejercicios cortos para comprobar si asimiló el control de ciclos con banderas, centinelas y `break`.
+
+### 1. Flujo con `break` (predicción)
+
+Sin ejecutar el código, trace paso a paso el siguiente fragmento e indique **qué imprime exactamente**:
+
+```python
+x = 1
+suma = 0
+while x <= 10:
+    if x == 5:
+        break
+    suma += x
+    x += 1
+print(suma, x)
+```
+
+::: {.callout-tip title="Ver respuesta" collapse="true"}
+El programa imprime **`10 5`**.
+
+- Con `x = 1, 2, 3, 4`, la condición `x == 5` es falsa, por lo que `suma` acumula `1 + 2 + 3 + 4 = 10` y `x` llega a `5`.
+- En la quinta evaluación del ciclo (`5 <= 10`), entra a `if x == 5:` y ejecuta `break` **antes** de volver a sumar `5` o incrementar `x`. Por eso sale inmediatamente con `suma = 10` y `x = 5`.
+:::
+
+### 2. El centinela contaminando el resultado (detecte el error)
+
+Un estudiante escribió el siguiente código para calcular el promedio de una serie de precios positivos que termina cuando se ingresa el centinela `-1`. Identifique por qué produce un resultado incorrecto y cómo corregirlo:
+
+```python
+suma = 0
+cont = 0
+precio = 0
+
+while precio != -1:
+    precio = float(input("Precio (-1 para terminar): "))
+    suma += precio
+    cont += 1
+
+print("Promedio:", suma / cont)
+```
+
+::: {.callout-tip title="Ver explicación" collapse="true"}
+El código tiene **dos errores**:
+
+1. **Contaminación con el centinela:** cuando el usuario digita `-1`, la instrucción `while precio != -1:` ya había sido evaluada en la vuelta anterior, así que `-1` **se suma a `suma` y se cuenta en `cont`** antes de que el ciclo termine.
+2. **División por cero si el usuario digita `-1` de inmediato** (una vez corregido el error anterior): si `cont == 0`, `suma / cont` fallaría.
+
+**Corrección (con `while True` + `break` y validación de `cont > 0`):**
+
+```python
+suma = 0.0
+cont = 0
+
+while True:
+    precio = float(input("Precio (-1 para terminar): "))
+    if precio == -1:
+        break
+    suma += precio
+    cont += 1
+
+if cont > 0:
+    print(f"Promedio: {suma / cont:.2f}")
+else:
+    print("No se ingresaron precios.")
+```
+:::
+
+### 3. Búsqueda anticipada del primer múltiplo común (micro-ejercicio)
+
+Complete el ciclo `while` para buscar, en el rango entero desde `inicio = 10` hasta `fin = 50` (inclusive), el **primer número** que sea múltiplo de `3` y de `7` al mismo tiempo. Apenas lo encuentre, guárdelo en `valor`, marque `encontrado = True` y **detenga el ciclo de inmediato con `break`**.
+
+```{pyodide}
+#| exercise: sem06_primer_multiplo
+inicio = 10
+fin = 50
+
+n = inicio
+encontrado = False
+valor = None
+
+while n <= fin:
+    if ______:
+        encontrado = True
+        valor = n
+        ______
+    n += 1
+
+print(f"Encontrado: {encontrado} | Valor: {valor} | n al salir: {n}")
+```
+
+::: {.hint exercise="sem06_primer_multiplo"}
+Un número `n` es múltiplo de `3` y de `7` a la vez cuando `(n % 3 == 0) and (n % 7 == 0)`. Para detener el ciclo en el primer hallazgo (sin continuar hasta `50`), escriba `break` justo después de asignar `valor = n`.
+:::
+
+::: {.solution exercise="sem06_primer_multiplo"}
+::: {.callout-tip title="Solución de referencia" collapse="true"}
+```{.python .tutor}
+inicio = 10
+fin = 50
+
+n = inicio
+encontrado = False
+valor = None
+
+while n <= fin:
+    if (n % 3 == 0) and (n % 7 == 0):
+        encontrado = True
+        valor = n
+        break
+    n += 1
+
+print(f"Encontrado: {encontrado} | Valor: {valor} | n al salir: {n}")
+```
+:::
+:::
+
+```{pyodide}
+#| exercise: sem06_primer_multiplo
+#| check: true
+try:
+    assert "encontrado" in globals() and "valor" in globals() and "n" in globals(), (
+        "Conserve los nombres de variables `encontrado`, `valor` y `n`."
+    )
+    esp_val = None
+    for cand in range(inicio, fin + 1):
+        if cand % 3 == 0 and cand % 7 == 0:
+            esp_val = cand
+            break
+    esp_enc = esp_val is not None
+    assert encontrado == esp_enc, (
+        f"Se esperaba `encontrado = {esp_enc}`, pero se obtuvo {encontrado}."
+    )
+    assert valor == esp_val, (
+        f"Se esperaba el primer múltiplo común {esp_val}, pero `valor` es {valor}."
+    )
+    if esp_enc:
+        assert n == esp_val, (
+            f"El ciclo no se detuvo al encontrar {esp_val}: `n` terminó en {n}. ¿Agregó `break`?"
+        )
+    feedback = {
+        "correct": True,
+        "message": f"Correcto. El primer múltiplo común en [{inicio}, {fin}] es {valor} y el ciclo se detuvo exactamente en n = {n}."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para consolidar, corregir y redactar estas notas de clase a partir de las diapositivas y ejemplos base del curso bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
 :::

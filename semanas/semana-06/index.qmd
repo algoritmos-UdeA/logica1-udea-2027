@@ -1,14 +1,63 @@
 ---
-title: "Semana 6 · Control de ciclos: contador, acumulador, bandera, centinela y break"
+title: "Semana 6 · Bandera, centinela y ruptura de ciclos (break)"
 subtitle: "Bloque 2 · Control de flujo"
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-note title="Contenido en migración"}
-El material interactivo de la **Semana 6** se encuentra en proceso de migración y estructuración a formato de texto guía con bloques ejecutables en Pyodide.
+::: {.callout-warning title="En revisión"}
+El contenido de esta semana ha sido consolidado con apoyo de inteligencia artificial a partir del material base del curso y se encuentra pendiente de revisión final por parte del docente.
 :::
+
+## Propósito de la semana
+
+En la [Semana 5](../semana-05/index.qmd) se estudiaron ciclos `Mientras` / `while` donde el número de repeticiones se conoce de antemano. Sin embargo, muchos problemas reales —como registrar las notas de un grupo sin contarlas previamente, validar entradas del usuario o detener una búsqueda apenas se encuentra un dato— no tienen un número fijo de iteraciones. Esta semana aborda el control de **iteraciones desconocidas** mediante **banderas** y **centinelas**, el manejo de **ciclos infinitos** y la **ruptura anticipada (`Romper` / `break`)**.
+
+## Objetivos de aprendizaje
+
+Al finalizar esta semana, usted estará en capacidad de:
+
+- Distinguir cuándo un problema repetitivo requiere un **contador acotado**, una **bandera** o un **centinela** como condición de control.
+- Seleccionar valores **centinela** válidos (estrictamente fuera del rango de los datos reales) sin incluir el centinela en contadores ni acumuladores.
+- Diferenciar entre un **ciclo infinito por error** (falta de actualización) y un **ciclo infinito intencional** (`while True`) controlado con `break`.
+- Comparar la **ruptura estructurada con bandera en el encabezado** frente a la **ruptura directa con `Romper` / `break`** en problemas de búsqueda.
+- Aplicar los patrones más comunes de `while True` + `break`: validación de datos, menús interactivos, lectura por centinela, corte por error y límite de intentos.
 
 ## Materiales de la semana
 
-- [Notas de clase](notas.qmd) *(en preparación)*
+::: {.week-card-grid}
+
+::: {.week-card}
+### 📖 Notas de clase
+Texto guía sobre iteraciones desconocidas (bandera frente a centinela), ciclos infinitos, ruptura con `break`, patrones prácticos y cierre *Verifique su comprensión*.
+
+[Ir a las notas de clase](notas.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 📊 Diapositivas
+Visor embebido de la presentación de ciclos (Parte 2: bandera, centinela, ciclos infinitos y `break`) y 6 scripts descargables con `input()`.
+
+[Ver diapositivas](diapositivas.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 💻 Laboratorio 2 (en curso)
+Aproveche la sesión práctica para finalizar, depurar y preparar la sustentación de los 14 problemas de estructuras condicionales.
+
+[Ir al Laboratorio 2](../semana-05/laboratorio.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+:::
+
+## Ruta de estudio sugerida (aula invertida)
+
+1. **Antes de clase:** lea las secciones 1 y 2 de las [Notas de clase](notas.qmd) para comparar las tres formas de controlar un ciclo (contador, bandera y centinela) y revise el problema de notas de un curso.
+2. **Durante la sesión:** analice con el docente los ciclos infinitos, el problema de búsqueda de un valor (sin ruptura, con bandera y con `break`) y los patrones de `while True` + `break` apoyándose en las [Diapositivas](diapositivas.qmd).
+3. **Después de clase:** resuelva la sección *Verifique su comprensión* al final de las notas, ejecute en local los scripts con `input()` y utilice **Python Tutor** para observar exactamente en qué línea salta el flujo al ejecutar `break`.
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para organizar esta guía semanal bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::

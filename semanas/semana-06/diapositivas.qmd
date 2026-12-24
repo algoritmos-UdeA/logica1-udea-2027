@@ -1,0 +1,39 @@
+---
+title: "Diapositivas · Semana 6"
+subtitle: "Ciclo Mientras (while) — Parte 2: bandera, centinela y break"
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+En esta página puede visualizar la presentación de **estructuras repetitivas (`Mientras` / `while`)** correspondiente a la segunda parte del tema y descargar los scripts completos con `input()` para ejecutar en su computador.
+
+::: {.callout-note title="Alcance de esta presentación (Semanas 5 y 6)"}
+Esta presentación es la continuación directa del material iniciado en la [Semana 5](../semana-05/diapositivas.qmd):
+
+- **Semana 5 (repaso):** componentes del ciclo `Mientras` / `while`, contador, acumulador y ejemplos con iteraciones conocidas (Ejemplos 1 a 4).
+- **Semana 6 (esta semana):** iteraciones desconocidas (**bandera frente a centinela**, Ejemplos 5 a 7), **ciclos infinitos** y **ruptura de ciclos con `Romper` / `break`** (Ejemplos 8 a 14 y sus patrones de uso).
+:::
+
+## Presentación: Estructuras repetitivas (`Mientras` / `while`)
+
+```{=html}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe class="slide-frame" src="../semana-05/diapositivas/clase-07.pdf" title="Diapositivas: Estructuras repetitivas — Bandera, centinela y break"></iframe>
+</div>
+```
+
+[Abrir PDF en pantalla completa](../semana-05/diapositivas/clase-07.pdf){.btn .btn-primary .btn-sm target="_blank"}
+[Descargar PDF](../semana-05/diapositivas/clase-07.pdf){.btn .btn-outline-secondary .btn-sm download=""}
+
+## Código de ejemplo descargable (con `input()`)
+
+- [notas_bandera.py](codigo/notas_bandera.py){download=""} — Notas de un curso controladas por bandera (`s/n`), con validación contra división por cero.
+- [notas_centinela.py](codigo/notas_centinela.py){download=""} — Notas de un curso controladas por centinela (`-1`), con validación contra división por cero.
+- [busqueda_bandera.py](codigo/busqueda_bandera.py){download=""} — Búsqueda anticipada de un valor (`0`) entre `N` datos mediante bandera en el encabezado del `while`.
+- [busqueda_break.py](codigo/busqueda_break.py){download=""} — Misma búsqueda anticipada utilizando ruptura directa con `break`.
+- [validar_edad.py](codigo/validar_edad.py){download=""} — Patrón `while True` + `break` para validación de rango (`0` a `120`).
+- [validar_clave.py](codigo/validar_clave.py){download=""} — Validación de clave con límite de `3` intentos combinando condición del `while` y `break`.
+
+::: {.callout-tip title="Visualización en dispositivos móviles"}
+Si su navegador móvil no incrusta documentos PDF en la página, utilice los botones **Abrir PDF en pantalla completa** o **Descargar PDF**.
+:::

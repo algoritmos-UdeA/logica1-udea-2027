@@ -84,6 +84,7 @@ website:
               href: semanas/semana-06/index.qmd
               contents:
                 - semanas/semana-06/notas.qmd
+                - semanas/semana-06/diapositivas.qmd
             - section: "Semana 7 · Ciclo Para (for) y series"
               href: semanas/semana-07/index.qmd
               contents:
