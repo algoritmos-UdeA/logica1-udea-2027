@@ -1,11 +1,987 @@
 ---
 title: "Notas de clase: Estructuras condicionales simples, dobles y múltiples"
-subtitle: "Semana 4 · Bloque 2 · Control de flujo"
+subtitle: "Semana 4 · Bloque 2: Control de flujo"
 format: live-html
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-warning title="En preparación"}
-Este capítulo del texto guía correspondiente a la **Semana 4** se encuentra en proceso de migración. Próximamente incluirá explicaciones paso a paso, diagramas, ejemplos ejecutables en Python y ejercicios de comprobación.
+::: {.callout-warning title="En revisión"}
+Este capítulo del texto guía consolida las diapositivas, diagramas de flujo y ejemplos de condicionales simples, dobles y múltiples con apoyo de inteligencia artificial; se encuentra pendiente de revisión final por parte del docente.
+:::
+
+::: {.callout-note title="Cómo estudiar estas notas"}
+En cada ejemplo podrá comparar directamente las tres representaciones del mismo algoritmo —**diagrama de flujo**, **pseudocódigo** y **programa en Python**— ubicadas frente a frente para facilitar la asociación entre símbolos, bloques `Si ... Fin_Si` e indentación en Python. Recuerde que puede hacer clic sobre cualquier diagrama para ampliarlo a pantalla completa y usar el botón **🔎 Ver paso a paso en Python Tutor** debajo de cada bloque de código.
+:::
+
+## Objetivos de aprendizaje
+
+Al finalizar el estudio de este capítulo, usted estará en capacidad de:
+
+- Identificar cuándo un algoritmo requiere tomar una decisión mediante una expresión booleana.
+- Asociar de manera directa cada **rombo de decisión** de un diagrama de flujo con su **pseudocódigo** (`Si ... Entonces ... Sino ... Fin_Si`) y su implementación en **Python** (`if`, `else`, `elif`).
+- Elegir adecuadamente entre **alternativa simple**, **alternativa doble** y **alternativa múltiple** (`if/else` anidados, `if/elif/else` o `if` independientes).
+- Construir pruebas de escritorio que verifiquen **todas las ramas y valores frontera** de un algoritmo condicional.
+
+---
+
+## 1. El bloque de decisión y los tres casos de alternativa
+
+En un algoritmo secuencial todas las instrucciones se ejecutan en orden, sin excepciones. Cuando una acción depende de que se cumpla una **condición lógica** (expresión booleana que evalúa a `True` o `False`), se introduce el **bloque de decisión** (un **rombo** en el diagrama de flujo, con una rama verdadera `yes` y una rama falsa `no`).
+
+Según cuántas rutas exclusivas contemple el problema, se distinguen tres casos:
+
+| Tipo de alternativa | Cuándo se utiliza | Pseudocódigo del curso | Python |
+|---|---|---|---|
+| **Simple** | Solo se ejecuta una acción adicional si la condición es verdadera; si es falsa, el flujo continúa sin hacer nada extra. | `Si (condición) Entonces`<br>&nbsp;&nbsp;`...`<br>`Fin_Si` | `if condicion:`<br>&nbsp;&nbsp;`...` |
+| **Doble** | Existen exactamente **dos** caminos excluyentes: uno para cuando la condición es verdadera y otro para cuando es falsa. | `Si (condición) Entonces`<br>&nbsp;&nbsp;`...`<br>`Sino`<br>&nbsp;&nbsp;`...`<br>`Fin_Si` | `if condicion:`<br>&nbsp;&nbsp;`...`<br>`else:`<br>&nbsp;&nbsp;`...` |
+| **Múltiple** | Existen **tres o más** alternativas posibles (por ejemplo, rangos de calificación o validación de entradas). | Bloques `Si ... Sino` anidados | `if / else` anidados o `if / elif / else` |
+
+::: {.callout-important title="📏 Convenciones del curso: pseudocódigo frente a Python"}
+1. **En pseudocódigo no existe `elif`:** toda alternativa múltiple se escribe anidando bloques `Si ... Entonces ... Sino ... Fin_Si`. Por eso un mismo pseudocódigo describe tanto una implementación con `if/else` anidados como su versión más legible con `if/elif/else` en Python.
+2. **En Python no existe `Fin_Si`:** el inicio y el fin de cada rama se delimitan estrictamente mediante **indentación** (4 espacios) después de los dos puntos `:`.
+:::
+
+---
+
+## 2. Alternativa simple frente a doble — Ejemplo 1: Entrada al bar de Moe
+
+> **Enunciado:** para incentivar su negocio, Moe fijó el precio de entrada en \$10.000 para hombres y la mitad (\$5.000) para mujeres. Diseñe un algoritmo que, a partir del sexo ingresado (`'F'` o `'M'`), determine el valor de la entrada.
+
+Un mismo problema binario puede plantearse con **alternativa simple** (asignando un valor por defecto antes de la condición y sobrescribiéndolo solo en un caso) o con **alternativa doble** (asignando explícitamente el precio en ambas ramas). Compare las tres representaciones en las pestañas siguientes:
+
+::: {.panel-tabset}
+
+#### Alternativa simple (`if`)
+
+:::: {.columns}
+
+::: {.column width="44%"}
+![Diagrama de flujo del bar de Moe con alternativa simple: la rama falsa no realiza ninguna acción adicional.](img/bar_moe_simple.png){.diagrama width="100%"}
+:::
+
+::: {.column width="56%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    PRECIO_HOMBRE = 10000
+    PRECIO_MUJER = PRECIO_HOMBRE / 2
+    valor_entrada = PRECIO_HOMBRE
+    Leer(sex)
+    Si (sex == 'F') Entonces
+        valor_entrada = PRECIO_MUJER
+    Fin_Si
+    Escribir(valor_entrada)
+Fin
+```
+
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+# Constantes
+PRECIO_HOMBRE = 10000
+PRECIO_MUJER = PRECIO_HOMBRE // 2
+
+# Valor por defecto
+valor_entrada = PRECIO_HOMBRE
+
+# Entrada
+sex = input("Digite el sexo (M: Hombre / F: Mujer): ")
+
+# Decisión simple (sin else)
+if sex == "F":
+    valor_entrada = PRECIO_MUJER
+
+# Salida
+print(f"Valor de la entrada: ${valor_entrada:,.0f}")
+```
+:::
+
+::::
+
+#### Alternativa doble (`if / else`)
+
+:::: {.columns}
+
+::: {.column width="46%"}
+![Diagrama de flujo del bar de Moe con alternativa doble: ambas ramas asignan explícitamente valor_entrada.](img/bar_moe_doble.png){.diagrama width="100%"}
+:::
+
+::: {.column width="54%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    PRECIO_HOMBRE = 10000
+    PRECIO_MUJER = PRECIO_HOMBRE / 2
+    Leer(sex)
+    Si (sex == 'F') Entonces
+        valor_entrada = PRECIO_MUJER
+    Sino
+        valor_entrada = PRECIO_HOMBRE
+    Fin_Si
+    Escribir(valor_entrada)
+Fin
+```
+
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+# Constantes
+PRECIO_HOMBRE = 10000
+PRECIO_MUJER = PRECIO_HOMBRE // 2
+
+# Entrada
+sex = input("Digite el sexo (M: Hombre / F: Mujer): ")
+
+# Decisión doble (if / else)
+if sex == "F":
+    valor_entrada = PRECIO_MUJER
+else:
+    valor_entrada = PRECIO_HOMBRE
+
+# Salida
+print(f"Valor de la entrada: ${valor_entrada:,.0f}")
+```
+:::
+
+::::
+
+#### Probar aquí en el navegador
+
+::: {.callout-note title="🔮 Prediga antes de ejecutar"}
+Pruebe el bloque con `sex = "F"`, luego con `sex = "M"`, y después con `sex = "f"` (minúscula) y `sex = "X"`. ¿Qué ocurre en los dos últimos casos y por qué revela una limitación de esta primera versión?
+:::
+
+```{pyodide}
+PRECIO_HOMBRE = 10000
+PRECIO_MUJER = PRECIO_HOMBRE // 2
+
+# Equivalente a: sex = input("Digite el sexo (M: Hombre / F: Mujer): ")
+sex = "f"
+
+if sex == "F":
+    valor_entrada = PRECIO_MUJER
+else:
+    valor_entrada = PRECIO_HOMBRE
+
+print(f"Entrada para '{sex}': ${valor_entrada:,.0f}")
+```
+
+:::
+
+Observe el fallo detectado al probar: como la condición solo compara `sex == "F"`, tanto `"f"` en minúscula como una letra inválida `"X"` caen en el `else` y reciben el precio de hombre. En la [sección 4](#alternativa-múltiple-bar-de-moe-con-validación) se corrige este problema con alternativa múltiple.
+
+---
+
+## 3. Más ejemplos de alternativa simple y doble
+
+### Ejemplo 2: Subsidio de transporte
+
+> **Enunciado:** una empresa otorga un subsidio de transporte equivalente al 30 % del salario base únicamente a los empleados cuyo salario base sea **estrictamente menor** que el salario mínimo (\$2.000.000). A partir del documento y el salario base, calcule el salario neto (`sal_base + subsidio`).
+
+::: {.panel-tabset}
+
+#### Alternativa simple (`if`)
+
+:::: {.columns}
+
+::: {.column width="44%"}
+![Subsidio de transporte con alternativa simple: subsidio inicia en 0 y solo cambia si sal_base < SALARIO_MIN.](img/subsidio_simple.png){.diagrama width="100%"}
+:::
+
+::: {.column width="56%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    SALARIO_MIN = 2000000
+    subsidio = 0
+    Leer(documento)
+    Leer(sal_base)
+    Si (sal_base < SALARIO_MIN) Entonces
+        subsidio = 0.3 * sal_base
+    Fin_Si
+    sal_neto = sal_base + subsidio
+    Escribir(documento, sal_neto)
+Fin
+```
+
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+SALARIO_MIN = 2000000
+subsidio = 0.0
+
+documento = input("Documento del empleado: ")
+sal_base = float(input("Salario base: "))
+
+if sal_base < SALARIO_MIN:
+    subsidio = 0.30 * sal_base
+
+sal_neto = sal_base + subsidio
+print(f"Empleado {documento} -> Salario neto: ${sal_neto:,.2f}")
+```
+:::
+
+::::
+
+#### Alternativa doble (`if / else`)
+
+:::: {.columns}
+
+::: {.column width="46%"}
+![Subsidio de transporte con alternativa doble: cada rama fija explícitamente el valor de subsidio.](img/subsidio_doble.png){.diagrama width="100%"}
+:::
+
+::: {.column width="54%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    SALARIO_MIN = 2000000
+    Leer(documento)
+    Leer(sal_base)
+    Si (sal_base < SALARIO_MIN) Entonces
+        subsidio = 0.3 * sal_base
+    Sino
+        subsidio = 0
+    Fin_Si
+    sal_neto = sal_base + subsidio
+    Escribir(documento, sal_neto)
+Fin
+```
+
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+SALARIO_MIN = 2000000
+
+documento = input("Documento del empleado: ")
+sal_base = float(input("Salario base: "))
+
+if sal_base < SALARIO_MIN:
+    subsidio = 0.30 * sal_base
+else:
+    subsidio = 0.0
+
+sal_neto = sal_base + subsidio
+print(f"Empleado {documento} -> Salario neto: ${sal_neto:,.2f}")
+```
+:::
+
+::::
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+SALARIO_MIN = 2000000
+
+# Equivalente a: documento = input("Documento del empleado: ")
+documento = "1017001"
+# Equivalente a: sal_base = float(input("Salario base: "))
+# Pruebe con 1500000 (rama verdadera), 2000000 (frontera) y 2500000 (rama falsa)
+sal_base = 1500000.0
+
+if sal_base < SALARIO_MIN:
+    subsidio = 0.30 * sal_base
+else:
+    subsidio = 0.0
+
+sal_neto = sal_base + subsidio
+print(f"Empleado {documento} | Subsidio: ${subsidio:,.2f} | Salario neto: ${sal_neto:,.2f}")
+```
+
+Descargar script local: [subsidio_transporte.py](codigo/subsidio_transporte.py){download=""}.
+
+:::
+
+**Prueba de escritorio cubriendo ambas ramas y la frontera:**
+
+| Caso | `sal_base` | `sal_base < 2000000` | `subsidio` | `sal_neto` | Ruta verificada |
+|---|---|---|---|---|---|
+| 1 | `1500000` | `True` | `450000.0` | `1950000.0` | Rama verdadera (`if`) |
+| 2 | `2000000` | `False` | `0.0` | `2000000.0` | **Valor frontera** (`<` excluye la igualdad) |
+| 3 | `2500000` | `False` | `0.0` | `2500000.0` | Rama falsa (`else`) |
+
+### Dos ejemplos rápidos de refuerzo (alternativa doble)
+
+::: {.panel-tabset}
+
+#### Mayoría de edad
+
+:::: {.columns}
+
+::: {.column width="45%"}
+![Diagrama de flujo para verificar la mayoría de edad.](img/mayoria_edad.png){.diagrama width="100%"}
+:::
+
+::: {.column width="55%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    MAYORIA_EDAD = 18
+    Leer(edad)
+    Si (edad >= MAYORIA_EDAD) Entonces
+        Escribir('Usted es mayor de edad')
+    Sino
+        Escribir('Usted es menor de edad')
+    Fin_Si
+Fin
+```
+
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+MAYORIA_EDAD = 18
+edad = int(input("Ingrese su edad: "))
+
+if edad >= MAYORIA_EDAD:
+    print("Usted es mayor de edad")
+else:
+    print("Usted es menor de edad")
+```
+:::
+
+::::
+
+#### Divisor de un número (`%`)
+
+:::: {.columns}
+
+::: {.column width="45%"}
+![Diagrama de flujo para determinar si num2 es divisor de num1 usando el operador módulo.](img/divisor.png){.diagrama width="100%"}
+:::
+
+::: {.column width="55%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    Leer(num1, num2)
+    Si (num1 % num2 == 0) Entonces
+        Escribir(num2, ' es divisor de ', num1)
+    Sino
+        Escribir(num2, ' no es divisor de ', num1)
+    Fin_Si
+Fin
+```
+
+**Python completo (con `input()`)**
+
+```{.python .tutor}
+num1 = int(input("Primer número entero: "))
+num2 = int(input("Segundo número entero (distinto de 0): "))
+
+if num1 % num2 == 0:
+    print(f"{num2} es divisor de {num1}")
+else:
+    print(f"{num2} no es divisor de {num1}")
+```
+:::
+
+::::
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+# Pruebe cambiando num1 y num2 (por ejemplo 20 y 4, luego 20 y 6)
+num1 = 20
+num2 = 4
+
+if num1 % num2 == 0:
+    print(f"{num2} es divisor de {num1}")
+else:
+    print(f"{num2} no es divisor de {num1}")
+```
+
+:::
+
+---
+
+## 4. Alternativa múltiple: Bar de Moe con validación {#alternativa-múltiple-bar-de-moe-con-validación}
+
+Cuando existen **tres o más casos excluyentes**, se anidan decisiones en el diagrama de flujo y en el pseudocódigo. En el bar de Moe hay ahora **tres** situaciones:
+
+1. Mujer (`'F'` o `'f'`): cobra `PRECIO_MUJER`.
+2. Hombre (`'M'` o `'m'`): cobra `PRECIO_HOMBRE`.
+3. Cualquier otro carácter: muestra un mensaje de aviso y aplica la tarifa normal (`PRECIO_HOMBRE`).
+
+Compare cómo un **único diagrama y un único pseudocódigo** se traducen en Python de dos maneras equivalentes (`if/else` anidados frente a `if/elif/else`):
+
+::: {.panel-tabset}
+
+#### Diagrama ↔ Pseudocódigo
+
+:::: {.columns}
+
+::: {.column width="48%"}
+![Diagrama de flujo de alternativa múltiple para el bar de Moe con validación.](img/bar_moe_multiple.png){.diagrama width="100%"}
+:::
+
+::: {.column width="52%"}
+**Pseudocódigo** *(sin `elif`: `Si ... Sino` anidado)*
+
+```text
+Inicio
+    PRECIO_HOMBRE = 10000
+    PRECIO_MUJER = PRECIO_HOMBRE / 2
+    Leer(sex)
+    Si (sex == 'F' or sex == 'f') Entonces
+        valor_entrada = PRECIO_MUJER
+    Sino
+        Si (sex == 'M' or sex == 'm') Entonces
+            valor_entrada = PRECIO_HOMBRE
+        Sino
+            Escribir('ERROR: Género no reconocido. Se aplica tarifa normal.')
+            valor_entrada = PRECIO_HOMBRE
+        Fin_Si
+    Fin_Si
+    Escribir(valor_entrada)
+Fin
+```
+
+::: {.callout-note title="Detalle importante en la tercera rama"}
+Observe que en la rama de error se asigna explícitamente `valor_entrada = PRECIO_HOMBRE` (o se inicializa antes del condicional). Si se omitiera esa asignación, al llegar a `Escribir(valor_entrada)` la variable no estaría definida (`NameError` en Python).
+:::
+:::
+
+::::
+
+#### Python: `if` anidados vs. `if / elif / else`
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Forma 1: `if / else` anidados**
+
+```{.python .tutor}
+PRECIO_HOMBRE = 10000
+PRECIO_MUJER = PRECIO_HOMBRE // 2
+
+sex = input("Digite el sexo (M/F): ")
+
+if sex == "F" or sex == "f":
+    valor_entrada = PRECIO_MUJER
+else:
+    if sex == "M" or sex == "m":
+        valor_entrada = PRECIO_HOMBRE
+    else:
+        print("ERROR: Género no reconocido. Se aplica tarifa normal.")
+        valor_entrada = PRECIO_HOMBRE
+
+print(f"Valor de la entrada: ${valor_entrada:,.0f}")
+```
+:::
+
+::: {.column width="50%"}
+**Forma 2: `if / elif / else` *(más legible)***
+
+```{.python .tutor}
+PRECIO_HOMBRE = 10000
+PRECIO_MUJER = PRECIO_HOMBRE // 2
+
+sex = input("Digite el sexo (M/F): ")
+
+if sex == "F" or sex == "f":
+    valor_entrada = PRECIO_MUJER
+elif sex == "M" or sex == "m":
+    valor_entrada = PRECIO_HOMBRE
+else:
+    print("ERROR: Género no reconocido. Se aplica tarifa normal.")
+    valor_entrada = PRECIO_HOMBRE
+
+print(f"Valor de la entrada: ${valor_entrada:,.0f}")
+```
+:::
+
+::::
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+PRECIO_HOMBRE = 10000
+PRECIO_MUJER = PRECIO_HOMBRE // 2
+
+# Equivalente a: sex = input("Digite el sexo (M/F): ")
+# Pruebe con "F", "f", "M", "m" y "X"
+sex = "X"
+
+if sex == "F" or sex == "f":
+    valor_entrada = PRECIO_MUJER
+elif sex == "M" or sex == "m":
+    valor_entrada = PRECIO_HOMBRE
+else:
+    print("ERROR: Género no reconocido. Se aplica tarifa normal.")
+    valor_entrada = PRECIO_HOMBRE
+
+print(f"Valor de la entrada: ${valor_entrada:,.0f}")
+```
+
+Descargar script local: [bar_moe.py](codigo/bar_moe.py){download=""}.
+
+:::
+
+---
+
+## 5. Clasificación por rangos — Ejemplo 3: Notas de Springfield
+
+> **Enunciado:** escriba un algoritmo que reciba una calificación numérica entera en el rango `[0, 100]` y la convierta a su letra equivalente según la tabla. Si la nota está fuera de `[0, 100]`, debe informar un error sin mostrar ninguna letra.
+
+| Rango numérico | Letra |
+|---|---|
+| `nota_num >= 90` | `A` |
+| `80 <= nota_num < 90` | `B` |
+| `70 <= nota_num < 80` | `C` |
+| `60 <= nota_num < 70` | `D` |
+| `nota_num < 60` | `E` |
+
+Este ejemplo permite comparar **dos estrategias estructurales distintas** en el diagrama de flujo y en Python:
+
+1. **Cadena excluyente (`if / elif / else`, equivalente a `if / else` anidados):** se verifica en orden descendente (`>= 90`, `>= 80`, `>= 70`, `>= 60`, `else`). En cuanto una condición resulta verdadera, **no se evalúan las siguientes**; por eso en `elif nota_num >= 80:` ya está garantizado que `nota_num < 90`.
+2. **Condicionales `if` independientes:** cada rango se evalúa en su propio `if`, por lo que **es obligatorio acotar ambos extremos** (`80 <= nota_num < 90`), ya que Python evalúa todos los `if` uno tras otro.
+
+::: {.panel-tabset}
+
+#### Estrategia 1: Cadena excluyente (`if / elif / else`)
+
+:::: {.columns}
+
+::: {.column width="47%"}
+![Diagrama de flujo en cascada excluyente para las notas de Springfield.](img/notas_anidado.png){.diagrama width="100%"}
+:::
+
+::: {.column width="53%"}
+**Pseudocódigo**
+
+```text
+Inicio
+    Leer(nota_num)
+    Si (nota_num < 0) or (nota_num > 100) Entonces
+        Escribir('ERROR: Nota inválida')
+    Sino
+        Si (nota_num >= 90) Entonces
+            nota_letra = 'A'
+        Sino
+            Si (nota_num >= 80) Entonces
+                nota_letra = 'B'
+            Sino
+                Si (nota_num >= 70) Entonces
+                    nota_letra = 'C'
+                Sino
+                    Si (nota_num >= 60) Entonces
+                        nota_letra = 'D'
+                    Sino
+                        nota_letra = 'E'
+                    Fin_Si
+                Fin_Si
+            Fin_Si
+        Fin_Si
+        Escribir(nota_letra)
+    Fin_Si
+Fin
+```
+
+**Python con `if / elif / else` (con `input()`)**
+
+```{.python .tutor}
+nota_num = int(input("Digite la nota [0, 100]: "))
+
+if (nota_num < 0) or (nota_num > 100):
+    print("ERROR: Nota inválida, fuera de rango [0, 100].")
+else:
+    if nota_num >= 90:
+        nota_letra = "A"
+    elif nota_num >= 80:
+        nota_letra = "B"
+    elif nota_num >= 70:
+        nota_letra = "C"
+    elif nota_num >= 60:
+        nota_letra = "D"
+    else:
+        nota_letra = "E"
+    print(f"Calificación {nota_num} -> Letra: {nota_letra}")
+```
+
+::: {.callout-warning title="⚠️ Atención al caso frontera `nota_num == 0`"}
+Observe que en el diagrama original de las diapositivas aparece `(nota_num <= 0)`, lo que rechazaría incorrectamente la nota válida `0`. En el pseudocódigo y en el programa en Python corregidos se escribe `(nota_num < 0)` para que el rango `[0, 100]` incluya ambos extremos.
+:::
+:::
+
+::::
+
+#### Estrategia 2: `if` independientes con rangos acotados
+
+:::: {.columns}
+
+::: {.column width="45%"}
+![Diagrama de flujo con condicionales independientes donde cada rango está acotado por arriba y por abajo.](img/notas_independientes.png){.diagrama width="100%"}
+:::
+
+::: {.column width="55%"}
+**Python con `if` independientes y comparaciones encadenadas**
+
+```{.python .tutor}
+nota_num = int(input("Digite la nota [0, 100]: "))
+
+if (nota_num < 0) or (nota_num > 100):
+    print("ERROR: Nota inválida, fuera de rango [0, 100].")
+else:
+    if nota_num >= 90:
+        nota_letra = "A"
+    if 80 <= nota_num < 90:
+        nota_letra = "B"
+    if 70 <= nota_num < 80:
+        nota_letra = "C"
+    if 60 <= nota_num < 70:
+        nota_letra = "D"
+    if nota_num < 60:
+        nota_letra = "E"
+    print(f"Calificación {nota_num} -> Letra: {nota_letra}")
+```
+
+::: {.callout-tip title="🐍 Propio de Python: comparaciones encadenadas"}
+En Python se puede escribir `80 <= nota_num < 90` como forma compacta y natural de `(nota_num >= 80) and (nota_num < 90)`. Note, sin embargo, que la estrategia con `if / elif / else` suele preferirse porque evita evaluaciones innecesarias una vez encontrada la rama correcta.
+:::
+:::
+
+::::
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+# Equivalente a: nota_num = int(input("Digite la nota [0, 100]: "))
+# Pruebe fronteras: -5, 0, 59, 60, 70, 80, 90, 100 y 105
+nota_num = 82
+
+if (nota_num < 0) or (nota_num > 100):
+    print("ERROR: Nota inválida, fuera de rango [0, 100].")
+else:
+    if nota_num >= 90:
+        nota_letra = "A"
+    elif nota_num >= 80:
+        nota_letra = "B"
+    elif nota_num >= 70:
+        nota_letra = "C"
+    elif nota_num >= 60:
+        nota_letra = "D"
+    else:
+        nota_letra = "E"
+    print(f"Calificación {nota_num} -> Letra: {nota_letra}")
+```
+
+Descargar script local: [notas_springfield.py](codigo/notas_springfield.py){download=""}.
+
+:::
+
+---
+
+## 6. Ejemplo integrador: Nómina semanal (horas extra e impuestos por tramos)
+
+> **Enunciado:** calcule el salario neto semanal de un trabajador a partir de su nombre, las horas trabajadas y la tarifa por hora:
+>
+> - Las horas normales (`<= 35`) se pagan a la tarifa normal; las horas por encima de `35` se pagan como **horas extra a `1.5` veces** la tarifa normal.
+> - Sobre el salario base (`sal_base`) se aplica impuesto progresivo por tramos:
+>   - Hasta \$300.000: libre de impuestos (0 %).
+>   - Los siguientes \$150.000 (entre \$300.000 y \$450.000): 20 %.
+>   - El excedente por encima de \$450.000: 30 %.
+
+Cuando un problema combina **dos reglas independientes** (primero el pago de horas y luego los impuestos), conviene **resolver y probar cada etapa por separado** antes de integrarlas.
+
+::: {.panel-tabset}
+
+#### Diagrama ↔ Pseudocódigo
+
+:::: {.columns}
+
+::: {.column width="47%"}
+![Diagrama de flujo completo de la nómina semanal con horas extra e impuestos por tramos.](img/nomina_semanal.png){.diagrama width="100%"}
+:::
+
+::: {.column width="53%"}
+**Pseudocódigo completo**
+
+```text
+Inicio
+    HORAS_NORMALES = 35
+    TARIFA_EXTRA = 1.5
+    impuesto = 0
+    Leer(nom, hr_trabajadas, hr_precio)
+
+    // Parte 1: salario base
+    Si (hr_trabajadas <= HORAS_NORMALES) Entonces
+        sal_base = hr_trabajadas * hr_precio
+    Sino
+        hr_extra = hr_trabajadas - HORAS_NORMALES
+        sal_base = HORAS_NORMALES * hr_precio + TARIFA_EXTRA * hr_precio * hr_extra
+    Fin_Si
+
+    // Parte 2: impuestos por tramos
+    Si (sal_base <= 300000) Entonces
+        impuesto = 0
+    Sino
+        Si (sal_base <= 450000) Entonces
+            impuesto = 0.2 * (sal_base - 300000)
+        Sino
+            impuesto = 0.2 * 150000 + 0.3 * (sal_base - 450000)
+        Fin_Si
+    Fin_Si
+
+    sal_neto = sal_base - impuesto
+    Escribir(nom, sal_base, impuesto, sal_neto)
+Fin
+```
+:::
+
+::::
+
+#### Python completo (con `input()`)
+
+```{.python .tutor}
+# Constantes
+HORAS_NORMALES = 35
+TARIFA_EXTRA = 1.5
+
+# Entradas
+nom = input("Nombre del trabajador: ")
+hr_trabajadas = float(input("Horas trabajadas: "))
+hr_precio = float(input("Tarifa por hora: "))
+
+# Parte 1: salario base
+if hr_trabajadas <= HORAS_NORMALES:
+    sal_base = hr_trabajadas * hr_precio
+else:
+    hr_extra = hr_trabajadas - HORAS_NORMALES
+    sal_base = HORAS_NORMALES * hr_precio + TARIFA_EXTRA * hr_precio * hr_extra
+
+# Parte 2: impuestos por tramos
+if sal_base <= 300000:
+    impuesto = 0.0
+elif sal_base <= 450000:
+    impuesto = 0.20 * (sal_base - 300000)
+else:
+    impuesto = 0.20 * 150000 + 0.30 * (sal_base - 450000)
+
+sal_neto = sal_base - impuesto
+
+# Salida
+print(f"Trabajador: {nom}")
+print(f"Salario base: ${sal_base:,.2f}")
+print(f"Impuesto:     ${impuesto:,.2f}")
+print(f"Salario neto: ${sal_neto:,.2f}")
+```
+
+Descargar script local: [nomina_semanal.py](codigo/nomina_semanal.py){download=""}.
+
+#### Probar aquí en el navegador
+
+```{pyodide}
+HORAS_NORMALES = 35
+TARIFA_EXTRA = 1.5
+
+# Equivalente a: nom = input("Nombre del trabajador: ")
+nom = "Homero"
+# Equivalente a: hr_trabajadas = float(input("Horas trabajadas: "))
+# Pruebe los 3 casos de la tabla: 30 h, 40 h y 45 h a $10.000/h
+hr_trabajadas = 45.0
+# Equivalente a: hr_precio = float(input("Tarifa por hora: "))
+hr_precio = 10000.0
+
+if hr_trabajadas <= HORAS_NORMALES:
+    sal_base = hr_trabajadas * hr_precio
+else:
+    hr_extra = hr_trabajadas - HORAS_NORMALES
+    sal_base = HORAS_NORMALES * hr_precio + TARIFA_EXTRA * hr_precio * hr_extra
+
+if sal_base <= 300000:
+    impuesto = 0.0
+elif sal_base <= 450000:
+    impuesto = 0.20 * (sal_base - 300000)
+else:
+    impuesto = 0.20 * 150000 + 0.30 * (sal_base - 450000)
+
+sal_neto = sal_base - impuesto
+
+print(f"Trabajador:   {nom}")
+print(f"Salario base: ${sal_base:,.2f}")
+print(f"Impuesto:     ${impuesto:,.2f}")
+print(f"Salario neto: ${sal_neto:,.2f}")
+```
+
+:::
+
+**Casos de prueba verificados (cubre los 3 tramos de impuesto y ambos casos de horas):**
+
+| Caso | `hr_trabajadas` | `hr_precio` | `hr_extra` | `sal_base` | `impuesto` | `sal_neto` | Tramo evaluado |
+|---|---|---|---|---|---|---|---|
+| 1 | `30` | `10000` | `0` | `300000.00` | `0.00` | `300000.00` | Normales · Tramo 1 (frontera) |
+| 2 | `40` | `10000` | `5` | `425000.00` | `25000.00` | `400000.00` | Extra · Tramo 2 (20 %) |
+| 3 | `45` | `10000` | `10` | `500000.00` | `45000.00` | `455000.00` | Extra · Tramo 3 (20 % + 30 %) |
+
+---
+
+## 7. Errores frecuentes al diseñar condicionales
+
+::: {.callout-warning title="⚠️ Cuatro fallos clásicos en condicionales"}
+1. **Orden invertido en `if / elif`:** si escribe `if nota >= 60: letra = "D"` *antes* de `elif nota >= 90: letra = "A"`, una nota de `95` entra a la primera rama (`95 >= 60` es `True`), asigna `"D"` y jamás alcanza las demás ramas.
+2. **Usar varios `if` seguidos en lugar de `elif` sin acotar rangos:** si escribe `if nota >= 90:` seguido de `if nota >= 80:` y `if nota >= 60:`, una nota de `95` cumple las tres condiciones y termina sobrescribiéndose con `"D"`.
+3. **Olvidar los dos puntos `:` o desalinear la indentación:** en Python, una instrucción que debía quedar dentro del `else` pero se escribe sin sangría se ejecutará **siempre**, sin importar la condición.
+4. **No probar valores frontera:** confundir `<` con `<=` (como `sal_base <= SALARIO_MIN` en lugar de `<`) pasa inadvertido si solo prueba valores lejanos al límite.
+:::
+
+---
+
+## 8. Verifique su comprensión
+
+Resuelva estos tres ejercicios cortos para comprobar si asimiló las estructuras condicionales antes de pasar a la práctica.
+
+### 1. Diferencia entre `if` seguidos e `if / elif` (predicción)
+
+Sin ejecutar código, determine qué imprime cada uno de los dos fragmentos siguientes cuando `x = 12`:
+
+```python
+# Fragmento A
+if x > 5:
+    print("Mayor que 5")
+if x > 10:
+    print("Mayor que 10")
+
+# Fragmento B
+if x > 5:
+    print("Mayor que 5")
+elif x > 10:
+    print("Mayor que 10")
+```
+
+::: {.callout-tip title="Ver respuesta" collapse="true"}
+- **Fragmento A** imprime **dos líneas**: `Mayor que 5` y `Mayor que 10`, porque son dos estructuras `if` independientes y ambas condiciones son verdaderas para `x = 12`.
+- **Fragmento B** imprime **una sola línea**: `Mayor que 5`, porque `elif` solo se evalúa cuando la condición anterior fue falsa; como `12 > 5` ya resultó verdadera, Python salta el bloque `elif`.
+:::
+
+### 2. Orden de condiciones y frontera (detecte el error)
+
+Observe el siguiente bloque que intenta clasificar una temperatura `temp` en grados Celsius (`< 0`: «Congelado», `0` a `25` inclusive: «Templado», `> 25`: «Caluroso»). Identifique los **dos errores** que contiene:
+
+```python
+temp = 30
+if temp >= 0:
+    estado = "Templado"
+elif temp > 25:
+    estado = "Caluroso"
+else:
+    estado = "Congelado"
+```
+
+::: {.callout-tip title="Ver explicación" collapse="true"}
+1. **Rama inalcanzable por orden incorrecto:** cualquier temperatura mayor que `25` también cumple `temp >= 0`, de modo que `temp = 30` entra al primer `if` y devuelve `"Templado"`; el `elif temp > 25:` nunca se ejecuta.
+2. **Corrección:** evaluar primero el extremo inferior (`temp < 0`) o el superior (`temp > 25`), y dejar el rango intermedio en la segunda rama:
+
+```python
+if temp < 0:
+    estado = "Congelado"
+elif temp <= 25:
+    estado = "Templado"
+else:
+    estado = "Caluroso"
+```
+:::
+
+### 3. Descuento por tramos en Python (micro-ejercicio)
+
+Una frutería aplica descuentos según los kilogramos de manzanas comprados (`kilos`):
+
+- `0` a `2` kg inclusive: `0 %` de descuento (`0.0`).
+- Más de `2` y hasta `5` kg inclusive: `10 %` (`0.10`).
+- Más de `5` y hasta `10` kg inclusive: `15 %` (`0.15`).
+- Más de `10` kg: `20 %` (`0.20`).
+
+Complete la estructura `if / elif / else` para calcular `descuento` y `total_pagar` dado `kilos = 6.0` y `PRECIO_KG = 5000.0`.
+
+```{pyodide}
+#| exercise: sem04_manzanas
+PRECIO_KG = 5000.0
+kilos = 6.0
+
+if ______:
+    tasa = 0.0
+elif ______:
+    tasa = 0.10
+elif ______:
+    tasa = 0.15
+else:
+    tasa = 0.20
+
+subtotal = kilos * PRECIO_KG
+descuento = subtotal * tasa
+total_pagar = subtotal - descuento
+print(f"Total a pagar: ${total_pagar:,.2f}")
+```
+
+::: {.hint exercise="sem04_manzanas"}
+Como los tramos se evalúan de menor a mayor con `elif`, las condiciones son `kilos <= 2`, `kilos <= 5` y `kilos <= 10` (y el `else` cubre `kilos > 10`).
+:::
+
+::: {.solution exercise="sem04_manzanas"}
+::: {.callout-tip title="Solución de referencia" collapse="true"}
+```{.python .tutor}
+PRECIO_KG = 5000.0
+kilos = 6.0
+
+if kilos <= 2:
+    tasa = 0.0
+elif kilos <= 5:
+    tasa = 0.10
+elif kilos <= 10:
+    tasa = 0.15
+else:
+    tasa = 0.20
+
+subtotal = kilos * PRECIO_KG
+descuento = subtotal * tasa
+total_pagar = subtotal - descuento
+print(f"Total a pagar: ${total_pagar:,.2f}")
+```
+:::
+:::
+
+```{pyodide}
+#| exercise: sem04_manzanas
+#| check: true
+try:
+    assert "tasa" in globals() and "total_pagar" in globals(), (
+        "Conserve los nombres de variables `tasa` y `total_pagar`."
+    )
+    if kilos <= 2:
+        tasa_esp = 0.0
+    elif kilos <= 5:
+        tasa_esp = 0.10
+    elif kilos <= 10:
+        tasa_esp = 0.15
+    else:
+        tasa_esp = 0.20
+    total_esp = kilos * PRECIO_KG * (1 - tasa_esp)
+    assert abs(tasa - tasa_esp) < 1e-6, (
+        f"Para {kilos} kg se esperaba una tasa de {tasa_esp}, pero se obtuvo {tasa}."
+    )
+    assert abs(total_pagar - total_esp) < 0.01, (
+        f"Para {kilos} kg se esperaba total_pagar = {total_esp:,.2f}, pero se obtuvo {total_pagar}."
+    )
+    feedback = {
+        "correct": True,
+        "message": f"Correcto. Para {kilos} kg aplica {tasa*100:.0f}% de descuento y el total es ${total_pagar:,.2f}. Pruebe también con 2, 5 y 12 kg."
+    }
+except AssertionError as e:
+    feedback = {"correct": False, "message": str(e)}
+except Exception as e:
+    feedback = {"correct": False, "message": f"Error en ejecución ({type(e).__name__}): {e}"}
+
+feedback
+```
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para consolidar, corregir y redactar estas notas de clase a partir de las diapositivas y ejemplos base del curso bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
 :::

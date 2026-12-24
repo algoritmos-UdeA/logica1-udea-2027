@@ -73,6 +73,7 @@ website:
               href: semanas/semana-04/index.qmd
               contents:
                 - semanas/semana-04/notas.qmd
+                - semanas/semana-04/diapositivas.qmd
             - section: "Semana 5 · Ciclo Mientras (while)"
               href: semanas/semana-05/index.qmd
               contents:

@@ -1,0 +1,47 @@
+---
+title: "Diapositivas · Semana 4"
+subtitle: "Condicionales simples, dobles y múltiples"
+---
+
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
+
+En esta página puede visualizar las dos presentaciones base de la Semana 4 y descargar los programas completos con `input()` para ejecutar en su computador.
+
+## 1. Condicionales: alternativa simple y doble
+
+Bloque de decisión, expresiones booleanas, alternativa simple (`if`) y alternativa doble (`if-else`) con ejemplos guiados.
+
+```{=html}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe class="slide-frame" src="diapositivas/clase-05.pdf" title="Diapositivas: Condicionales simples y dobles"></iframe>
+</div>
+```
+
+[Abrir PDF en pantalla completa](diapositivas/clase-05.pdf){.btn .btn-primary .btn-sm target="_blank"}
+[Descargar PDF](diapositivas/clase-05.pdf){.btn .btn-outline-secondary .btn-sm download=""}
+
+---
+
+## 2. Condicionales múltiples
+
+Anidamiento de bloques `Si ... Sino`, estructura `if / elif / else`, validación de entradas, Notas de Springfield y nómina semanal por tramos.
+
+```{=html}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe class="slide-frame" src="diapositivas/clase-06.pdf" title="Diapositivas: Condicionales múltiples"></iframe>
+</div>
+```
+
+[Abrir PDF en pantalla completa](diapositivas/clase-06.pdf){.btn .btn-primary .btn-sm target="_blank"}
+[Descargar PDF](diapositivas/clase-06.pdf){.btn .btn-outline-secondary .btn-sm download=""}
+
+## Código de ejemplo descargable (con `input()`)
+
+- [bar_moe.py](codigo/bar_moe.py){download=""} — Entrada al bar de Moe con validación de género (`if / elif / else`).
+- [subsidio_transporte.py](codigo/subsidio_transporte.py){download=""} — Cálculo de salario neto con subsidio de transporte (`if / else`).
+- [notas_springfield.py](codigo/notas_springfield.py){download=""} — Conversión de calificación numérica `[0, 100]` a letra con validación.
+- [nomina_semanal.py](codigo/nomina_semanal.py){download=""} — Nómina semanal con horas extra e impuestos progresivos por tramos.
+
+::: {.callout-tip title="Visualización en dispositivos móviles"}
+Si su navegador móvil no incrusta documentos PDF en la página, utilice los botones **Abrir PDF en pantalla completa** o **Descargar PDF**.
+:::

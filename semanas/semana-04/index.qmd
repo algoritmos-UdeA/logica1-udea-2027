@@ -3,12 +3,61 @@ title: "Semana 4 · Estructuras condicionales simples, dobles y múltiples"
 subtitle: "Bloque 2 · Control de flujo"
 ---
 
-![Built with AI](https://img.shields.io/badge/Built%20with-AI-blue.svg)
+![](https://img.shields.io/badge/Built%20with-AI-blue.svg){fig-alt="Built with AI"}
 
-::: {.callout-note title="Contenido en migración"}
-El material interactivo de la **Semana 4** se encuentra en proceso de migración y estructuración a formato de texto guía con bloques ejecutables en Pyodide.
+::: {.callout-warning title="En revisión"}
+El contenido de esta semana ha sido consolidado con apoyo de inteligencia artificial a partir del material base del curso y se encuentra pendiente de revisión final por parte del docente.
 :::
+
+## Propósito de la semana
+
+Hasta el Bloque 1, todos los algoritmos ejecutaban exactamente las mismas instrucciones de principio a fin. Esta semana inaugura el **Bloque 2 (Control de flujo)** introduciendo el **bloque de decisión** y las estructuras condicionales **simples (`if`)**, **dobles (`if-else`)** y **múltiples (`if-elif-else` y condicionales anidados)**, estableciendo siempre la correspondencia visual directa entre el **diagrama de flujo**, el **pseudocódigo** y el **programa en Python**.
+
+## Objetivos de aprendizaje
+
+Al finalizar esta semana, usted estará en capacidad de:
+
+- Reconocer cuándo un problema requiere bifurcar el flujo de ejecución mediante una expresión booleana.
+- Traducir de manera directa **diagramas de flujo**, **pseudocódigo** (`Si ... Entonces ... Sino ... Fin_Si`) y **código Python** (`if`, `else`, `elif`) para alternativas simples, dobles y múltiples.
+- Distinguir cuándo conviene utilizar **`if / elif / else`** (condiciones mutuamente excluyentes), **`if` anidados** (criterios dependientes o validación previa) o **`if` independientes** (rangos disjuntos o acciones acumulativas).
+- Diseñar **pruebas de escritorio que cubran todos los caminos y valores frontera** de una estructura condicional.
+- Dividir problemas con varias reglas de negocio (como una nómina con horas extra e impuestos por tramos) en etapas verificables paso a paso.
 
 ## Materiales de la semana
 
-- [Notas de clase](notas.qmd) *(en preparación)*
+::: {.week-card-grid}
+
+::: {.week-card}
+### 📖 Notas de clase
+Texto guía comparativo con los diagramas de flujo, el pseudocódigo y el código Python lado a lado, pruebas de escritorio y cierre *Verifique su comprensión*.
+
+[Ir a las notas de clase](notas.qmd){.btn .btn-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 📊 Diapositivas
+Visores embebidos de las dos presentaciones del tema: *Condicionales (simple y doble)* y *Condicionales múltiples*, junto con scripts locales descargables.
+
+[Ver diapositivas](diapositivas.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+
+::: {.week-card}
+### 🎯 Evaluación parcial 1
+Semana referencial de la primera evaluación parcial sobre algoritmos secuenciales ({{< var evaluacion.parcial1_peso >}}). Repase con el Taller 1.
+
+[Ir al Taller 1](../../talleres/taller-01-secuenciales.qmd){.btn .btn-outline-secondary .btn-sm}
+:::
+
+:::
+
+## Ruta de estudio sugerida (aula invertida)
+
+1. **Antes de clase:** repase los operadores relacionales y lógicos de la [Semana 3](../semana-03/notas.qmd) y lea las secciones 1 a 3 de las [Notas de clase](notas.qmd) comparando cada diagrama de flujo con su pseudocódigo y código Python.
+2. **Durante la sesión:** analice con el docente las decisiones múltiples (Bar de Moe con validación, Notas de Springfield en tres variantes y Nómina semanal por tramos) apoyándose en las [Diapositivas](diapositivas.qmd).
+3. **Después de clase:** resuelva la sección *Verifique su comprensión* al final de las notas y utilice el botón de **Python Tutor** para observar qué ramas se ejecutan y cuáles se saltan en cada caso de prueba.
+
+---
+
+::: {.callout-note appearance="minimal"}
+*Se usó inteligencia artificial generativa para organizar esta guía semanal bajo la dirección del docente. Aun así, es posible que se haya pasado por alto algún error; si encuentra alguna inconsistencia, por favor infórmela al docente para corregirla.*
+:::
